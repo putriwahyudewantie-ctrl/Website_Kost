@@ -109,16 +109,17 @@ d:\web kost/
 
 ---
 
-## 🐙 Cara Menghubungkan ke GitHub
+## 🐙 Repositori GitHub
 
-1. Buat repository baru di [GitHub](https://github.com/new) (misal bernama `web-kost`), biarkan kosong tanpa README.
-2. Di terminal folder `D:\web kost`, jalankan:
-   ```bash
-   git remote add origin https://github.com/USERNAME-GITHUB/web-kost.git
-   git branch -M main
-   git push -u origin main
-   ```
-3. Seluruh kode Laravel dan tampilan web akan terunggah secara rapi ke akun GitHub Anda.
+Proyek ini telah terhubung dan di-push ke GitHub:
+**[https://github.com/putriwahyudewantie-ctrl/Website_Kost](https://github.com/putriwahyudewantie-ctrl/Website_Kost)**
+
+Untuk memperbarui kode di masa depan setelah melakukan perubahan:
+```bash
+git add .
+git commit -m "update: deskripsi perubahan"
+git push origin main
+```
 
 ---
 
