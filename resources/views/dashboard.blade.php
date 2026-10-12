@@ -102,20 +102,6 @@
   <!-- MAIN WRAPPER -->
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full space-y-6">
 
-    <!-- DEMO INFO NOTICE -->
-    <div class="p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-indigo-900 dark:text-indigo-200">
-      <div class="flex items-center gap-2.5">
-        <i data-lucide="info" class="w-5 h-5 text-indigo-600 shrink-0"></i>
-        <div>
-          <span class="font-bold">Mode Simulasi Ujian UAS Aktif:</span>
-          <span>Anda dapat mencoba klik <strong>"Bayar Kasir"</strong> untuk menerbitkan kuitansi resmi, <strong>"Kirim WA"</strong> untuk melihat format chat otomatis, atau mencatat angka meteran listrik.</span>
-        </div>
-      </div>
-      <span class="bg-indigo-600 text-white font-bold px-2.5 py-1 rounded-lg text-[10px] tracking-wide uppercase shrink-0">
-        Interactive Prototype
-      </span>
-    </div>
-
     <!-- STATS SUMMARY CARDS -->
     <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
       <!-- Total Kamar -->
