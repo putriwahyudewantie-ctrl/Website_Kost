@@ -184,6 +184,113 @@
       </div>
     </section>
 
+    <!-- 5. CORE 9 FEATURES GRID (Mirrored from ResikGo's Pme) -->
+    <section id="features" class="py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 px-3 py-1 rounded-full">Fitur Unggulan</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-3">
+            Semua yang Dibutuhkan untuk Mengelola Kos Lebih Profesional
+          </h2>
+          <p class="text-slate-600 dark:text-slate-300 mt-3 text-sm sm:text-base">
+            Dirancang khusus menjawab kerepotan pemilik kost: dari penagihan, hitung meteran, komplain fasilitas, hingga rekap keuangan bulanan.
+          </p>
+        </div>
+
+        <!-- 9 Grid Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Card 1 -->
+          <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all group">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-500 text-white flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+              <i data-lucide="calculator" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Arsip Pembayaran</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Catat uang masuk kilat, hitung deposit & sewa otomatis, cetak invoice atau kuitansi digital resmi ber-QR Code untuk penghuni.
+            </p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all group">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-yellow-500 text-white flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+              <i data-lucide="zap" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Pengingat Pembayaran</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Mendapatkan pengingat sebelum jatuh tempo pembayaran sewa, sehingga penghuni tidak lupa membayar tagihan tepat waktu.
+            </p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all group">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-green-500 to-emerald-500 text-white flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+              <i data-lucide="message-circle" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Notifikasi WhatsApp Otomatis</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Penghuni mendapat pengingat tagihan H-3, saat jatuh tempo, serta konfirmasi pembayaran lunas langsung ke nomor WhatsApp mereka.
+            </p>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all group">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-500 text-white flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+              <i data-lucide="layout-grid" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Manajemen Kamar</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Pantau status kamar secara visual per lantai (Terisi, Kosong, Booking, Perbaikan). Ketahui kamar mana yang segera kosong.
+            </p>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all group">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-500 text-white flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+              <i data-lucide="pie-chart" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Laporan Keuangan</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Dashboard omzet sewa, biaya perbaikan, biaya sampah & internet. Dilengkapi rekap laba bersih yang bisa diexport ke PDF dan Excel.
+            </p>
+          </div>
+
+          <!-- Card 6 -->
+          <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all group">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-500 to-pink-500 text-white flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+              <i data-lucide="smartphone" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Portal Penghuni</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Anak kos dapat membuka web dari HP untuk cek rincian tagihan, bayar via QRIS, dan mengunduh bukti sewa tanpa perlu telepon pemilik.
+            </p>
+          </div>
+
+          <!-- Card 7 -->
+          <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all group">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-orange-500 to-red-500 text-white flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+              <i data-lucide="wrench" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Layanan Aduan</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Kelola laporan kerusakan fasilitas (AC kurang dingin, genteng bocor, wifi mati). Tugaskan staf teknisi dengan status pengerjaan transparan.
+            </p>
+          </div>
+
+          <!-- Card 8 -->
+          <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all group">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-teal-500 to-cyan-500 text-white flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+              <i data-lucide="file-text" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Arsip Penghuni</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Simpan foto KTP penghuni, nomor kontak darurat orang tua/wali, serta surat perjanjian tata tertib sewa kost secara aman di cloud.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
     <!-- 6. 4-STEP WORKFLOW SECTION (Mirrored from ResikGo's tj) -->
     <section id="how-it-works" class="py-20 bg-slate-100/70 dark:bg-slate-900/40 border-y border-slate-200 dark:border-slate-800">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

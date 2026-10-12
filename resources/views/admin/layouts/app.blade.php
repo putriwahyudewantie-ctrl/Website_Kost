@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>@yield('title', 'Admin Kost')</title>
+
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+
+<body class="bg-slate-950 text-white">
+
+    <div class="min-h-screen flex">
+
+        <!-- SIDEBAR -->
+        <aside class="w-64 bg-slate-900 border-r border-slate-800 p-5">
+
+            <div class="mb-8">
+                <h1 class="text-xl font-bold">
+                    Kost<span class="text-emerald-400">Ku</span>
+                </h1>
+
+                <p class="text-sm text-slate-400 mt-1">
+                    Admin Panel
+                </p>
+            </div>
+
+            <!-- MENU -->
+            <nav class="space-y-2">
+
+            <!-- DASHBOARD -->
+            <a href="{{ route('admin.dashboard') }}"
+            class="block px-4 py-3 rounded-lg {{ request()->routeIs('admin.dashboard') ? 'bg-slate-800' : '' }} hover:bg-slate-800">
+                Dashboard
+            </a>
+
+            <!-- ARSIP PEMBAYARAN -->
+            <a href="#"
+            class="block px-4 py-3 rounded-lg hover:bg-slate-800">
+                Arsip Pembayaran
+            </a>
+
+            <!-- PENGINGAT -->
+            <a href="#"
+            class="block px-4 py-3 rounded-lg hover:bg-slate-800">
+                Pengingat Pembayaran
+            </a>
+
+            <!-- WHATSAPP -->
+            <a href="#"
+            class="block px-4 py-3 rounded-lg hover:bg-slate-800">
+                Notifikasi WhatsApp
+            </a>
+
+            <!-- KAMAR -->
+            <a href="{{ url('/admin/kamar') }}"
+            class="block px-4 py-3 rounded-lg {{ request()->routeIs('admin.kamar') ? 'bg-slate-800' : '' }} hover:bg-slate-800">
+                Manajemen Kamar
+            </a>
+
+            <!-- LAPORAN -->
+            <a href="#"
+            class="block px-4 py-3 rounded-lg hover:bg-slate-800">
+                Laporan Keuangan
+            </a>
+
+            <!-- ADUAN -->
+            <a href="#"
+            class="block px-4 py-3 rounded-lg hover:bg-slate-800">
+                Layanan Aduan
+            </a>
+
+            <!-- DATA PENGHUNI -->
+            <a href="{{ route('admin.penghuni') }}"
+                class="block px-4 py-3 rounded-lg {{ request()->routeIs('admin.penghuni*') ? 'bg-slate-800' : '' }} hover:bg-slate-800">
+                    Data Penghuni
+            </a>
+
+        </nav>
+        </aside>
+
+
+        <!-- CONTENT -->
+        <main class="flex-1">
+
+            <!-- TOPBAR -->
+            <header class="h-16 border-b border-slate-800 bg-slate-900 px-6 flex items-center justify-between">
+
+                <h2 class="font-semibold">
+                    @yield('page-title', 'Dashboard')
+                </h2>
+
+                <div class="text-sm text-slate-400">
+                    Admin
+                </div>
+
+            </header>
+
+            <!-- PAGE CONTENT -->
+            <div class="p-6">
+
+                @yield('content')
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
