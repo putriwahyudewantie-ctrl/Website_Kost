@@ -36,21 +36,21 @@
             </a>
 
             <!-- ARSIP PEMBAYARAN -->
-            <a href="#"
-            class="block px-4 py-3 rounded-lg hover:bg-slate-800">
-                Arsip Pembayaran
-            </a>
+            <a href="{{ route('admin.pembayaran.arsip') }}"
+                class="block px-4 py-3 rounded-lg {{ request()->routeIs('admin.pembayaran.arsip') ? 'bg-slate-800' : '' }} hover:bg-slate-800">
+                    Arsip Pembayaran
+                </a>
 
             <!-- PENGINGAT -->
-            <a href="#"
-            class="block px-4 py-3 rounded-lg hover:bg-slate-800">
-                Pengingat Pembayaran
+            <a href="{{ route('admin.pengingat-pembayaran') }}"
+                class="block px-4 py-3 rounded-lg {{ request()->routeIs('admin.pengingat-pembayaran') ? 'bg-slate-800' : '' }} hover:bg-slate-800">
+                    Pengingat Pembayaran
             </a>
 
             <!-- WHATSAPP -->
-            <a href="#"
-            class="block px-4 py-3 rounded-lg hover:bg-slate-800">
-                Notifikasi WhatsApp
+            <a href="{{ route('admin.notifikasi-whatsapp') }}"
+                class="block px-4 py-3 rounded-lg {{ request()->routeIs('admin.notifikasi-whatsapp') ? 'bg-slate-800' : '' }} hover:bg-slate-800">
+                    Notifikasi WhatsApp
             </a>
 
             <!-- KAMAR -->
@@ -60,8 +60,8 @@
             </a>
 
             <!-- LAPORAN -->
-            <a href="#"
-            class="block px-4 py-3 rounded-lg hover:bg-slate-800">
+             <a href="{{ route('admin.laporan-keuangan') }}"
+                class="block px-4 py-3 rounded-lg {{ request()->routeIs('admin.laporan-keuangan') ? 'bg-slate-800' : '' }} hover:bg-slate-800">
                 Laporan Keuangan
             </a>
 
@@ -73,8 +73,14 @@
 
             <!-- DATA PENGHUNI -->
             <a href="{{ route('admin.penghuni') }}"
-                class="block px-4 py-3 rounded-lg {{ request()->routeIs('admin.penghuni*') ? 'bg-slate-800' : '' }} hover:bg-slate-800">
+                class="block px-4 py-3 rounded-lg {{ request()->routeIs('admin.penghuni') ? 'bg-slate-800' : '' }} hover:bg-slate-800">
                     Data Penghuni
+            </a>
+
+            <!-- ARSIP PENGHUNI -->
+            <a href="{{ route('admin.penghuni.arsip') }}"
+                class="block px-4 py-3 rounded-lg {{ request()->routeIs('admin.penghuni.arsip') ? 'bg-slate-800' : '' }} hover:bg-slate-800">
+                    Arsip Penghuni
             </a>
 
         </nav>

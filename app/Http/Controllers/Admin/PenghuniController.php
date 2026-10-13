@@ -12,6 +12,7 @@ class PenghuniController extends Controller
     public function index()
     {
         $penghuni = Penghuni::with('kamar')
+            ->where('status', 'aktif')
             ->orderBy('nama')
             ->get();
 
@@ -148,6 +149,16 @@ class PenghuniController extends Controller
             ->findOrFail($id);
 
         return view('admin.penghuni.show', compact('penghuni'));
+    }
+
+    public function arsip()
+    {
+        $penghuni = Penghuni::with('kamar')
+            ->where('status', 'tidak_aktif')
+            ->orderBy('nama')
+            ->get();
+
+        return view('admin.penghuni.arsip', compact('penghuni'));
     }
 
 }

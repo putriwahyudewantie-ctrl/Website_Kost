@@ -5,6 +5,10 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\KamarController;
 use App\Http\Controllers\Admin\PenghuniController;
+use App\Http\Controllers\Admin\ArsipPembayaranController;
+use App\Http\Controllers\Admin\PengingatPembayaranController;
+use App\Http\Controllers\Admin\NotifikasiWhatsAppController;
+use App\Http\Controllers\Admin\LaporanKeuanganController;
 
 Route::get('/', [KostController::class, 'landing'])->name('landing');
 
@@ -61,4 +65,19 @@ Route::prefix('admin')->group(function () {
 
     Route::put('/penghuni/{id}/nonaktifkan', [PenghuniController::class, 'nonaktifkan'])
         ->name('admin.penghuni.nonaktifkan');
+
+    Route::get('/arsip-penghuni', [PenghuniController::class, 'arsip'])
+        ->name('admin.penghuni.arsip');
+
+    Route::get('/arsip-pembayaran', [ArsipPembayaranController::class, 'index'])
+        ->name('admin.pembayaran.arsip');
+
+    Route::get('/pengingat-pembayaran', [PengingatPembayaranController::class, 'index'])
+        ->name('admin.pengingat-pembayaran');
+
+    Route::get('/notifikasi-whatsapp', [NotifikasiWhatsAppController::class, 'index'])
+        ->name('admin.notifikasi-whatsapp');
+
+    Route::get('/laporan-keuangan', [LaporanKeuanganController::class, 'index'])
+        ->name('admin.laporan-keuangan');
 });
