@@ -10,10 +10,14 @@ use App\Http\Controllers\KostController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\KamarController;
 use App\Http\Controllers\Admin\PenghuniController;
+use App\Http\Controllers\Admin\ArsipPembayaranController;
+use App\Http\Controllers\Admin\PengingatPembayaranController;
+use App\Http\Controllers\Admin\NotifikasiWhatsAppController;
+use App\Http\Controllers\Admin\LaporanKeuanganController;
 
-// Controller Penghuni KOSTGO
-use App\Http\Controllers\Tenant\TenantDashboardController;
+// Controller Portal Penghuni KOSTGO
 use App\Http\Controllers\Tenant\TenantAuthController;
+use App\Http\Controllers\Tenant\TenantDashboardController;
 use App\Http\Controllers\Tenant\TenantRoomController;
 use App\Http\Controllers\Tenant\TenantComplaintController;
 use App\Http\Controllers\Tenant\TenantProfileController;
@@ -36,7 +40,7 @@ Route::get('/dashboard', [KostController::class, 'dashboard'])
 |--------------------------------------------------------------------------
 | HALAMAN ADMIN
 |--------------------------------------------------------------------------
-| Route dari kelompok tetap dipertahankan.
+| Semua route Admin kelompok tetap dipertahankan.
 |--------------------------------------------------------------------------
 */
 
@@ -91,6 +95,36 @@ Route::prefix('admin')->group(function () {
         'nonaktifkan'
     ])->name('admin.penghuni.nonaktifkan');
 
+    // Arsip penghuni
+    Route::get('/arsip-penghuni', [
+        PenghuniController::class,
+        'arsip'
+    ])->name('admin.penghuni.arsip');
+
+    // Arsip pembayaran
+    Route::get('/arsip-pembayaran', [
+        ArsipPembayaranController::class,
+        'index'
+    ])->name('admin.pembayaran.arsip');
+
+    // Pengingat pembayaran
+    Route::get('/pengingat-pembayaran', [
+        PengingatPembayaranController::class,
+        'index'
+    ])->name('admin.pengingat-pembayaran');
+
+    // Notifikasi WhatsApp
+    Route::get('/notifikasi-whatsapp', [
+        NotifikasiWhatsAppController::class,
+        'index'
+    ])->name('admin.notifikasi-whatsapp');
+
+    // Laporan keuangan
+    Route::get('/laporan-keuangan', [
+        LaporanKeuanganController::class,
+        'index'
+    ])->name('admin.laporan-keuangan');
+
 });
 
 
@@ -98,58 +132,61 @@ Route::prefix('admin')->group(function () {
 |--------------------------------------------------------------------------
 | PORTAL PENGHUNI KOSTGO
 |--------------------------------------------------------------------------
-| Berlaku untuk Kost Standar, Kost Eksklusif,
-| dan Kost Co-Living.
+| Berlaku untuk penghuni:
+| 1. Kost Standar
+| 2. Kost Eksklusif
+| 3. Kost Co-Living
 |--------------------------------------------------------------------------
 */
 
 Route::prefix('penghuni')->name('tenant.')->group(function () {
 
-    // Login
+    // Menampilkan halaman login penghuni
     Route::get('/login', [
         TenantAuthController::class,
         'showLogin'
     ])->name('login');
 
+    // Memproses login penghuni
     Route::post('/login', [
         TenantAuthController::class,
         'login'
     ])->name('login.submit');
 
-    // Logout
+    // Logout penghuni
     Route::post('/logout', [
         TenantAuthController::class,
         'logout'
     ])->middleware('auth')->name('logout');
 
-    // Halaman khusus penghuni yang sudah login
+    // Halaman yang hanya bisa dibuka setelah login
     Route::middleware('auth')->group(function () {
 
-        // Dashboard penghuni
+        // Dashboard penghuni sesuai cabang
         Route::get('/dashboard', [
             TenantDashboardController::class,
             'index'
         ])->name('dashboard');
 
-        // Informasi Kamar
+        // Informasi kamar penghuni
         Route::get('/kamar', [
             TenantRoomController::class,
             'index'
         ])->name('rooms.index');
 
-        // Layanan Admin — Form dan riwayat pengaduan
+        // Halaman layanan pengaduan
         Route::get('/layanan-admin', [
             TenantComplaintController::class,
             'index'
         ])->name('complaints.index');
 
-        // Layanan Admin — Kirim pengaduan
+        // Mengirim pengaduan dan foto bukti
         Route::post('/layanan-admin', [
             TenantComplaintController::class,
             'store'
         ])->name('complaints.store');
 
-        // Portal Pribadi
+        // Portal pribadi penghuni
         Route::get('/portal-pribadi', [
             TenantProfileController::class,
             'index'
