@@ -5,7 +5,9 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Penghuni;
 use App\Models\Kamar;
+use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class PenghuniController extends Controller
 {
@@ -25,7 +27,13 @@ class PenghuniController extends Controller
             ->orderBy('nomor_kamar')
             ->get();
 
-        return view('admin.penghuni.create', compact('kamar'));
+        $akunPenghuni = User::query()
+            ->where('role', 'tenant')
+            ->whereDoesntHave('penghuni')
+            ->orderBy('name')
+            ->get();
+
+        return view('admin.penghuni.create', compact('kamar', 'akunPenghuni'));
     }
 
     public function edit($id)
@@ -37,13 +45,28 @@ class PenghuniController extends Controller
             ->orderBy('nomor_kamar')
             ->get();
 
-        return view('admin.penghuni.edit', compact('penghuni', 'kamar'));
+        $akunPenghuni = User::query()
+            ->where('role', 'tenant')
+            ->where(function ($query) use ($penghuni) {
+                $query->whereDoesntHave('penghuni')
+                    ->orWhereKey($penghuni->user_id);
+            })
+            ->orderBy('name')
+            ->get();
+
+        return view('admin.penghuni.edit', compact('penghuni', 'kamar', 'akunPenghuni'));
     }
 
     public function store(Request $request)
     {
         $request->validate([
             'id_kamar' => 'required|exists:kamar,id',
+            'user_id' => [
+                'nullable',
+                'integer',
+                Rule::exists('users', 'id')->where('role', 'tenant'),
+                Rule::unique('penghuni', 'user_id'),
+            ],
             'nama' => 'required',
             'no_hp' => 'nullable',
             'alamat' => 'nullable',
@@ -54,6 +77,7 @@ class PenghuniController extends Controller
 
         $penghuni = Penghuni::create([
             'id_kamar' => $request->id_kamar,
+            'user_id' => $request->user_id,
             'nama' => $request->nama,
             'no_hp' => $request->no_hp,
             'alamat' => $request->alamat,
@@ -79,6 +103,12 @@ class PenghuniController extends Controller
 
         $request->validate([
             'id_kamar' => 'required|exists:kamar,id',
+            'user_id' => [
+                'nullable',
+                'integer',
+                Rule::exists('users', 'id')->where('role', 'tenant'),
+                Rule::unique('penghuni', 'user_id')->ignore($penghuni->id),
+            ],
             'nama' => 'required',
             'no_hp' => 'nullable',
             'alamat' => 'nullable',
@@ -92,6 +122,7 @@ class PenghuniController extends Controller
 
         $penghuni->update([
             'id_kamar' => $kamarBaru,
+            'user_id' => $request->user_id,
             'nama' => $request->nama,
             'no_hp' => $request->no_hp,
             'alamat' => $request->alamat,

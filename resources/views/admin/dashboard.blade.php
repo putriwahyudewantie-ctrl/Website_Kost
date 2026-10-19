@@ -1,13 +1,13 @@
 @extends('admin.layouts.app')
 
-@section('title', 'Dashboard Admin')
-@section('page-title', 'Dashboard Admin')
+@section('title', auth()->user()->role === 'pemilik' ? 'Dashboard Pemilik' : 'Dashboard Admin')
+@section('page-title', auth()->user()->role === 'pemilik' ? 'Dashboard Pemilik' : 'Dashboard Admin')
 
 @section('content')
 
     <div class="mb-6">
         <h1 class="text-2xl font-bold">
-            Selamat Datang, Admin 👋
+            Selamat Datang, {{ auth()->user()->name }} 👋
         </h1>
 
         <p class="text-slate-400 mt-1">
@@ -68,7 +68,7 @@
     <!-- MENU UTAMA -->
     <div class="mb-4">
         <h2 class="text-xl font-bold">
-            Menu Admin
+            Menu Pengelolaan
         </h2>
 
         <p class="text-slate-400 text-sm">
@@ -81,7 +81,7 @@
 
 
         <!-- ARSIP PEMBAYARAN -->
-        <a href="#"
+        <a href="{{ route('admin.pembayaran.arsip') }}"
            class="bg-slate-900 border border-slate-800 rounded-xl p-5 hover:border-emerald-400 transition">
 
             <div class="text-3xl mb-4">
@@ -100,7 +100,7 @@
 
 
         <!-- PENGINGAT -->
-        <a href="#"
+        <a href="{{ route('admin.pengingat-pembayaran') }}"
            class="bg-slate-900 border border-slate-800 rounded-xl p-5 hover:border-emerald-400 transition">
 
             <div class="text-3xl mb-4">
@@ -119,7 +119,7 @@
 
 
         <!-- WHATSAPP -->
-        <a href="#"
+        <a href="{{ route('admin.notifikasi-whatsapp') }}"
            class="bg-slate-900 border border-slate-800 rounded-xl p-5 hover:border-emerald-400 transition">
 
             <div class="text-3xl mb-4">
@@ -157,7 +157,7 @@
 
 
         <!-- LAPORAN -->
-        <a href="#"
+        <a href="{{ route('admin.laporan-keuangan') }}"
            class="bg-slate-900 border border-slate-800 rounded-xl p-5 hover:border-emerald-400 transition">
 
             <div class="text-3xl mb-4">
@@ -174,27 +174,8 @@
 
         </a>
 
-        <!-- ADUAN -->
-        <a href="#"
-           class="bg-slate-900 border border-slate-800 rounded-xl p-5 hover:border-emerald-400 transition">
-
-            <div class="text-3xl mb-4">
-                🛠️
-            </div>
-
-            <h3 class="font-semibold text-lg">
-                Layanan Aduan
-            </h3>
-
-            <p class="text-sm text-slate-400 mt-2">
-                Kelola laporan kerusakan dan keluhan penghuni.
-            </p>
-
-        </a>
-
-
         <!-- ARSIP PENGHUNI -->
-        <a href="#"
+        <a href="{{ route('admin.penghuni.arsip') }}"
            class="bg-slate-900 border border-slate-800 rounded-xl p-5 hover:border-emerald-400 transition">
 
             <div class="text-3xl mb-4">

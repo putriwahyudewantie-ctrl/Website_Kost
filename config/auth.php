@@ -4,6 +4,11 @@ use App\Models\User;
 
 return [
 
+    'default_accounts' => [
+        'admin_password' => env('ADMIN_DEFAULT_PASSWORD'),
+        'owner_password' => env('OWNER_DEFAULT_PASSWORD'),
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Authentication Defaults

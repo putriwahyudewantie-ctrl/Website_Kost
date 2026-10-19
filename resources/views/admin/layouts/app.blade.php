@@ -22,7 +22,7 @@
                 </h1>
 
                 <p class="text-sm text-slate-400 mt-1">
-                    Admin Panel
+                    {{ auth()->user()->role === 'pemilik' ? 'Panel Pemilik' : 'Panel Admin' }}
                 </p>
             </div>
 
@@ -65,12 +65,6 @@
                 Laporan Keuangan
             </a>
 
-            <!-- ADUAN -->
-            <a href="#"
-            class="block px-4 py-3 rounded-lg hover:bg-slate-800">
-                Layanan Aduan
-            </a>
-
             <!-- DATA PENGHUNI -->
             <a href="{{ route('admin.penghuni') }}"
                 class="block px-4 py-3 rounded-lg {{ request()->routeIs('admin.penghuni') ? 'bg-slate-800' : '' }} hover:bg-slate-800">
@@ -97,8 +91,17 @@
                     @yield('page-title', 'Dashboard')
                 </h2>
 
-                <div class="text-sm text-slate-400">
-                    Admin
+                <div class="flex items-center gap-4">
+                    <div class="text-right">
+                        <div class="text-sm font-medium text-white">{{ auth()->user()->name }}</div>
+                        <div class="text-xs text-slate-400">{{ ucfirst(auth()->user()->role) }}</div>
+                    </div>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="rounded-lg border border-slate-700 px-3 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-800">
+                            Keluar / ganti akun
+                        </button>
+                    </form>
                 </div>
 
             </header>

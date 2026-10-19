@@ -37,6 +37,31 @@
                        class="w-full px-4 py-3 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-emerald-500">
             </div>
 
+            <div class="mb-5">
+                <label for="user_id" class="block text-sm font-medium mb-2">
+                    Akun login penghuni (opsional)
+                </label>
+
+                <select id="user_id" name="user_id"
+                        class="w-full px-4 py-3 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-emerald-500">
+                    <option value="">Belum dihubungkan</option>
+                    @foreach($akunPenghuni as $akun)
+                        <option value="{{ $akun->id }}"
+                            {{ (string) old('user_id', $penghuni->user_id) === (string) $akun->id ? 'selected' : '' }}>
+                            {{ $akun->name }} — {{ $akun->username }} ({{ $akun->email }})
+                        </option>
+                    @endforeach
+                </select>
+
+                <p class="mt-2 text-xs text-slate-400">
+                    Penghuni harus berstatus aktif agar akun dapat login.
+                </p>
+
+                @error('user_id')
+                    <p class="text-red-400 text-sm mt-1">{{ $message }}</p>
+                @enderror
+            </div>
+
             <!-- Kamar -->
             <div class="mb-5">
                 <label class="block text-sm font-medium mb-2">

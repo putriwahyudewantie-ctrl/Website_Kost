@@ -10,6 +10,7 @@ class Penghuni extends Model
 
     protected $fillable = [
         'id_kamar',
+        'user_id',
         'nama',
         'no_hp',
         'alamat',

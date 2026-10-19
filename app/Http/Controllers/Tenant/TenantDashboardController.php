@@ -3,21 +3,15 @@
 namespace App\Http\Controllers\Tenant;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class TenantDashboardController extends Controller
 {
     public function index()
     {
-        // Pastikan pengguna sudah login
-        if (!Auth::check()) {
-            return redirect()->route('tenant.login');
-        }
-
         // Ambil penghuni aktif sesuai akun yang login
         $penghuni = DB::table('penghuni')
-            ->where('user_id', Auth::id())
+            ->where('user_id', auth()->id())
             ->where('status', 'aktif')
             ->first();
 

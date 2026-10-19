@@ -149,6 +149,35 @@
             background: var(--soft);
         }
 
+        .navbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logout-form { margin: 0; }
+
+        .logout-button {
+            min-height: 38px;
+            padding: 0 13px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--surface);
+            color: var(--text);
+            font: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .logout-button:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
         .theme-toggle:focus-visible,
         .feature-card-link:focus-visible {
             outline: 2px solid var(--primary);
@@ -468,17 +497,23 @@
             </div>
         </div>
 
-        <button
-            id="themeToggle"
-            class="theme-toggle"
-            type="button"
-            aria-label="Ganti tema"
-            title="Ganti tema"
-        >
-            <svg class="icon">
-                <use id="themeIcon" href="#i-moon"/>
-            </svg>
-        </button>
+        <div class="navbar-actions">
+            <button
+                id="themeToggle"
+                class="theme-toggle"
+                type="button"
+                aria-label="Ganti tema"
+                title="Ganti tema"
+            >
+                <svg class="icon">
+                    <use id="themeIcon" href="#i-moon"/>
+                </svg>
+            </button>
+            <form class="logout-form" method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button class="logout-button" type="submit">Keluar / ganti akun</button>
+            </form>
+        </div>
 
     </header>
 
