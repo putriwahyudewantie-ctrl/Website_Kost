@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\ArsipPembayaranController;
 use App\Http\Controllers\Admin\KamarController;
 use App\Http\Controllers\Admin\LaporanKeuanganController;
+use App\Http\Controllers\Admin\LayananAduanController;
 use App\Http\Controllers\Admin\NotifikasiWhatsAppController;
 use App\Http\Controllers\Admin\PenghuniController;
 use App\Http\Controllers\Admin\PengingatPembayaranController;
@@ -26,14 +27,11 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::get('/landing', fn () => redirect()->route('login'))->name('landing');
+Route::get('/penghuni/login', fn () => redirect()->route('login'))->name('tenant.login');
 
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [SessionController::class, 'destroy'])->name('logout');
     Route::get('/dashboard', [SessionController::class, 'dashboard'])->name('dashboard');
-
-    Route::get('/pemilik/dashboard', [AdminController::class, 'dashboard'])
-        ->middleware('role:pemilik')
-        ->name('owner.dashboard');
 
     Route::prefix('admin')
         ->name('admin.')
@@ -42,33 +40,20 @@ Route::middleware('auth')->group(function () {
             Route::get('/dashboard', [AdminController::class, 'dashboard'])
                 ->name('dashboard');
 
-            Route::get('/kamar/create', [KamarController::class, 'create'])
-                ->name('kamar.create');
-            Route::get('/kamar', [KamarController::class, 'index'])
-                ->name('kamar');
-            Route::get('/kamar/{id}', [KamarController::class, 'show'])
-                ->name('kamar.show');
-            Route::post('/kamar', [KamarController::class, 'store'])
-                ->name('kamar.store');
-            Route::get('/kamar/{id}/edit', [KamarController::class, 'edit'])
-                ->name('kamar.edit');
-            Route::put('/kamar/{id}', [KamarController::class, 'update'])
-                ->name('kamar.update');
-            Route::delete('/kamar/{id}', [KamarController::class, 'destroy'])
-                ->name('kamar.destroy');
+            Route::get('/kamar', [KamarController::class, 'index'])->name('kamar');
+            Route::get('/kamar/create', [KamarController::class, 'create'])->name('kamar.create');
+            Route::post('/kamar', [KamarController::class, 'store'])->name('kamar.store');
+            Route::get('/kamar/{id}/edit', [KamarController::class, 'edit'])->name('kamar.edit');
+            Route::put('/kamar/{id}', [KamarController::class, 'update'])->name('kamar.update');
+            Route::delete('/kamar/{id}', [KamarController::class, 'destroy'])->name('kamar.destroy');
+            Route::get('/kamar/{id}', [KamarController::class, 'show'])->name('kamar.show');
 
-            Route::get('/penghuni', [PenghuniController::class, 'index'])
-                ->name('penghuni');
-            Route::get('/penghuni/create', [PenghuniController::class, 'create'])
-                ->name('penghuni.create');
-            Route::post('/penghuni', [PenghuniController::class, 'store'])
-                ->name('penghuni.store');
-            Route::get('/penghuni/{id}', [PenghuniController::class, 'show'])
-                ->name('penghuni.show');
-            Route::get('/penghuni/{id}/edit', [PenghuniController::class, 'edit'])
-                ->name('penghuni.edit');
-            Route::put('/penghuni/{id}', [PenghuniController::class, 'update'])
-                ->name('penghuni.update');
+            Route::get('/penghuni', [PenghuniController::class, 'index'])->name('penghuni');
+            Route::get('/penghuni/create', [PenghuniController::class, 'create'])->name('penghuni.create');
+            Route::post('/penghuni', [PenghuniController::class, 'store'])->name('penghuni.store');
+            Route::get('/penghuni/{id}/edit', [PenghuniController::class, 'edit'])->name('penghuni.edit');
+            Route::put('/penghuni/{id}', [PenghuniController::class, 'update'])->name('penghuni.update');
+            Route::get('/penghuni/{id}', [PenghuniController::class, 'show'])->name('penghuni.show');
             Route::put('/penghuni/{id}/nonaktifkan', [
                 PenghuniController::class,
                 'nonaktifkan',
@@ -84,7 +69,17 @@ Route::middleware('auth')->group(function () {
                 ->name('notifikasi-whatsapp');
             Route::get('/laporan-keuangan', [LaporanKeuanganController::class, 'index'])
                 ->name('laporan-keuangan');
+            Route::get('/layanan-aduan', [LayananAduanController::class, 'index'])
+                ->name('layanan-aduan');
+            Route::patch('/layanan-aduan/{id}/status', [
+                LayananAduanController::class,
+                'updateStatus',
+            ])->name('layanan-aduan.update-status');
         });
+
+    Route::get('/pemilik/dashboard', [AdminController::class, 'dashboard'])
+        ->middleware('role:pemilik')
+        ->name('owner.dashboard');
 
     Route::prefix('penghuni')
         ->name('tenant.')

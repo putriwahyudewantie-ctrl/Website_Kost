@@ -11,11 +11,25 @@
 
 <body class="bg-slate-950 text-white">
 
-    <div class="min-h-screen flex">
+        <!-- LAYOUT UTAMA -->
+    <div style="min-height: 100vh;">
 
         <!-- SIDEBAR -->
-        <aside class="w-64 bg-slate-900 border-r border-slate-800 p-5">
+        <aside style="
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 256px;
+            box-sizing: border-box;
+            background-color: #0f172a;
+            border-right: 1px solid #1e293b;
+            padding: 20px;
+            overflow-y: auto;
+            z-index: 1000;
+        ">
 
+            <!-- LOGO -->
             <div class="mb-8">
                 <h1 class="text-xl font-bold">
                     Kost<span class="text-emerald-400">Ku</span>
@@ -27,62 +41,83 @@
             </div>
 
             <!-- MENU -->
-            <nav class="space-y-2">
 
-            <!-- DASHBOARD -->
-            <a href="{{ route('admin.dashboard') }}"
-            class="block px-4 py-3 rounded-lg {{ request()->routeIs('admin.dashboard') ? 'bg-slate-800' : '' }} hover:bg-slate-800">
-                Dashboard
-            </a>
+<!-- MENU SIDEBAR -->
+<nav class="space-y-2">
 
-            <!-- ARSIP PEMBAYARAN -->
-            <a href="{{ route('admin.pembayaran.arsip') }}"
-                class="block px-4 py-3 rounded-lg {{ request()->routeIs('admin.pembayaran.arsip') ? 'bg-slate-800' : '' }} hover:bg-slate-800">
-                    Arsip Pembayaran
-                </a>
+    <!-- DASHBOARD -->
+    <a href="{{ route('admin.dashboard') }}"
+       class="flex items-center gap-3 px-4 py-3 rounded-lg {{ request()->routeIs('admin.dashboard') ? 'bg-slate-800' : '' }} hover:bg-slate-800">
+        <span>🏠</span>
+        <span>Dashboard</span>
+    </a>
 
-            <!-- PENGINGAT -->
-            <a href="{{ route('admin.pengingat-pembayaran') }}"
-                class="block px-4 py-3 rounded-lg {{ request()->routeIs('admin.pengingat-pembayaran') ? 'bg-slate-800' : '' }} hover:bg-slate-800">
-                    Pengingat Pembayaran
-            </a>
+    <!-- ARSIP PEMBAYARAN -->
+    <a href="{{ route('admin.pembayaran.arsip') }}"
+       class="flex items-center gap-3 px-4 py-3 rounded-lg {{ request()->routeIs('admin.pembayaran.arsip') ? 'bg-slate-800' : '' }} hover:bg-slate-800">
+        <span>📁</span>
+        <span>Arsip Pembayaran</span>
+    </a>
 
-            <!-- WHATSAPP -->
-            <a href="{{ route('admin.notifikasi-whatsapp') }}"
-                class="block px-4 py-3 rounded-lg {{ request()->routeIs('admin.notifikasi-whatsapp') ? 'bg-slate-800' : '' }} hover:bg-slate-800">
-                    Notifikasi WhatsApp
-            </a>
+    <!-- PENGINGAT PEMBAYARAN -->
+    <a href="{{ route('admin.pengingat-pembayaran') }}"
+       class="flex items-center gap-3 px-4 py-3 rounded-lg {{ request()->routeIs('admin.pengingat-pembayaran') ? 'bg-slate-800' : '' }} hover:bg-slate-800">
+        <span>🔔</span>
+        <span>Pengingat Pembayaran</span>
+    </a>
 
-            <!-- KAMAR -->
-            <a href="{{ url('/admin/kamar') }}"
-            class="block px-4 py-3 rounded-lg {{ request()->routeIs('admin.kamar') ? 'bg-slate-800' : '' }} hover:bg-slate-800">
-                Manajemen Kamar
-            </a>
+    <!-- NOTIFIKASI WHATSAPP -->
+    <a href="{{ route('admin.notifikasi-whatsapp') }}"
+       class="flex items-center gap-3 px-4 py-3 rounded-lg {{ request()->routeIs('admin.notifikasi-whatsapp') ? 'bg-slate-800' : '' }} hover:bg-slate-800">
+        <span>💬</span>
+        <span>Notifikasi WhatsApp</span>
+    </a>
 
-            <!-- LAPORAN -->
-             <a href="{{ route('admin.laporan-keuangan') }}"
-                class="block px-4 py-3 rounded-lg {{ request()->routeIs('admin.laporan-keuangan') ? 'bg-slate-800' : '' }} hover:bg-slate-800">
-                Laporan Keuangan
-            </a>
+    <!-- MANAJEMEN KAMAR -->
+    <a href="{{ url('/admin/kamar') }}"
+       class="flex items-center gap-3 px-4 py-3 rounded-lg {{ request()->routeIs('admin.kamar') ? 'bg-slate-800' : '' }} hover:bg-slate-800">
+        <span>🛠️</span>
+        <span>Manajemen Kamar</span>
+    </a>
 
-            <!-- DATA PENGHUNI -->
-            <a href="{{ route('admin.penghuni') }}"
-                class="block px-4 py-3 rounded-lg {{ request()->routeIs('admin.penghuni') ? 'bg-slate-800' : '' }} hover:bg-slate-800">
-                    Data Penghuni
-            </a>
+    <!-- LAPORAN KEUANGAN -->
+    <a href="{{ route('admin.laporan-keuangan') }}"
+       class="flex items-center gap-3 px-4 py-3 rounded-lg {{ request()->routeIs('admin.laporan-keuangan') ? 'bg-slate-800' : '' }} hover:bg-slate-800">
+        <span>📊</span>
+        <span>Laporan Keuangan</span>
+    </a>
 
-            <!-- ARSIP PENGHUNI -->
-            <a href="{{ route('admin.penghuni.arsip') }}"
-                class="block px-4 py-3 rounded-lg {{ request()->routeIs('admin.penghuni.arsip') ? 'bg-slate-800' : '' }} hover:bg-slate-800">
-                    Arsip Penghuni
-            </a>
+    <!-- LAYANAN ADUAN -->
+    <a href="{{ route('admin.layanan-aduan') }}"
+       class="flex items-center gap-3 px-4 py-3 rounded-lg {{ request()->routeIs('admin.layanan-aduan') ? 'bg-slate-800' : '' }} hover:bg-slate-800">
+        <span>🛠️</span>
+        <span>Layanan Aduan</span>
+    </a>
 
-        </nav>
+    <!-- DATA PENGHUNI -->
+    <a href="{{ route('admin.penghuni') }}"
+       class="flex items-center gap-3 px-4 py-3 rounded-lg {{ request()->routeIs('admin.penghuni') ? 'bg-slate-800' : '' }} hover:bg-slate-800">
+        <span>👥</span>
+        <span>Data Penghuni</span>
+    </a>
+
+    <!-- ARSIP PENGHUNI -->
+    <a href="{{ route('admin.penghuni.arsip') }}"
+       class="flex items-center gap-3 px-4 py-3 rounded-lg {{ request()->routeIs('admin.penghuni.arsip') ? 'bg-slate-800' : '' }} hover:bg-slate-800">
+        <span>📄</span>
+        <span>Arsip Penghuni</span>
+    </a>
+
+</nav>
         </aside>
 
 
-        <!-- CONTENT -->
-        <main class="flex-1">
+        <!-- AREA KONTEN -->
+        <div style="
+            margin-left: 256px;
+            min-height: 100vh;
+            min-width: 0;
+        ">
 
             <!-- TOPBAR -->
             <header class="h-16 border-b border-slate-800 bg-slate-900 px-6 flex items-center justify-between">
@@ -107,13 +142,13 @@
             </header>
 
             <!-- PAGE CONTENT -->
-            <div class="p-6">
+            <main class="p-6 min-w-0">
 
                 @yield('content')
 
-            </div>
+            </main>
 
-        </main>
+        </div>
 
     </div>
 
