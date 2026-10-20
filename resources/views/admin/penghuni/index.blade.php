@@ -16,14 +16,16 @@
             </h1>
 
             <p class="text-slate-400 mt-1">
-                Kelola data penghuni kost.
+                Pantau data penghuni kost.
             </p>
         </div>
 
-        <a href="{{ route('admin.penghuni.create') }}"
-           class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white">
-            + Tambah Penghuni
-        </a>
+        @if (auth()->user()->role === 'admin')
+            <a href="{{ route('admin.penghuni.create') }}"
+               class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white">
+                + Tambah Penghuni
+            </a>
+        @endif
 
     </div>
 
@@ -138,25 +140,27 @@
                                         Detail
                                     </a>
 
-                                    <a href="{{ route('admin.penghuni.edit', $item->id) }}"
-                                    class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-sm">
-                                        Edit
-                                    </a>
+                                    @if (auth()->user()->role === 'admin')
+                                        <a href="{{ route('admin.penghuni.edit', $item->id) }}"
+                                        class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-sm">
+                                            Edit
+                                        </a>
 
-                                    @if($item->status == 'aktif')
-                                        <form action="{{ route('admin.penghuni.nonaktifkan', $item->id) }}"
-                                            method="POST"
-                                            onsubmit="return confirm('Yakin ingin mengarsipkan penghuni ini?')">
+                                        @if($item->status == 'aktif')
+                                            <form action="{{ route('admin.penghuni.nonaktifkan', $item->id) }}"
+                                                method="POST"
+                                                onsubmit="return confirm('Yakin ingin mengarsipkan penghuni ini?')">
 
-                                            @csrf
-                                            @method('PUT')
+                                                @csrf
+                                                @method('PUT')
 
-                                            <button type="submit"
-                                                    style="padding: 6px 12px; border-radius: 8px; background-color: #ef4444; color: white; border: none; cursor: pointer;">
-                                                Arsipkan
-                                            </button>
+                                                <button type="submit"
+                                                        style="padding: 6px 12px; border-radius: 8px; background-color: #ef4444; color: white; border: none; cursor: pointer;">
+                                                    Arsipkan
+                                                </button>
 
-                                        </form>
+                                            </form>
+                                        @endif
                                     @endif
 
                                 </div>

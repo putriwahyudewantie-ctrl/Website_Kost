@@ -46,8 +46,8 @@
 <nav class="space-y-2">
 
     <!-- DASHBOARD -->
-    <a href="{{ route('admin.dashboard') }}"
-       class="flex items-center gap-3 px-4 py-3 rounded-lg {{ request()->routeIs('admin.dashboard') ? 'bg-slate-800' : '' }} hover:bg-slate-800">
+    <a href="{{ auth()->user()->role === 'pemilik' ? route('owner.dashboard') : route('admin.dashboard') }}"
+       class="flex items-center gap-3 px-4 py-3 rounded-lg {{ request()->routeIs('admin.dashboard', 'owner.dashboard') ? 'bg-slate-800' : '' }} hover:bg-slate-800">
         <span>🏠</span>
         <span>Dashboard</span>
     </a>
@@ -66,12 +66,14 @@
         <span>Pengingat Pembayaran</span>
     </a>
 
-    <!-- NOTIFIKASI WHATSAPP -->
-    <a href="{{ route('admin.notifikasi-whatsapp') }}"
-       class="flex items-center gap-3 px-4 py-3 rounded-lg {{ request()->routeIs('admin.notifikasi-whatsapp') ? 'bg-slate-800' : '' }} hover:bg-slate-800">
-        <span>💬</span>
-        <span>Notifikasi WhatsApp</span>
-    </a>
+    @if (auth()->user()->role === 'admin')
+        <!-- NOTIFIKASI WHATSAPP -->
+        <a href="{{ route('admin.notifikasi-whatsapp') }}"
+           class="flex items-center gap-3 px-4 py-3 rounded-lg {{ request()->routeIs('admin.notifikasi-whatsapp') ? 'bg-slate-800' : '' }} hover:bg-slate-800">
+            <span>💬</span>
+            <span>Notifikasi WhatsApp</span>
+        </a>
+    @endif
 
     <!-- MANAJEMEN KAMAR -->
     <a href="{{ url('/admin/kamar') }}"

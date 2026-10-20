@@ -160,10 +160,12 @@
             Kembali
         </a>
 
-        <a href="{{ route('admin.kamar.edit', $kamar->id) }}"
-           class="px-5 py-3 rounded-lg bg-blue-500 hover:bg-blue-600 text-white">
-            Edit Kamar
-        </a>
+        @if (auth()->user()->role === 'admin')
+            <a href="{{ route('admin.kamar.edit', $kamar->id) }}"
+               class="px-5 py-3 rounded-lg bg-blue-500 hover:bg-blue-600 text-white">
+                Edit Kamar
+            </a>
+        @endif
 
     </div>
 

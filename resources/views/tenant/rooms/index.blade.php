@@ -12,7 +12,8 @@
 
     <script>
         (function () {
-            const saved = localStorage.getItem('kostgo-theme')
+            const saved = localStorage.getItem('KostGo-theme')
+                ?? localStorage.getItem('kostgo-theme')
                 ?? localStorage.getItem('kosthub-theme');
 
             const preferredDark = window.matchMedia(
@@ -911,7 +912,7 @@
             const next = current === 'dark' ? 'light' : 'dark';
 
             document.documentElement.dataset.theme = next;
-            localStorage.setItem('kostgo-theme', next);
+            localStorage.setItem('KostGo-theme', next);
         });
 
         const filterButtons = document.querySelectorAll('.filter-btn');

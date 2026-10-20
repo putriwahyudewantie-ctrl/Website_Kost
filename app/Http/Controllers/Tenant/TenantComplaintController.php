@@ -30,7 +30,7 @@ class TenantComplaintController extends Controller
             ->where('id', $penghuni->id_kamar)
             ->first();
 
-        if (!$kamar || !$kamar->cabang_id) {
+        if (!$kamar) {
             abort(404, 'Data kamar penghuni tidak ditemukan.');
         }
 
@@ -38,9 +38,10 @@ class TenantComplaintController extends Controller
             ->where('id', $kamar->cabang_id)
             ->first();
 
-        if (!$cabang) {
-            abort(404, 'Cabang kost tidak ditemukan.');
-        }
+        $cabang ??= (object) [
+            'id' => null,
+            'nama_cabang' => 'KostKu',
+        ];
 
         return compact('penghuni', 'kamar', 'cabang');
     }

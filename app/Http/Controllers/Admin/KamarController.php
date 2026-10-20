@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Kamar;
 use App\Models\FotoKamar;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class KamarController extends Controller
 {
@@ -19,14 +20,14 @@ class KamarController extends Controller
     public function show($id)
     {
         $kamar = Kamar::with('fotoKamar')->findOrFail($id);
+        $kamar->setRelation(
+            'fotoKamar',
+            $kamar->fotoKamar
+                ->filter(fn (FotoKamar $foto) => Storage::disk('public')->exists($foto->foto))
+                ->values()
+        );
 
-        $foto = [];
-
-        foreach ($kamar->fotoKamar as $item) {
-            $foto[] = asset('storage/' . $item->foto);
-        }
-
-        return view('admin.kamar.show', compact('kamar', 'foto'));
+        return view('admin.kamar.show', compact('kamar'));
     }
 
     public function create()

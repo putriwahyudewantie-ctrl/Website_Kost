@@ -22,7 +22,7 @@
                 </h1>
 
                 <p class="text-sm md:text-base text-slate-400 mt-3 max-w-xl leading-relaxed">
-                    Kelola kamar, pantau penghuni, dan awasi pembayaran kost
+                    Pantau kamar, penghuni, dan pembayaran kost dari satu dashboard.
                     melalui satu dashboard yang praktis.
                 </p>
             </div>
@@ -166,6 +166,35 @@
         </div>
     </section>
 
+    @if (auth()->user()->role === 'admin')
+        <section class="mb-9 rounded-2xl border border-cyan-400/20 bg-cyan-400/5 p-5 md:p-6">
+            <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300 mb-2">
+                        Koneksi akun penghuni
+                    </p>
+                    <h2 class="text-lg font-bold text-white">
+                        {{ $akunPenghuniBelumTerhubung }} akun menunggu ditautkan
+                    </h2>
+                    <p class="text-sm text-slate-400 mt-1">
+                        Tautkan akun yang sudah mendaftar ke data penghuni aktif agar mereka dapat masuk ke portal.
+                    </p>
+                </div>
+
+                @if ($akunPenghuniBelumTerhubung > 0)
+                    <a href="{{ route('admin.penghuni.create') }}"
+                       class="inline-flex shrink-0 items-center justify-center rounded-lg bg-cyan-500 px-4 py-3 font-semibold text-slate-950 hover:bg-cyan-400">
+                        Hubungkan akun
+                    </a>
+                @else
+                    <span class="inline-flex shrink-0 items-center rounded-lg border border-emerald-400/20 bg-emerald-400/10 px-4 py-3 text-sm font-semibold text-emerald-300">
+                        Semua akun sudah terhubung
+                    </span>
+                @endif
+            </div>
+        </section>
+    @endif
+
 
     <!-- RINGKASAN KONDISI KOST -->
     <section class="mb-10">
@@ -284,7 +313,7 @@
                 </div>
                 <h3 class="font-semibold text-white mt-5">Arsip Pembayaran</h3>
                 <p class="text-sm text-slate-400 mt-2 leading-relaxed">
-                    Lihat dan kelola riwayat pembayaran penghuni.
+                    Lihat riwayat pembayaran penghuni.
                 </p>
             </a>
 
@@ -300,12 +329,13 @@
                 </div>
                 <h3 class="font-semibold text-white mt-5">Pengingat Pembayaran</h3>
                 <p class="text-sm text-slate-400 mt-2 leading-relaxed">
-                    Pantau dan atur pengingat jatuh tempo pembayaran.
+                    Pantau tagihan dan status jatuh tempo pembayaran.
                 </p>
             </a>
 
 
             <!-- NOTIFIKASI WHATSAPP -->
+            @if (auth()->user()->role === 'admin')
             <a href="{{ route('admin.notifikasi-whatsapp') }}"
                class="group flex flex-col bg-slate-900 border border-slate-800 rounded-2xl p-5 hover:border-green-400/50 hover:bg-slate-800/70 transition duration-300">
                 <div class="flex items-center justify-between">
@@ -319,6 +349,7 @@
                     Kelola informasi dan pengingat untuk penghuni.
                 </p>
             </a>
+            @endif
 
 
             <!-- MANAJEMEN KAMAR -->
@@ -332,7 +363,7 @@
                 </div>
                 <h3 class="font-semibold text-white mt-5">Manajemen Kamar</h3>
                 <p class="text-sm text-slate-400 mt-2 leading-relaxed">
-                    Kelola kamar dan pantau status ketersediaannya.
+                    Pantau data kamar dan status ketersediaannya.
                 </p>
             </a>
 
@@ -364,7 +395,7 @@
                 </div>
                 <h3 class="font-semibold text-white mt-5">Layanan Aduan</h3>
                 <p class="text-sm text-slate-400 mt-2 leading-relaxed">
-                    Kelola laporan kerusakan dan keluhan penghuni.
+                    Pantau laporan kerusakan dan keluhan penghuni.
                 </p>
             </a>
 
@@ -380,7 +411,7 @@
                 </div>
                 <h3 class="font-semibold text-white mt-5">Data Penghuni</h3>
                 <p class="text-sm text-slate-400 mt-2 leading-relaxed">
-                    Lihat dan kelola data penghuni kost.
+                    Lihat data penghuni kost.
                 </p>
             </a>
 

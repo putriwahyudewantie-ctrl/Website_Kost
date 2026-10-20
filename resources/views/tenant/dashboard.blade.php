@@ -252,6 +252,12 @@
             font-weight: 600;
         }
 
+        .banner-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
         .branch-badge .icon {
             width: 16px;
             height: 16px;
@@ -533,12 +539,22 @@
                 kostmu dalam satu tempat yang nyaman.
             </p>
 
-            <div class="branch-badge">
-                <svg class="icon">
-                    <use href="#i-pin"/>
-                </svg>
+            <div class="banner-badges">
+                <div class="branch-badge">
+                    <svg class="icon">
+                        <use href="#i-pin"/>
+                    </svg>
 
-                {{ $cabang->nama_cabang }}
+                    {{ $cabang->nama_cabang }}
+                </div>
+
+                <div class="branch-badge">
+                    <svg class="icon">
+                        <use href="#i-bed"/>
+                    </svg>
+
+                    Kamar {{ $kamar->nomor_kamar }}
+                </div>
             </div>
 
         </section>

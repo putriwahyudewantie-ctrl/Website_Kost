@@ -34,9 +34,10 @@ class TenantRoomController extends Controller
             ->where('id', $kamar->cabang_id)
             ->first();
 
-        if (!$cabang) {
-            abort(404, 'Cabang kost tidak ditemukan.');
-        }
+        $cabang ??= (object) [
+            'id' => null,
+            'nama_cabang' => 'KostKu',
+        ];
 
         // Hanya ambil daftar kamar dalam cabang penghuni tersebut.
         $daftarKamar = DB::table('kamar')

@@ -33,6 +33,15 @@ class SessionController extends Controller
 
     public function register(Request $request): RedirectResponse
     {
+        $request->merge([
+            'username' => is_string($request->input('username'))
+                ? strtolower(trim($request->input('username')))
+                : $request->input('username'),
+            'email' => is_string($request->input('email'))
+                ? strtolower(trim($request->input('email')))
+                : $request->input('email'),
+        ]);
+
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'username' => ['required', 'string', 'min:3', 'max:50', 'alpha_dash', Rule::unique('users', 'username')],
@@ -78,9 +87,13 @@ class SessionController extends Controller
         $field = filter_var($identifier, FILTER_VALIDATE_EMAIL)
             ? 'email'
             : 'username';
+        $normalizedIdentifier = mb_strtolower($identifier);
 
         if (!Auth::attempt([
-            $field => $field === 'username' ? strtolower($identifier) : $identifier,
+            $field => static fn ($query) => $query->whereRaw(
+                'LOWER('.$field.') = ?',
+                [$normalizedIdentifier]
+            ),
             'password' => $validated['password'],
         ])) {
             return back()
@@ -102,7 +115,9 @@ class SessionController extends Controller
                 $request->session()->regenerateToken();
 
                 return back()
-                    ->withErrors([$inputName => 'Akun ini belum terdaftar sebagai penghuni aktif.'])
+                    ->withErrors([
+                        $inputName => 'Password benar, tetapi akun ini belum ditautkan ke data penghuni aktif dan kamar. Minta admin menghubungkan akunmu melalui menu Data Penghuni.',
+                    ])
                     ->onlyInput($inputName);
             }
         }

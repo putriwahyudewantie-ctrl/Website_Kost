@@ -14,14 +14,16 @@
             </h1>
 
             <p class="text-slate-400 mt-1">
-                Kelola data dan status kamar kost.
+                Pantau data dan status kamar kost.
             </p>
         </div>
 
-        <a href="{{ url('/admin/kamar/create') }}"
-            class="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-lg transition">
-            + Tambah Kamar
-        </a>
+        @if (auth()->user()->role === 'admin')
+            <a href="{{ route('admin.kamar.create') }}"
+                class="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-lg transition">
+                + Tambah Kamar
+            </a>
+        @endif
 
     </div>
 
@@ -109,25 +111,31 @@
 
                                 <div class="flex gap-2">
 
-                                    <a href="{{ route('admin.kamar.edit', $item->id) }}"
+                                    <a href="{{ route('admin.kamar.show', $item->id) }}"
                                         class="px-3 py-1 rounded-lg bg-blue-500 hover:bg-blue-600 text-white text-sm">
-                                        Edit
+                                        Detail
                                     </a>
 
-                                    <form action="{{ route('admin.kamar.destroy', $item->id) }}"
-                                        method="POST"
-                                        class="inline">
+                                    @if (auth()->user()->role === 'admin')
+                                        <a href="{{ route('admin.kamar.edit', $item->id) }}"
+                                            class="px-3 py-1 rounded-lg bg-indigo-500 hover:bg-indigo-600 text-white text-sm">
+                                            Edit
+                                        </a>
 
-                                        @csrf
-                                        @method('DELETE')
+                                        <form action="{{ route('admin.kamar.destroy', $item->id) }}"
+                                            method="POST"
+                                            class="inline">
 
-                                        <button type="submit"
-                                                class="px-3 py-1 rounded-lg text-white text-sm"
-                                                style="background-color: #ef4444;">
-                                            Hapus
-                                        </button>
+                                            @csrf
+                                            @method('DELETE')
 
-                                    </form>
+                                            <button type="submit"
+                                                    class="px-3 py-1 rounded-lg text-white text-sm"
+                                                    style="background-color: #ef4444;">
+                                                Hapus
+                                            </button>
+                                        </form>
+                                    @endif
 
                                 </div>
 

@@ -49,7 +49,7 @@ class PenghuniController extends Controller
             ->where('role', 'tenant')
             ->where(function ($query) use ($penghuni) {
                 $query->whereDoesntHave('penghuni')
-                    ->orWhereKey($penghuni->user_id);
+                    ->orWhere('id', $penghuni->user_id);
             })
             ->orderBy('name')
             ->get();

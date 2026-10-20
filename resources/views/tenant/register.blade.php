@@ -52,7 +52,7 @@
 
         <div class="eyebrow">Pendaftaran penghuni</div>
         <h1>Buat akun baru</h1>
-        <p class="intro">Pilih nama akun dan password sendiri. Gunakan Gmail yang aktif agar akunmu dapat dikenali pengelola kost.</p>
+        <p class="intro">Isi nama dan username pilihanmu, gunakan alamat Gmail milikmu, lalu buat password sendiri. Kredensial penghuni berbeda dari akun admin dan pemilik.</p>
 
         <div class="notice">
             Setelah mendaftar, minta admin/pemilik menghubungkan akunmu ke data penghuni aktif. Akun baru belum bisa membuka dashboard sebelum dihubungkan.
@@ -82,14 +82,14 @@
             <div class="field">
                 <label for="email">Email Gmail</label>
                 <input id="email" name="email" type="email" value="{{ old('email') }}" autocomplete="email" required maxlength="255" pattern="[^@\s]+@gmail\.com" placeholder="nama@gmail.com">
-                <span class="hint">Wajib menggunakan alamat yang berakhiran @gmail.com.</span>
+                <span class="hint">Bagian sebelum @gmail.com bebas, misalnya nama atau kombinasi yang kamu pilih. Email harus berakhiran @gmail.com.</span>
                 @error('email') <span class="error">{{ $message }}</span> @enderror
             </div>
 
             <div class="field">
                 <label for="password">Password</label>
                 <input id="password" name="password" type="password" autocomplete="new-password" required minlength="6">
-                <span class="hint">Minimal 6 karakter.</span>
+                <span class="hint">Buat password sendiri, minimal 6 karakter. Password ini tidak harus sama dengan akun admin atau pemilik.</span>
                 @error('password') <span class="error">{{ $message }}</span> @enderror
             </div>
 

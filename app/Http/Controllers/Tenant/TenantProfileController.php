@@ -37,9 +37,10 @@ class TenantProfileController extends Controller
             ->where('id', $kamar->cabang_id)
             ->first();
 
-        if (!$cabang) {
-            abort(404, 'Cabang kost tidak ditemukan.');
-        }
+        $cabang ??= (object) [
+            'id' => null,
+            'nama_cabang' => 'KostKu',
+        ];
 
         // Ambil seluruh data pembayaran milik penghuni ini saja.
         $pembayaran = DB::table('pembayaran')

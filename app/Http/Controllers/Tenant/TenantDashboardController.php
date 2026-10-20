@@ -34,9 +34,10 @@ class TenantDashboardController extends Controller
             ->where('id', $kamar->cabang_id)
             ->first();
 
-        if (!$cabang) {
-            abort(404, 'Cabang kost tidak ditemukan.');
-        }
+        $cabang ??= (object) [
+            'id' => null,
+            'nama_cabang' => 'KostKu',
+        ];
 
         // Hitung status kamar khusus cabang penghuni
         $jumlahKosong = DB::table('kamar')

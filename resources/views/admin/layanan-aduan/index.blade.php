@@ -8,7 +8,7 @@
     <div>
         <h1 class="text-2xl font-bold">Layanan Aduan</h1>
         <p class="mt-1 text-sm text-slate-400">
-            Kelola laporan kerusakan dan keluhan penghuni kost.
+            Pantau laporan kerusakan dan keluhan penghuni kost.
         </p>
     </div>
 
@@ -112,39 +112,41 @@
                                 {{ $item->created_at ? \Carbon\Carbon::parse($item->created_at)->format('d/m/Y H:i') : '-' }}
                             </td>
 
-                            {{-- Form ubah status --}}
                             <td class="min-w-40 px-5 py-4">
-                                <form
-                                    action="{{ route('admin.layanan-aduan.update-status', $item->id) }}"
-                                    method="POST"
-                                    class="flex flex-col gap-2">
+                                @if (auth()->user()->role === 'admin')
+                                    <form
+                                        action="{{ route('admin.layanan-aduan.update-status', $item->id) }}"
+                                        method="POST"
+                                        class="flex flex-col gap-2">
 
-                                    @csrf
-                                    @method('PATCH')
+                                        @csrf
+                                        @method('PATCH')
 
-                                    <select
-                                        name="status"
-                                        onchange="this.form.requestSubmit()"
-                                        aria-label="Ubah status aduan {{ $item->judul }}"
-                                        class="w-full rounded-lg border border-slate-600 bg-slate-900 px-3 py-2 text-xs text-white focus:border-emerald-500 focus:outline-none">
+                                        <select
+                                            name="status"
+                                            onchange="this.form.requestSubmit()"
+                                            aria-label="Ubah status aduan {{ $item->judul }}"
+                                            class="w-full rounded-lg border border-slate-600 bg-slate-900 px-3 py-2 text-xs text-white focus:border-emerald-500 focus:outline-none">
 
-                                        <option value="menunggu"
-                                            {{ $item->status === 'menunggu' ? 'selected' : '' }}>
-                                            Menunggu
-                                        </option>
+                                            <option value="menunggu"
+                                                {{ $item->status === 'menunggu' ? 'selected' : '' }}>
+                                                Menunggu
+                                            </option>
 
-                                        <option value="diproses"
-                                            {{ $item->status === 'diproses' ? 'selected' : '' }}>
-                                            Diproses
-                                        </option>
+                                            <option value="diproses"
+                                                {{ $item->status === 'diproses' ? 'selected' : '' }}>
+                                                Diproses
+                                            </option>
 
-                                        <option value="selesai"
-                                            {{ $item->status === 'selesai' ? 'selected' : '' }}>
-                                            Selesai
-                                        </option>
-                                    </select>
-
-                                </form>
+                                            <option value="selesai"
+                                                {{ $item->status === 'selesai' ? 'selected' : '' }}>
+                                                Selesai
+                                            </option>
+                                        </select>
+                                    </form>
+                                @else
+                                    <span class="capitalize">{{ $item->status }}</span>
+                                @endif
                             </td>
 
                         </tr>
