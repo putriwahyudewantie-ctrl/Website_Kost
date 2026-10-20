@@ -18,14 +18,6 @@ class DashboardSampleDataSeeder extends Seeder
             'Dimas Saputra',
             'Raina Putri',
         ];
-        $roomDescriptions = [
-            'Kamar mandi dalam, AC, lemari pakaian, dan meja belajar.',
-            'Kamar mandi dalam, Wi-Fi, lemari pakaian, dan kasur.',
-            'Kamar mandi dalam, kipas angin, lemari pakaian, dan meja belajar.',
-            'Kamar mandi dalam, AC, Wi-Fi, dan lemari pakaian.',
-            'Kamar mandi dalam, kasur, lemari pakaian, dan akses dapur bersama.',
-        ];
-
         $roomCount = Kamar::count();
         $activeTenantCount = Penghuni::where('status', 'aktif')->count();
         $occupiedRoomCount = Kamar::where('status', 'terisi')->count();
@@ -34,25 +26,20 @@ class DashboardSampleDataSeeder extends Seeder
         $tenantsToAdd = max(0, 5 - $activeTenantCount);
         $occupiedRoomsToAdd = min($roomsToAdd, max(0, 5 - $occupiedRoomCount));
         $newOccupiedRooms = [];
+        $sampleRoomIds = [];
         $newRoomsCreated = 0;
-        $roomNumberIndex = 1;
 
         while ($newRoomsCreated < $roomsToAdd) {
-            $roomNumber = sprintf('D-%02d', $roomNumberIndex);
-            $roomNumberIndex++;
-
-            if (Kamar::where('nomor_kamar', $roomNumber)->exists()) {
-                continue;
-            }
-
             $isOccupied = $newRoomsCreated < $occupiedRoomsToAdd;
+            $roomType = ['Standar', 'Premium', 'Eksklusif'][$newRoomsCreated % 3];
             $room = Kamar::create([
-                'nomor_kamar' => $roomNumber,
-                'tipe_kamar' => $roomNumberIndex % 2 === 0 ? 'Standar' : 'Eksklusif',
-                'harga' => $roomNumberIndex % 2 === 0 ? 1000000 : 1500000,
+                'nomor_kamar' => $this->nextRoomNumber($roomType),
+                'tipe_kamar' => $roomType,
+                'harga' => Kamar::TYPES[$roomType]['price'],
                 'status' => $isOccupied ? 'terisi' : 'tersedia',
-                'keterangan' => $roomDescriptions[($roomNumberIndex - 2) % count($roomDescriptions)],
+                'keterangan' => implode(', ', Kamar::TYPES[$roomType]['facilities']),
             ]);
+            $sampleRoomIds[] = $room->id;
 
             if ($isOccupied) {
                 $newOccupiedRooms[] = $room;
@@ -70,8 +57,6 @@ class DashboardSampleDataSeeder extends Seeder
             ]);
         }
 
-        $sampleRoomIds = Kamar::where('nomor_kamar', 'like', 'D-%')
-            ->pluck('id');
         $placeholderTenants = Penghuni::whereIn('id_kamar', $sampleRoomIds)
             ->where('nama', 'like', 'Penghuni Demo%')
             ->orderBy('id')
@@ -85,9 +70,9 @@ class DashboardSampleDataSeeder extends Seeder
 
         foreach (Kamar::whereIn('id', $sampleRoomIds)
             ->where('keterangan', 'Data contoh dashboard')
-            ->get() as $index => $room) {
+            ->get() as $room) {
             $room->update([
-                'keterangan' => $roomDescriptions[$index % count($roomDescriptions)],
+                'keterangan' => implode(', ', Kamar::TYPES[$room->tipe_kamar]['facilities']),
             ]);
         }
 
@@ -120,6 +105,23 @@ class DashboardSampleDataSeeder extends Seeder
                     'metode_pembayaran' => $unpaid ? null : 'transfer',
                 ]
             );
+        }
+    }
+
+    private function nextRoomNumber(string $roomType): string
+    {
+        $prefix = match ($roomType) {
+            'Standar' => 'A',
+            'Premium' => 'B',
+            'Eksklusif' => 'C',
+        };
+
+        for ($sequence = 1; ; $sequence++) {
+            $roomNumber = sprintf('%s-%02d', $prefix, $sequence);
+
+            if (!Kamar::where('nomor_kamar', $roomNumber)->exists()) {
+                return $roomNumber;
+            }
         }
     }
 }

@@ -22,40 +22,36 @@
         <form action="{{ route('admin.kamar.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
 
-            <!-- NOMOR KAMAR -->
-            <div class="mb-5">
-                <label class="block text-sm font-medium mb-2">
-                    Nomor Kamar
-                </label>
-
-                <input type="text"
-                       name="nomor_kamar"
-                       class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-emerald-400"
-                       placeholder="Contoh: A01">
-            </div>
-
             <!-- TIPE KAMAR -->
             <div class="mb-5">
                 <label class="block text-sm font-medium mb-2">
                     Tipe Kamar
                 </label>
 
-                <input type="text"
-                       name="tipe_kamar"
-                       class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-emerald-400"
-                       placeholder="Contoh: Standard">
+                <select id="tipe_kamar" name="tipe_kamar" required
+                        class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-emerald-400">
+                    <option value="">Pilih tipe kamar</option>
+                    <option value="Standar" {{ old('tipe_kamar') === 'Standar' ? 'selected' : '' }}>Standar (A-01, A-02, ...)</option>
+                    <option value="Premium" {{ old('tipe_kamar') === 'Premium' ? 'selected' : '' }}>Premium (B-01, B-02, ...)</option>
+                    <option value="Eksklusif" {{ old('tipe_kamar') === 'Eksklusif' ? 'selected' : '' }}>Eksklusif (C-01, C-02, ...)</option>
+                </select>
+                @error('tipe_kamar')
+                    <p class="mt-2 text-sm text-red-400">{{ $message }}</p>
+                @enderror
+                <p class="mt-2 text-sm text-slate-400">Nomor, harga, dan fasilitas kamar ditentukan otomatis berdasarkan tipe.</p>
             </div>
 
             <!-- HARGA -->
             <div class="mb-5">
                 <label class="block text-sm font-medium mb-2">
-                    Harga
+                    Harga per bulan (Rp)
                 </label>
 
                 <input type="number"
-                       name="harga"
+                       id="harga"
+                       readonly
                        class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-emerald-400"
-                       placeholder="Contoh: 750000">
+                       placeholder="Pilih tipe kamar">
             </div>
 
             <!-- STATUS -->
@@ -69,6 +65,7 @@
 
                     <option value="tersedia">Tersedia</option>
                     <option value="terisi">Terisi</option>
+                    <option value="perbaikan">Perbaikan</option>
 
                 </select>
             </div>
@@ -79,10 +76,11 @@
                     Keterangan
                 </label>
 
-                <textarea name="keterangan"
+                <textarea id="keterangan"
                           rows="4"
+                          readonly
                           class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-emerald-400"
-                          placeholder="Keterangan kamar (opsional)"></textarea>
+                          placeholder="Fasilitas kamar tampil otomatis setelah tipe dipilih"></textarea>
             </div>
 
             <!-- FOTO KAMAR -->
@@ -122,5 +120,21 @@
     </div>
 
 </div>
+
+<script>
+    const roomTypeDetails = @json(\App\Models\Kamar::TYPES);
+    const roomTypeSelect = document.getElementById('tipe_kamar');
+    const roomPrice = document.getElementById('harga');
+    const roomFacilities = document.getElementById('keterangan');
+
+    function updateRoomDetails() {
+        const details = roomTypeDetails[roomTypeSelect.value];
+        roomPrice.value = details ? details.price : '';
+        roomFacilities.value = details ? details.facilities.join(', ') : '';
+    }
+
+    roomTypeSelect.addEventListener('change', updateRoomDetails);
+    updateRoomDetails();
+</script>
 
 @endsection

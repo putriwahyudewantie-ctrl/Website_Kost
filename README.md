@@ -31,4 +31,6 @@ Untuk membuat atau memperbarui akun admin/pemilik setelah setup awal, pastikan k
 
 Penghuni baru dapat membuat akun sendiri melalui tautan **Daftar akun penghuni** pada halaman login. Nama lengkap dan nama akun dipilih sendiri, bagian nama alamat email bebas selama email valid dan berakhiran `@gmail.com`, dan password juga dibuat sendiri (minimal enam karakter). Kredensial ini terpisah dari akun admin/pemilik. Setelah daftar, admin perlu membuka **Data Penghuni → Tambah/Edit Penghuni** dan menghubungkan akun tersebut ke penghuni aktif serta kamarnya sebelum penghuni dapat login.
 
+Nomor kamar dibuat otomatis berdasarkan tipe: Standar menggunakan `A-01`, `A-02`, dan seterusnya; Premium menggunakan `B-01`, `B-02`, dan seterusnya; Eksklusif menggunakan `C-01`, `C-02`, dan seterusnya. Harga dan fasilitas ditetapkan otomatis: Standar Rp1.000.000 (kamar mandi luar, kasur, lemari pakaian, meja belajar); Premium Rp1.200.000 (kamar mandi dalam, kasur, AC, lemari pakaian, Wi-Fi, meja belajar); Eksklusif Rp1.500.000 (kamar mandi dalam, Wi-Fi, lemari pakaian, kasur, listrik, meja belajar). Migrasi akan menyesuaikan nomor, harga, dan fasilitas kamar lama menurut tipenya tanpa mengubah relasi penghuni.
+
 Jangan bagikan atau commit file `.env`. Password bawaan yang sederhana sebaiknya hanya dipakai untuk penggunaan lokal/demo.

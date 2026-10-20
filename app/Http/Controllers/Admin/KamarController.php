@@ -3,9 +3,10 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Kamar;
 use App\Models\FotoKamar;
+use App\Models\Kamar;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\Storage;
 
 class KamarController extends Controller
@@ -38,19 +39,18 @@ class KamarController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'nomor_kamar' => 'required',
-            'tipe_kamar' => 'required',
-            'harga' => 'required|numeric',
-            'status' => 'required',
+            'tipe_kamar' => ['required', Rule::in(array_keys(Kamar::TYPES))],
+            'status' => ['required', Rule::in(['tersedia', 'terisi', 'perbaikan'])],
             'foto.*' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
 
+        $roomType = Kamar::TYPES[$request->tipe_kamar];
         $kamar = Kamar::create([
-            'nomor_kamar' => $request->nomor_kamar,
+            'nomor_kamar' => $this->nextRoomNumber($request->tipe_kamar),
             'tipe_kamar' => $request->tipe_kamar,
-            'harga' => $request->harga,
+            'harga' => $roomType['price'],
             'status' => $request->status,
-            'keterangan' => $request->keterangan,
+            'keterangan' => implode(', ', $roomType['facilities']),
         ]);
 
         // Simpan semua foto yang dipilih
@@ -78,25 +78,39 @@ class KamarController extends Controller
 
     public function update(Request $request, $id)
     {
-        $request->validate([
-            'nomor_kamar' => 'required',
-            'tipe_kamar' => 'required',
-            'harga' => 'required|numeric',
-            'status' => 'required',
-        ]);
-
         $kamar = Kamar::findOrFail($id);
 
+        $request->validate([
+            'tipe_kamar' => ['required', Rule::in(array_keys(Kamar::TYPES))],
+            'status' => ['required', Rule::in(['tersedia', 'terisi', 'perbaikan'])],
+        ]);
+
+        $roomType = Kamar::TYPES[$request->tipe_kamar];
         $kamar->update([
-            'nomor_kamar' => $request->nomor_kamar,
+            'nomor_kamar' => $request->tipe_kamar === $kamar->tipe_kamar
+                ? $kamar->nomor_kamar
+                : $this->nextRoomNumber($request->tipe_kamar),
             'tipe_kamar' => $request->tipe_kamar,
-            'harga' => $request->harga,
+            'harga' => $roomType['price'],
             'status' => $request->status,
-            'keterangan' => $request->keterangan,
+            'keterangan' => implode(', ', $roomType['facilities']),
         ]);
 
         return redirect()->route('admin.kamar')
             ->with('success', 'Data kamar berhasil diperbarui.');
+    }
+
+    private function nextRoomNumber(string $roomType): string
+    {
+        $prefix = Kamar::TYPES[$roomType]['prefix'];
+
+        for ($sequence = 1; ; $sequence++) {
+            $roomNumber = sprintf('%s-%02d', $prefix, $sequence);
+
+            if (!Kamar::where('nomor_kamar', $roomNumber)->exists()) {
+                return $roomNumber;
+            }
+        }
     }
 
     public function destroy($id)

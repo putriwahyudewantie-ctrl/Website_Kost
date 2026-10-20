@@ -40,6 +40,26 @@ class AuthenticationTest extends TestCase
         $this->get(route('dashboard'))->assertRedirect(route('owner.dashboard'));
     }
 
+    public function test_all_seeded_owner_accounts_can_login_with_the_configured_password(): void
+    {
+        config()->set('auth.default_accounts.owner_password', '123asd');
+
+        $this->seed(\Database\Seeders\AccountSeeder::class);
+
+        foreach (['adit', 'flora', 'rasya', 'dewanti'] as $username) {
+            $owner = User::where('username', $username)->firstOrFail();
+
+            $this->post(route('login.store'), [
+                'login' => ucfirst($username),
+                'password' => '123asd',
+            ])->assertRedirect(route('dashboard'));
+
+            $this->assertAuthenticatedAs($owner);
+            $this->get(route('dashboard'))->assertRedirect(route('owner.dashboard'));
+            $this->post(route('logout'))->assertRedirect(route('login'));
+        }
+    }
+
     public function test_admin_registration_url_redirects_to_login_without_creating_an_admin_account(): void
     {
         $this->get(route('admin.register'))
@@ -464,6 +484,71 @@ class AuthenticationTest extends TestCase
             ->assertOk()
             ->assertSee('Belum ada foto kamar')
             ->assertDontSee('id="fotoUtama"');
+    }
+
+    public function test_admin_room_numbers_follow_room_type_and_update_when_type_changes(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+
+        $this->actingAs($admin)
+            ->get(route('admin.kamar.create'))
+            ->assertOk()
+            ->assertSee('Standar (A-01, A-02, ...)')
+            ->assertSee('Premium (B-01, B-02, ...)')
+            ->assertSee('Eksklusif (C-01, C-02, ...)');
+
+        $this->post(route('admin.kamar.store'), [
+            'tipe_kamar' => 'Standar',
+            'harga' => 1,
+            'status' => 'tersedia',
+            'keterangan' => 'fasilitas tidak sesuai',
+        ])->assertRedirect(route('admin.kamar'));
+
+        $standardRoom = DB::table('kamar')->where('nomor_kamar', 'A-01')->first();
+        $this->assertNotNull($standardRoom);
+        $this->assertSame(1000000, $standardRoom->harga);
+        $this->assertSame(
+            'Kamar mandi luar, Kasur, Lemari pakaian, Meja belajar',
+            $standardRoom->keterangan
+        );
+
+        $this->post(route('admin.kamar.store'), [
+            'tipe_kamar' => 'Premium',
+            'harga' => 1,
+            'status' => 'tersedia',
+        ])->assertRedirect(route('admin.kamar'));
+        $this->assertDatabaseHas('kamar', [
+            'nomor_kamar' => 'B-01',
+            'tipe_kamar' => 'Premium',
+            'harga' => 1200000,
+            'keterangan' => 'Kamar mandi dalam, Kasur, AC, Lemari pakaian, Wi-Fi, Meja belajar',
+        ]);
+
+        $this->post(route('admin.kamar.store'), [
+            'tipe_kamar' => 'Eksklusif',
+            'harga' => 1,
+            'status' => 'tersedia',
+        ])->assertRedirect(route('admin.kamar'));
+        $this->assertDatabaseHas('kamar', [
+            'nomor_kamar' => 'C-01',
+            'tipe_kamar' => 'Eksklusif',
+            'harga' => 1500000,
+            'keterangan' => 'Kamar mandi dalam, Wi-Fi, Lemari pakaian, Kasur, Listrik, Meja belajar',
+        ]);
+
+        $this->put(route('admin.kamar.update', $standardRoom->id), [
+            'tipe_kamar' => 'Premium',
+            'harga' => 1,
+            'status' => 'tersedia',
+        ])->assertRedirect(route('admin.kamar'));
+
+        $this->assertDatabaseHas('kamar', [
+            'id' => $standardRoom->id,
+            'nomor_kamar' => 'B-02',
+            'tipe_kamar' => 'Premium',
+            'harga' => 1200000,
+            'keterangan' => 'Kamar mandi dalam, Kasur, AC, Lemari pakaian, Wi-Fi, Meja belajar',
+        ]);
     }
 
     public function test_logout_clears_the_authenticated_session(): void

@@ -23,16 +23,15 @@
             @csrf
             @method('PUT')
 
-            <!-- NOMOR KAMAR -->
             <div class="mb-5">
                 <label class="block text-sm font-medium mb-2">
                     Nomor Kamar
                 </label>
 
-                <input type="text"
-                       name="nomor_kamar"
-                       value="{{ $kamar->nomor_kamar }}"
-                       class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-emerald-400">
+                <p class="rounded-lg border border-slate-700 bg-slate-800 px-4 py-3 text-white">
+                    {{ $kamar->nomor_kamar }}
+                </p>
+                <p class="mt-2 text-sm text-slate-400">Nomor mengikuti tipe kamar dan diperbarui otomatis jika tipenya diganti.</p>
             </div>
 
             <!-- TIPE KAMAR -->
@@ -41,21 +40,27 @@
                     Tipe Kamar
                 </label>
 
-                <input type="text"
-                       name="tipe_kamar"
-                       value="{{ $kamar->tipe_kamar }}"
-                       class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-emerald-400">
+                <select id="tipe_kamar" name="tipe_kamar" required
+                        class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-emerald-400">
+                    <option value="Standar" {{ old('tipe_kamar', $kamar->tipe_kamar) === 'Standar' ? 'selected' : '' }}>Standar (A)</option>
+                    <option value="Premium" {{ old('tipe_kamar', $kamar->tipe_kamar) === 'Premium' ? 'selected' : '' }}>Premium (B)</option>
+                    <option value="Eksklusif" {{ old('tipe_kamar', $kamar->tipe_kamar) === 'Eksklusif' ? 'selected' : '' }}>Eksklusif (C)</option>
+                </select>
+                @error('tipe_kamar')
+                    <p class="mt-2 text-sm text-red-400">{{ $message }}</p>
+                @enderror
             </div>
 
             <!-- HARGA -->
             <div class="mb-5">
                 <label class="block text-sm font-medium mb-2">
-                    Harga
+                    Harga per bulan (Rp)
                 </label>
 
                 <input type="number"
-                       name="harga"
+                       id="harga"
                        value="{{ $kamar->harga }}"
+                       readonly
                        class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-emerald-400">
             </div>
 
@@ -78,6 +83,11 @@
                         Terisi
                     </option>
 
+                    <option value="perbaikan"
+                        {{ $kamar->status == 'perbaikan' ? 'selected' : '' }}>
+                        Perbaikan
+                    </option>
+
                 </select>
             </div>
 
@@ -87,8 +97,9 @@
                     Keterangan
                 </label>
 
-                <textarea name="keterangan"
+                <textarea id="keterangan"
                           rows="4"
+                          readonly
                           class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-emerald-400">{{ $kamar->keterangan }}</textarea>
             </div>
 
@@ -112,5 +123,21 @@
     </div>
 
 </div>
+
+<script>
+    const roomTypeDetails = @json(\App\Models\Kamar::TYPES);
+    const roomTypeSelect = document.getElementById('tipe_kamar');
+    const roomPrice = document.getElementById('harga');
+    const roomFacilities = document.getElementById('keterangan');
+
+    function updateRoomDetails() {
+        const details = roomTypeDetails[roomTypeSelect.value];
+        roomPrice.value = details ? details.price : '';
+        roomFacilities.value = details ? details.facilities.join(', ') : '';
+    }
+
+    roomTypeSelect.addEventListener('change', updateRoomDetails);
+    updateRoomDetails();
+</script>
 
 @endsection
