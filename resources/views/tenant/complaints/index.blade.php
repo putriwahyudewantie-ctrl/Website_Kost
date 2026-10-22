@@ -15,18 +15,11 @@
             let saved = null;
 
             try {
-                saved = localStorage.getItem('KostGo-theme')
-                    || localStorage.getItem('kostgo-theme')
-                    || localStorage.getItem('kosthub-theme');
+                saved = localStorage.getItem('KostGo-theme-v2');
             } catch (error) {}
 
-            const systemDark = window.matchMedia(
-                '(prefers-color-scheme: dark)'
-            ).matches;
-
             document.documentElement.dataset.theme =
-                saved === 'dark' ||
-                (saved !== 'light' && systemDark)
+                saved === 'dark'
                     ? 'dark'
                     : 'light';
         })();
@@ -35,28 +28,28 @@
     <style>
         :root {
             color-scheme: light;
-            --bg: #f5f9f8;
+            --bg: #f5f5f5;
             --surface: #ffffff;
-            --soft: #eaf5f3;
-            --text: #183c49;
-            --muted: #6b858d;
-            --primary: #237f8c;
-            --border: #deebe9;
+            --soft: #f0f0f0;
+            --text: #171717;
+            --muted: #686868;
+            --primary: #171717;
+            --border: #e5e5e5;
             --input: #ffffff;
-            --shadow: 0 8px 30px rgba(25,76,83,.045);
+            --shadow: 0 8px 30px rgba(0,0,0,.045);
         }
 
         :root[data-theme="dark"] {
             color-scheme: dark;
-            --bg: #101e29;
-            --surface: #1b303d;
-            --soft: #254451;
-            --text: #eaf5f5;
-            --muted: #adc7ce;
-            --primary: #8bd9db;
-            --border: #344b59;
-            --input: #152a36;
-            --shadow: 0 8px 30px rgba(0,0,0,.10);
+            --bg: #242424;
+            --surface: #363636;
+            --soft: #454545;
+            --text: #fff;
+            --muted: #e0e0e0;
+            --primary: #fff;
+            --border: #565656;
+            --input: #303030;
+            --shadow: 0 8px 30px rgba(0,0,0,.18);
         }
 
         * {
@@ -131,7 +124,7 @@
             height: 43px;
             display: grid;
             place-items: center;
-            background: #238c8d;
+            background: #171717;
             color: white;
             border-radius: 13px;
         }
@@ -1267,7 +1260,7 @@
             document.documentElement.dataset.theme = next;
 
             try {
-                localStorage.setItem('KostGo-theme', next);
+                localStorage.setItem('KostGo-theme-v2', next);
             } catch (error) {}
         });
 

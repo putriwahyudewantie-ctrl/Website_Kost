@@ -11,27 +11,27 @@ return new class extends Migration
             'standar' => [
                 'type' => 'Standar',
                 'price' => 1000000,
-                'facilities' => 'Kamar mandi luar, Kasur, Lemari pakaian, Meja belajar',
+                'facilities' => 'Kamar mandi luar, Kasur, Lemari pakaian, Meja belajar, Kulkas Bersama',
             ],
             'standard' => [
                 'type' => 'Standar',
                 'price' => 1000000,
-                'facilities' => 'Kamar mandi luar, Kasur, Lemari pakaian, Meja belajar',
+                'facilities' => 'Kamar mandi luar, Kasur, Lemari pakaian, Meja belajar, Kulkas Bersama',
             ],
             'premium' => [
                 'type' => 'Premium',
                 'price' => 1200000,
-                'facilities' => 'Kamar mandi dalam, Kasur, AC, Lemari pakaian, Wi-Fi, Meja belajar',
+                'facilities' => 'Kamar mandi dalam, Kasur, AC, Lemari pakaian, Meja belajar, Kulkas Bersama',
             ],
             'eksklusif' => [
                 'type' => 'Eksklusif',
                 'price' => 1500000,
-                'facilities' => 'Kamar mandi dalam, Wi-Fi, Lemari pakaian, Kasur, Listrik, Meja belajar',
+                'facilities' => 'Kamar mandi dalam, Wi-Fi, Lemari pakaian, AC, Kasur, Listrik, Meja belajar, Kulkas Bersama',
             ],
             'exclusive' => [
                 'type' => 'Eksklusif',
                 'price' => 1500000,
-                'facilities' => 'Kamar mandi dalam, Wi-Fi, Lemari pakaian, Kasur, Listrik, Meja belajar',
+                'facilities' => 'Kamar mandi dalam, Wi-Fi, Lemari pakaian, AC, Kasur, Listrik, Meja belajar, Kulkas Bersama',
             ],
         ];
 

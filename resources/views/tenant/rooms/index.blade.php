@@ -12,18 +12,10 @@
 
     <script>
         (function () {
-            const saved = localStorage.getItem('KostGo-theme')
-                ?? localStorage.getItem('kostgo-theme')
-                ?? localStorage.getItem('kosthub-theme');
-
-            const preferredDark = window.matchMedia(
-                '(prefers-color-scheme: dark)'
-            ).matches;
+            const saved = localStorage.getItem('KostGo-theme-v2');
 
             document.documentElement.dataset.theme =
-                saved === 'dark' || saved === 'light'
-                    ? saved
-                    : (preferredDark ? 'dark' : 'light');
+                saved === 'dark' ? 'dark' : 'light';
         })();
     </script>
 
@@ -32,45 +24,45 @@
             font-family: 'DM Sans', sans-serif;
             color-scheme: light;
 
-            --bg: #f3f7f8;
+            --bg: #f5f5f5;
             --surface: #ffffff;
-            --surface-soft: #f6f9fa;
-            --text: #16333e;
-            --muted: #6b808a;
-            --border: #dfebec;
-            --primary: #167f82;
-            --primary-dark: #12686c;
-            --primary-soft: #e5f5f2;
-            --shadow: 0 15px 50px rgba(18, 56, 65, .055);
+            --surface-soft: #f7f7f7;
+            --text: #171717;
+            --muted: #686868;
+            --border: #e5e5e5;
+            --primary: #171717;
+            --primary-dark: #333333;
+            --primary-soft: #f0f0f0;
+            --shadow: 0 15px 50px rgba(0, 0, 0, .055);
 
-            --available-bg: #e8f6f1;
-            --available-text: #187d61;
-            --occupied-bg: #e9f2fc;
-            --occupied-text: #2568a8;
-            --repair-bg: #fff3df;
-            --repair-text: #a56b18;
+            --available-bg: #eeeeee;
+            --available-text: #333333;
+            --occupied-bg: #e7e7e7;
+            --occupied-text: #333333;
+            --repair-bg: #f0f0f0;
+            --repair-text: #555555;
         }
 
         :root[data-theme="dark"] {
             color-scheme: dark;
 
-            --bg: #0d1b25;
-            --surface: #152934;
-            --surface-soft: #1b3540;
-            --text: #edf8f8;
-            --muted: #a4bac2;
-            --border: #2b4650;
-            --primary: #69d2bf;
-            --primary-dark: #92e5d4;
-            --primary-soft: #1c403f;
+            --bg: #242424;
+            --surface: #363636;
+            --surface-soft: #454545;
+            --text: #fff;
+            --muted: #e0e0e0;
+            --border: #565656;
+            --primary: #fff;
+            --primary-dark: #ddd;
+            --primary-soft: #383838;
             --shadow: 0 18px 50px rgba(0, 0, 0, .13);
 
-            --available-bg: #1a4139;
-            --available-text: #8ee3c3;
-            --occupied-bg: #1a3850;
-            --occupied-text: #a2d4ff;
-            --repair-bg: #4a3824;
-            --repair-text: #ffdaa1;
+            --available-bg: #303030;
+            --available-text: #e6e6e6;
+            --occupied-bg: #383838;
+            --occupied-text: #e6e6e6;
+            --repair-bg: #414141;
+            --repair-text: #eeeeee;
         }
 
         * {
@@ -138,7 +130,7 @@
             display: grid;
             place-items: center;
             border-radius: 13px;
-            background: #167f82;
+            background: #171717;
             color: #ffffff;
         }
 
@@ -912,7 +904,7 @@
             const next = current === 'dark' ? 'light' : 'dark';
 
             document.documentElement.dataset.theme = next;
-            localStorage.setItem('KostGo-theme', next);
+            localStorage.setItem('KostGo-theme-v2', next);
         });
 
         const filterButtons = document.querySelectorAll('.filter-btn');

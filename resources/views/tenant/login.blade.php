@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f4f8f7">
+    <meta name="theme-color" content="#f5f5f5">
     <title>Masuk ke Portal Penghuni | KostGo</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,9 +12,9 @@
 
     <script>
         (() => {
-            let mode = 'auto';
+            let mode = 'light';
             try {
-                mode = localStorage.getItem('KostGo-theme') || 'auto';
+                mode = localStorage.getItem('KostGo-theme-v2') || 'light';
             } catch (error) {}
 
             const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -26,36 +26,36 @@
     <style>
         :root {
             color-scheme: light;
-            --page: #f4f8f7;
-            --surface: #ffffff;
-            --text: #173a40;
-            --muted: #71858a;
-            --line: #e3ece9;
-            --input: #fbfdfc;
-            --accent: #168777;
-            --accent-hover: #116e62;
-            --panel: #123e40;
-            --panel-text: #f3fffa;
-            --panel-muted: #b8d4ca;
-            --ring: rgba(22, 135, 119, .16);
-            --shadow: 0 28px 80px rgba(25, 62, 59, .12);
+            --page: #d8d4ca;
+            --surface: rgba(250, 249, 244, .92);
+            --text: #20211d;
+            --muted: #51534b;
+            --line: rgba(32, 33, 29, .2);
+            --input: rgba(255, 255, 255, .78);
+            --accent: #25251f;
+            --accent-hover: #424239;
+            --panel: #171717;
+            --panel-text: #ffffff;
+            --panel-muted: #d0d0d0;
+            --ring: rgba(32, 33, 29, .14);
+            --shadow: 0 28px 80px rgba(0, 0, 0, .2);
         }
 
         :root[data-theme="dark"] {
             color-scheme: dark;
-            --page: #101c22;
-            --surface: #18282f;
-            --text: #eaf5f1;
-            --muted: #aec2c2;
-            --line: #30434a;
-            --input: #142229;
-            --accent: #79d1b5;
-            --accent-hover: #9be2c9;
-            --panel: #102f32;
-            --panel-text: #f3fffa;
-            --panel-muted: #b8d4ca;
-            --ring: rgba(121, 209, 181, .16);
-            --shadow: 0 28px 80px rgba(0, 0, 0, .28);
+            --page: #292922;
+            --surface: rgba(43, 45, 36, .84);
+            --text: #fff;
+            --muted: #e1e1d8;
+            --line: rgba(255, 255, 255, .26);
+            --input: rgba(255, 255, 255, .14);
+            --accent: #f2eee4;
+            --accent-hover: #ddd6c7;
+            --panel: #101010;
+            --panel-text: #ffffff;
+            --panel-muted: #d0d0d0;
+            --ring: rgba(255, 255, 255, .18);
+            --shadow: 0 28px 80px rgba(0, 0, 0, .25);
         }
 
         * { box-sizing: border-box; }
@@ -64,12 +64,12 @@
             min-width: 320px;
             min-height: 100vh;
             margin: 0;
-            padding: 30px;
+            padding: 24px;
             display: grid;
             place-items: center;
             background:
-                radial-gradient(ellipse at 12% 10%, rgba(166, 215, 197, .2), transparent 34%),
-                var(--page);
+                linear-gradient(rgba(20, 20, 12, .12), rgba(20, 20, 12, .2)),
+                url('/assets/kost-background.png') center / cover no-repeat fixed;
             color: var(--text);
             font-family: 'DM Sans', sans-serif;
             -webkit-font-smoothing: antialiased;
@@ -83,67 +83,8 @@
         }
 
         .login-shell {
-            width: min(100%, 1080px);
-            min-height: 650px;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            overflow: hidden;
-            border: 1px solid rgba(223, 235, 230, .8);
-            border-radius: 28px;
-            background: var(--surface);
-            box-shadow: var(--shadow);
+            width: min(100%, 470px);
             animation: arrive .6s ease both;
-        }
-
-        .welcome-panel {
-            position: relative;
-            min-height: 650px;
-            padding: 42px 46px;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            background:
-                radial-gradient(ellipse at 94% 7%, rgba(130, 204, 163, .25), transparent 32%),
-                linear-gradient(145deg, #174c4a 0%, #123e40 52%, #102f35 100%);
-            color: var(--panel-text);
-        }
-
-        .welcome-panel::before,
-        .welcome-panel::after {
-            position: absolute;
-            content: '';
-            border: 1px solid rgba(228, 255, 240, .12);
-            border-radius: 50%;
-            pointer-events: none;
-        }
-
-        .welcome-panel::before {
-            width: 440px;
-            height: 440px;
-            right: -215px;
-            top: 70px;
-        }
-
-        .welcome-panel::after {
-            width: 335px;
-            height: 335px;
-            right: -165px;
-            top: 122px;
-        }
-
-        .brand {
-            position: relative;
-            z-index: 1;
-            display: inline-flex;
-            width: fit-content;
-            align-items: center;
-            gap: 11px;
-            color: inherit;
-            font-family: 'Manrope', sans-serif;
-            font-size: 21px;
-            font-weight: 800;
-            letter-spacing: -.7px;
-            text-decoration: none;
         }
 
         .brand-mark {
@@ -154,98 +95,38 @@
             border: 1px solid rgba(255, 255, 255, .18);
             border-radius: 14px;
             background: rgba(255, 255, 255, .12);
-            color: #b9efce;
+            color: #ffffff;
         }
 
         .brand-mark svg { width: 22px; height: 22px; }
 
-        .welcome-copy {
-            position: relative;
-            z-index: 1;
-            max-width: 390px;
-            margin-top: 65px;
-        }
-
-        .welcome-kicker {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            color: #b9e9d0;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 1.7px;
-            text-transform: uppercase;
-        }
-
-        .welcome-kicker::before {
-            width: 19px;
-            height: 1px;
-            background: #9ed9b8;
-            content: '';
-        }
-
-        .welcome-copy h1 {
-            margin: 16px 0 14px;
-            font-family: 'Manrope', sans-serif;
-            font-size: clamp(34px, 4vw, 47px);
-            font-weight: 700;
-            letter-spacing: -2.3px;
-            line-height: 1.12;
-        }
-
-        .welcome-copy p {
-            max-width: 345px;
-            margin: 0;
-            color: var(--panel-muted);
-            font-size: 14px;
-            line-height: 1.8;
-        }
-
-        .illustration {
-            position: relative;
-            z-index: 1;
-            width: 100%;
-            max-width: 400px;
-            margin: 16px auto 0;
-            filter: drop-shadow(0 24px 28px rgba(6, 28, 27, .22));
-        }
-
-        .panel-footer {
-            position: relative;
-            z-index: 1;
-            margin-top: auto;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: var(--panel-muted);
-            font-size: 12px;
-        }
-
-        .secure-mark {
-            width: 29px;
-            height: 29px;
-            display: grid;
-            flex: 0 0 auto;
-            place-items: center;
-            border: 1px solid rgba(255, 255, 255, .17);
-            border-radius: 9px;
-            color: #c5efd6;
-        }
-
-        .secure-mark svg { width: 15px; height: 15px; }
-
         .form-panel {
             position: relative;
-            padding: 42px clamp(30px, 5.4vw, 66px);
+            min-height: 0;
+            padding: 70px 32px 27px;
             display: flex;
             flex-direction: column;
             justify-content: center;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 26px;
+            background: var(--surface);
+            color: var(--text);
+            box-shadow: var(--shadow);
+            -webkit-backdrop-filter: blur(22px);
+            backdrop-filter: blur(22px);
+        }
+
+        :root[data-theme="dark"] body {
+            background-image:
+                linear-gradient(rgba(18, 18, 12, .25), rgba(18, 18, 12, .34)),
+                url('/assets/kost-background.png');
         }
 
         .form-top {
             position: absolute;
-            top: 30px;
-            right: 32px;
+            top: 20px;
+            right: 20px;
             display: flex;
             align-items: center;
             gap: 17px;
@@ -289,7 +170,7 @@
         .form-content {
             width: 100%;
             max-width: 370px;
-            margin: 33px auto 0;
+            margin: 0 auto;
         }
 
         .form-kicker {
@@ -311,7 +192,7 @@
         }
 
         .form-intro {
-            margin: 11px 0 28px;
+            margin: 11px 0 18px;
             color: var(--muted);
             font-size: 13px;
             line-height: 1.75;
@@ -331,18 +212,18 @@
         .status-box {
             margin-bottom: 20px;
             padding: 12px 14px;
-            border: 1px solid #bfe5d2;
+            border: 1px solid #e5e5e5;
             border-radius: 12px;
-            background: #effaf4;
-            color: #226143;
+            background: #f1f1f1;
+            color: #333;
             font-size: 12px;
             line-height: 1.6;
         }
 
         :root[data-theme="dark"] .status-box {
-            border-color: #365e4d;
-            background: #1d382c;
-            color: #bce8cd;
+            border-color: #555;
+            background: #41483a;
+            color: #f1f1e8;
         }
 
         :root[data-theme="dark"] .error-box {
@@ -351,7 +232,7 @@
             color: #ffc4ba;
         }
 
-        .form-group { margin-bottom: 18px; }
+        .form-group { margin-bottom: 15px; }
 
         .field-label {
             display: flex;
@@ -372,7 +253,7 @@
             width: 17px;
             height: 17px;
             transform: translateY(-50%);
-            color: #8ba09f;
+            color: #55574f;
             pointer-events: none;
         }
 
@@ -439,22 +320,22 @@
             font-size: 13px;
             font-weight: 700;
             cursor: pointer;
-            box-shadow: 0 9px 20px rgba(22, 135, 119, .18);
+            box-shadow: 0 9px 20px rgba(0, 0, 0, .12);
             transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
         }
 
-        :root[data-theme="dark"] .submit-btn { color: #102e2c; }
+        :root[data-theme="dark"] .submit-btn { color: #20211d; }
 
         .submit-btn:hover {
             transform: translateY(-1px);
             background: var(--accent-hover);
-            box-shadow: 0 12px 24px rgba(22, 135, 119, .24);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, .18);
         }
 
         .submit-btn svg { width: 17px; height: 17px; }
 
         .form-note {
-            margin: 20px 0 0;
+            margin: 14px 0 0;
             color: var(--muted);
             font-size: 11px;
             line-height: 1.7;
@@ -463,7 +344,26 @@
 
         .form-note strong { color: var(--text); font-weight: 700; }
 
-        .mobile-brand { display: none; }
+        .login-brand {
+            position: absolute;
+            top: 19px;
+            left: 22px;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--text);
+            font-family: 'Manrope', sans-serif;
+            font-size: 18px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+        .login-brand .brand-mark {
+            width: 34px;
+            height: 34px;
+            border-radius: 11px;
+            background: rgba(32, 33, 29, .08);
+        }
+        .login-brand .brand-mark svg { width: 18px; height: 18px; }
 
         @keyframes arrive {
             from { opacity: 0; transform: translateY(12px); }
@@ -472,46 +372,16 @@
 
         @media (max-width: 760px) {
             body { padding: 18px; }
-            .login-shell {
-                width: min(100%, 520px);
-                min-height: 0;
-                grid-template-columns: 1fr;
-                border-radius: 23px;
-            }
-            .welcome-panel { display: none; }
-            .form-panel { min-height: 600px; padding: 35px 36px; }
-            .mobile-brand {
-                position: absolute;
-                top: 27px;
-                left: 30px;
-                display: inline-flex;
-                align-items: center;
-                gap: 9px;
-                color: var(--text);
-                font-family: 'Manrope', sans-serif;
-                font-size: 17px;
-                font-weight: 800;
-                text-decoration: none;
-            }
-            .mobile-brand .brand-mark {
-                width: 34px;
-                height: 34px;
-                border: 0;
-                border-radius: 11px;
-                background: #174c4a;
-                color: #b9efce;
-            }
-            .mobile-brand .brand-mark svg { width: 18px; height: 18px; }
-            .form-top { top: 25px; right: 25px; gap: 11px; }
+            .form-panel { padding: 68px 30px 25px; }
+            .form-top { top: 18px; right: 18px; gap: 11px; }
             .back-link span { display: none; }
-            .form-content { margin-top: 40px; }
         }
 
         @media (max-width: 420px) {
             body { padding: 10px; }
-            .form-panel { min-height: 570px; padding: 28px 23px; }
-            .mobile-brand { top: 21px; left: 21px; }
-            .form-top { top: 19px; right: 18px; }
+            .form-panel { padding: 66px 23px 22px; border-radius: 22px; }
+            .login-brand { top: 18px; left: 18px; }
+            .form-top { top: 17px; right: 14px; }
             .form-content h2 { font-size: 29px; }
         }
 
@@ -528,58 +398,8 @@
 
 <body>
     <main class="login-shell">
-        <aside class="welcome-panel" aria-label="Informasi portal KostGo">
-            <a class="brand" href="{{ route('login') }}" aria-label="KostGo, kembali ke halaman masuk">
-                <span class="brand-mark">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>
-                        <path d="M9 21v-8h6v8"/>
-                    </svg>
-                </span>
-                KostGo
-            </a>
-
-            <div class="welcome-copy">
-                <div class="welcome-kicker">Portal KostGo</div>
-                <h1>Nyaman tinggal.<br>Praktis mengurus.</h1>
-                <p>Semua kebutuhan kostmu ada di satu tempat. Masuk dan lanjutkan harimu dengan lebih tenang.</p>
-            </div>
-
-            <svg class="illustration" viewBox="0 0 420 260" fill="none" role="img" aria-label="Ilustrasi rumah kost yang nyaman">
-                <ellipse cx="212" cy="231" rx="174" ry="17" fill="#0A292B" fill-opacity=".34"/>
-                <path d="M58 218h304" stroke="#A9D8BE" stroke-opacity=".42" stroke-width="2" stroke-linecap="round"/>
-                <path d="M92 213V107l107-69 107 69v106H92Z" fill="#F4E8CE"/>
-                <path d="M77 109 199 28l122 81-10 14-112-74-112 74-10-14Z" fill="#C9825F"/>
-                <path d="M177 213v-64c0-12 10-22 22-22s22 10 22 22v64" fill="#547A6A"/>
-                <path d="M105 119h52v47h-52z" fill="#9FCBC0"/>
-                <path d="M105 141h52M131 119v47" stroke="#F4E8CE" stroke-width="5"/>
-                <path d="M241 119h52v47h-52z" fill="#9FCBC0"/>
-                <path d="M241 141h52M267 119v47" stroke="#F4E8CE" stroke-width="5"/>
-                <path d="M187 166h24" stroke="#D8C5A7" stroke-width="2"/>
-                <circle cx="211" cy="169" r="2" fill="#EACB8B"/>
-                <path d="M68 214c1-20 12-34 27-34s26 14 27 34" fill="#6AA27C"/>
-                <path d="M74 199c-10-8-12-17-6-23 9 1 15 8 15 18M101 197c1-12 7-19 16-18 4 8 1 17-8 23" fill="#89BC8C"/>
-                <path d="M292 214c1-23 13-39 29-39s28 16 29 39" fill="#6AA27C"/>
-                <path d="M299 197c-11-8-13-17-6-24 9 2 15 9 15 19M326 195c1-12 7-19 16-18 4 8 1 17-8 23" fill="#89BC8C"/>
-                <path d="M325 62c8-8 18-7 24 0-8 7-17 7-24 0ZM346 62c8-8 18-7 24 0-8 7-17 7-24 0Z" fill="#C4E4C6" fill-opacity=".78"/>
-                <circle cx="345" cy="62" r="2.5" fill="#E9D6A9"/>
-                <path d="M64 68c6-6 14-5 18 0-6 5-13 5-18 0ZM81 68c6-6 14-5 18 0-6 5-13 5-18 0Z" fill="#C4E4C6" fill-opacity=".65"/>
-                <circle cx="81" cy="68" r="2" fill="#E9D6A9"/>
-            </svg>
-
-            <div class="panel-footer">
-                <span class="secure-mark">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <rect x="4" y="10" width="16" height="11" rx="2"/>
-                        <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/>
-                    </svg>
-                </span>
-                Privasi dan keamanan akunmu selalu kami jaga.
-            </div>
-        </aside>
-
         <section class="form-panel" aria-labelledby="login-title">
-            <a class="mobile-brand" href="{{ route('login') }}" aria-label="KostGo, kembali ke halaman masuk">
+            <a class="login-brand" href="{{ route('landing') }}" aria-label="KostGo, kembali ke beranda">
                 <span class="brand-mark">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>
@@ -590,7 +410,7 @@
             </a>
 
             <div class="form-top">
-                <a class="back-link" href="{{ route('login') }}">
+                <a class="back-link" href="{{ route('landing') }}">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="m15 18-6-6 6-6"/>
                         <path d="M20 12H9"/>
@@ -675,15 +495,15 @@
     </main>
 
     <script>
-        const themeKey = 'KostGo-theme';
+        const themeKey = 'KostGo-theme-v2';
         const themeToggle = document.getElementById('themeToggle');
         const themeIcon = document.getElementById('themeIcon');
 
         function savedTheme() {
             try {
-                return localStorage.getItem(themeKey) || 'auto';
+                return localStorage.getItem(themeKey) || 'light';
             } catch (error) {
-                return 'auto';
+                return 'light';
             }
         }
 

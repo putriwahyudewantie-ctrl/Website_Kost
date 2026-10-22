@@ -44,13 +44,13 @@ class KamarController extends Controller
             'foto.*' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
 
-        $roomType = Kamar::TYPES[$request->tipe_kamar];
+        $roomType = $this->roomTypeDetails($request->tipe_kamar);
         $kamar = Kamar::create([
             'nomor_kamar' => $this->nextRoomNumber($request->tipe_kamar),
             'tipe_kamar' => $request->tipe_kamar,
             'harga' => $roomType['price'],
             'status' => $request->status,
-            'keterangan' => implode(', ', $roomType['facilities']),
+            'keterangan' => $roomType['facilities'],
         ]);
 
         // Simpan semua foto yang dipilih
@@ -85,15 +85,21 @@ class KamarController extends Controller
             'status' => ['required', Rule::in(['tersedia', 'terisi', 'perbaikan'])],
         ]);
 
-        $roomType = Kamar::TYPES[$request->tipe_kamar];
+        $roomTypeChanged = $request->tipe_kamar !== $kamar->tipe_kamar;
+        $roomType = $roomTypeChanged
+            ? $this->roomTypeDetails($request->tipe_kamar)
+            : [
+                'price' => $kamar->harga,
+                'facilities' => $kamar->keterangan,
+            ];
         $kamar->update([
-            'nomor_kamar' => $request->tipe_kamar === $kamar->tipe_kamar
+            'nomor_kamar' => !$roomTypeChanged
                 ? $kamar->nomor_kamar
                 : $this->nextRoomNumber($request->tipe_kamar),
             'tipe_kamar' => $request->tipe_kamar,
             'harga' => $roomType['price'],
             'status' => $request->status,
-            'keterangan' => implode(', ', $roomType['facilities']),
+            'keterangan' => $roomType['facilities'],
         ]);
 
         return redirect()->route('admin.kamar')
@@ -111,6 +117,27 @@ class KamarController extends Controller
                 return $roomNumber;
             }
         }
+    }
+
+    private function roomTypeDetails(string $roomType): array
+    {
+        $existingRoom = Kamar::where('tipe_kamar', $roomType)
+            ->orderBy('id')
+            ->first(['harga', 'keterangan']);
+
+        if ($existingRoom) {
+            return [
+                'price' => $existingRoom->harga,
+                'facilities' => $existingRoom->keterangan,
+            ];
+        }
+
+        $defaults = Kamar::TYPES[$roomType];
+
+        return [
+            'price' => $defaults['price'],
+            'facilities' => implode(', ', $defaults['facilities']),
+        ];
     }
 
     public function destroy($id)

@@ -12,20 +12,14 @@
 
     <script>
         (function () {
-            let mode = 'auto';
+            let mode = 'light';
 
             try {
-                mode = localStorage.getItem('KostGo-theme')
-                    || localStorage.getItem('kostgo-theme')
-                    || 'auto';
+                mode = localStorage.getItem('KostGo-theme-v2') || 'light';
             } catch (error) {}
 
-            const dark = window.matchMedia(
-                '(prefers-color-scheme: dark)'
-            ).matches;
-
             document.documentElement.dataset.theme =
-                mode === 'dark' || (mode === 'auto' && dark)
+                mode === 'dark'
                     ? 'dark'
                     : 'light';
         })();
@@ -34,28 +28,28 @@
     <style>
         :root {
             color-scheme: light;
-            --bg: #f5f9f8;
+            --bg: #f5f5f5;
             --surface: #ffffff;
-            --surface-soft: #f7faf9;
-            --text: #183c49;
-            --muted: #6b858d;
-            --primary: #237f8c;
-            --border: #deebe9;
-            --soft: #eaf5f3;
-            --shadow: 0 8px 30px rgba(25,76,83,.045);
+            --surface-soft: #f7f7f7;
+            --text: #171717;
+            --muted: #686868;
+            --primary: #171717;
+            --border: #e5e5e5;
+            --soft: #f0f0f0;
+            --shadow: 0 8px 30px rgba(0,0,0,.045);
         }
 
         :root[data-theme="dark"] {
             color-scheme: dark;
-            --bg: #101e29;
-            --surface: #1b303d;
-            --surface-soft: #213a46;
-            --text: #eaf5f5;
-            --muted: #adc7ce;
-            --primary: #8bd9db;
-            --border: #344b59;
-            --soft: #254451;
-            --shadow: 0 8px 30px rgba(0,0,0,.10);
+            --bg: #242424;
+            --surface: #363636;
+            --surface-soft: #454545;
+            --text: #fff;
+            --muted: #e0e0e0;
+            --primary: #fff;
+            --border: #565656;
+            --soft: #454545;
+            --shadow: 0 8px 30px rgba(0,0,0,.18);
         }
 
         * {
@@ -125,7 +119,7 @@
         .brand-mark {
             width: 43px;
             height: 43px;
-            background: #238c8d;
+            background: #171717;
             border-radius: 13px;
             color: white;
             display: grid;
@@ -1029,7 +1023,7 @@
             document.documentElement.dataset.theme = next;
 
             try {
-                localStorage.setItem('KostGo-theme', next);
+                localStorage.setItem('KostGo-theme-v2', next);
             } catch (error) {}
         });
     </script>

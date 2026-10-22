@@ -22,8 +22,8 @@
             bottom: 0;
             width: 256px;
             box-sizing: border-box;
-            background-color: #0f172a;
-            border-right: 1px solid #1e293b;
+            background-color: #ffffff;
+            border-right: 1px solid #e5e5e5;
             padding: 20px;
             overflow-y: auto;
             z-index: 1000;

@@ -13,10 +13,10 @@
 
     <script>
         (function () {
-            let mode = 'auto';
+            let mode = 'light';
 
             try {
-                mode = localStorage.getItem('KostGo-theme') || 'auto';
+                mode = localStorage.getItem('KostGo-theme-v2') || 'light';
             } catch (error) {}
 
             const systemDark = window.matchMedia(
@@ -34,29 +34,29 @@
         :root {
             color-scheme: light;
 
-            --bg: #f5f9f8;
+            --bg: #f5f5f5;
             --surface: #ffffff;
-            --text: #183c49;
-            --muted: #6b858d;
-            --primary: #237f8c;
-            --mint: #299c85;
-            --border: #deebe9;
-            --soft: #eaf5f3;
-            --shadow: 0 8px 30px rgba(25, 76, 83, 0.045);
+            --text: #171717;
+            --muted: #686868;
+            --primary: #171717;
+            --mint: #555;
+            --border: #e5e5e5;
+            --soft: #f0f0f0;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.045);
         }
 
         :root[data-theme="dark"] {
             color-scheme: dark;
 
-            --bg: #101e29;
-            --surface: #1b303d;
-            --text: #eaf5f5;
-            --muted: #adc7ce;
-            --primary: #8bd9db;
-            --mint: #8ee0c4;
-            --border: #344b59;
-            --soft: #254451;
-            --shadow: 0 8px 30px rgba(0, 0, 0, 0.10);
+            --bg: #242424;
+            --surface: #363636;
+            --text: #fff;
+            --muted: #e0e0e0;
+            --primary: #fff;
+            --mint: #ddd;
+            --border: #565656;
+            --soft: #454545;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
         }
 
         * {
@@ -65,11 +65,29 @@
 
         body {
             margin: 0;
+            isolation: isolate;
             background: var(--bg);
             color: var(--text);
             font-family: 'DM Sans', Arial, sans-serif;
             font-size: 15px;
             line-height: 1.65;
+        }
+
+        body::before {
+            position: fixed;
+            z-index: -1;
+            inset: 0;
+            background:
+                linear-gradient(rgba(255, 255, 255, .69), rgba(255, 255, 255, .75)),
+                url('/assets/kost-background.png') center / cover no-repeat;
+            content: '';
+            pointer-events: none;
+        }
+
+        :root[data-theme="dark"] body::before {
+            background:
+                linear-gradient(rgba(24, 24, 24, .52), rgba(24, 24, 24, .62)),
+                url('/assets/kost-background.png') center / cover no-repeat;
         }
 
         h1, h2, h3, .brand-name, .stat-value {
@@ -97,12 +115,21 @@
         }
 
         .navbar {
-            background: var(--surface);
+            position: sticky;
+            z-index: 2;
+            top: 0;
+            background: rgba(255, 255, 255, .82);
             border-bottom: 1px solid var(--border);
             padding: 17px max(24px, calc((100% - 1120px) / 2));
             display: flex;
             align-items: center;
             justify-content: space-between;
+            -webkit-backdrop-filter: blur(16px);
+            backdrop-filter: blur(16px);
+        }
+
+        :root[data-theme="dark"] .navbar {
+            background: rgba(36, 36, 36, .82);
         }
 
         .brand {
@@ -116,7 +143,7 @@
             height: 43px;
             display: grid;
             place-items: center;
-            background: #238c8d;
+            background: #171717;
             border-radius: 13px;
             color: white;
         }
@@ -193,15 +220,13 @@
         .banner {
             position: relative;
             overflow: hidden;
-            background: linear-gradient(
-                115deg,
-                #205d81,
-                #258e92,
-                #42a98e
-            );
+            background:
+                linear-gradient(115deg, rgba(20, 20, 20, .84), rgba(35, 35, 35, .62)),
+                url('/assets/kost-background.png') center 52% / cover;
             color: white;
             border-radius: 22px;
             padding: 48px;
+            box-shadow: 0 18px 50px rgba(0, 0, 0, .16);
         }
 
         .banner::after {
@@ -292,11 +317,17 @@
 
         .card {
             display: block;
-            background: var(--surface);
+            background: rgba(255, 255, 255, .84);
             border: 1px solid var(--border);
             border-radius: 17px;
             padding: 25px;
             box-shadow: var(--shadow);
+            -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(14px);
+        }
+
+        :root[data-theme="dark"] .card {
+            background: rgba(41, 41, 41, .84);
         }
 
         .card-icon {
@@ -387,8 +418,15 @@
             text-align: center;
             color: var(--muted);
             font-size: 12px;
-            border-top: 1px solid var(--border);
+            border-top: 1px solid rgba(128, 128, 128, .25);
             padding: 25px;
+            background: rgba(255, 255, 255, .35);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+        }
+
+        :root[data-theme="dark"] .footer {
+            background: rgba(24, 24, 24, .35);
         }
 
         @media (max-width: 800px) {
@@ -738,7 +776,7 @@
 
     <!-- DARK / LIGHT MODE -->
     <script>
-        const themeKey = 'KostGo-theme';
+        const themeKey = 'KostGo-theme-v2';
 
         const toggle = document.getElementById('themeToggle');
         const themeIcon = document.getElementById('themeIcon');

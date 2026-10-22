@@ -6,7 +6,7 @@
 @section('content')
 
     <!-- HEADER DASHBOARD -->
-    <div class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950 border border-slate-800 rounded-2xl p-6 md:p-8 mb-8">
+    <div class="dashboard-welcome-banner relative overflow-hidden bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950 border border-slate-800 rounded-2xl p-6 md:p-8 mb-8">
         <div class="absolute -right-10 -top-10 w-48 h-48 bg-emerald-400/10 rounded-full blur-3xl"></div>
         <div class="absolute right-20 bottom-0 w-32 h-32 bg-emerald-500/5 rounded-full blur-2xl"></div>
         <div class="relative flex flex-col md:flex-row md:items-center md:justify-between gap-6">
@@ -22,8 +22,7 @@
                 </h1>
 
                 <p class="text-sm md:text-base text-slate-400 mt-3 max-w-xl leading-relaxed">
-                    Pantau kamar, penghuni, dan pembayaran kost dari satu dashboard.
-                    melalui satu dashboard yang praktis.
+                    Pantau kamar, penghuni, dan pembayaran kost dari satu dashboard yang praktis.
                 </p>
             </div>
 
@@ -33,7 +32,7 @@
                     <p class="text-sm font-semibold text-emerald-300 mt-1">KostKu Management</p>
                 </div>
 
-                <div class="flex items-center justify-center w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-emerald-400/10 border border-emerald-400/20 shadow-lg shadow-emerald-950/20">
+                <div class="dashboard-welcome-icon flex items-center justify-center w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-emerald-400/10 border border-emerald-400/20 shadow-lg shadow-emerald-950/20">
                     <span class="text-4xl md:text-5xl">🏡</span>
                 </div>
             </div>

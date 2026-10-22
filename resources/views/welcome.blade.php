@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="dark">
+<html lang="id" data-theme="light">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0d1425">
+    <meta name="theme-color" content="#f5f5f5">
     <meta name="description" content="Kelola bisnis kost lebih rapi dengan KostGo. Pantau kamar, tagihan, pembayaran, dan laporan dalam satu tempat.">
     <title>KostGo | Sistem Kasir &amp; Kost Modern</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,31 +11,31 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            color-scheme: dark;
-            --page: #070a1b;
-            --header: #0e1627;
-            --surface: #151f32;
-            --surface-hover: #1c2940;
-            --text: #f8f9ff;
-            --muted: #a8b1c7;
-            --subtle: #8490aa;
-            --line: rgba(168, 181, 211, .16);
-            --purple: #6448f5;
-            --green: #19b99a;
-        }
-
-        :root[data-theme="light"] {
             color-scheme: light;
-            --page: #f6f7fc;
+            --page: #f5f5f5;
             --header: #fff;
             --surface: #fff;
-            --surface-hover: #f0efff;
-            --text: #182039;
-            --muted: #59647c;
-            --subtle: #76819a;
-            --line: rgba(39, 49, 77, .14);
-            --purple: #5942e8;
-            --green: #138c77;
+            --surface-hover: #f0f0f0;
+            --text: #171717;
+            --muted: #666;
+            --subtle: #777;
+            --line: rgba(23, 23, 23, .13);
+            --purple: #171717;
+            --green: #444;
+        }
+
+        :root[data-theme="dark"] {
+            color-scheme: dark;
+            --page: #242424;
+            --header: #303030;
+            --surface: #363636;
+            --surface-hover: #454545;
+            --text: #fff;
+            --muted: #e0e0e0;
+            --subtle: #c8c8c8;
+            --line: rgba(255, 255, 255, .24);
+            --purple: #fff;
+            --green: #ddd;
         }
 
         * { box-sizing: border-box; }
@@ -51,7 +51,7 @@
         a { color: inherit; text-decoration: none; }
         button { color: inherit; font: inherit; }
         a:focus-visible, button:focus-visible, summary:focus-visible {
-            outline: 3px solid #9a8cff;
+            outline: 3px solid #777;
             outline-offset: 4px;
         }
         .site-header {
@@ -87,8 +87,9 @@
             display: grid;
             place-items: center;
             border-radius: 16px;
-            background: linear-gradient(145deg, #a23af3, #563ce8);
-            box-shadow: 0 7px 22px rgba(103, 63, 238, .35);
+            background: linear-gradient(145deg, #333, #111);
+            box-shadow: 0 7px 22px rgba(0, 0, 0, .18);
+            color: #fff;
         }
         .brand-mark svg { width: 24px; height: 24px; }
         .brand-caption {
@@ -129,8 +130,8 @@
             gap: 9px;
             padding: 0 19px;
             border-color: transparent;
-            background: linear-gradient(135deg, #6246ef, #5142e9);
-            box-shadow: 0 5px 14px rgba(83, 65, 229, .26);
+            background: linear-gradient(135deg, #222, #111);
+            box-shadow: 0 5px 14px rgba(0, 0, 0, .16);
             color: #fff;
             font-weight: 700;
         }
@@ -143,7 +144,7 @@
             font-weight: 700;
         }
         .register-button:hover {
-            border-color: rgba(137, 120, 255, .55);
+            border-color: rgba(23, 23, 23, .4);
             background: var(--surface-hover);
         }
         .hero {
@@ -151,8 +152,8 @@
             padding: 48px 24px 30px;
             overflow: hidden;
             background:
-                radial-gradient(ellipse at 50% 34%, rgba(120, 42, 141, .23), transparent 47%),
-                var(--page);
+                linear-gradient(rgba(255, 255, 255, .34), rgba(255, 255, 255, .42)),
+                url('/assets/kost-background.png') center 48% / cover no-repeat;
             text-align: center;
         }
         .hero-content { width: min(100%, 880px); margin: 0 auto; }
@@ -167,32 +168,10 @@
         .hero h1 span {
             display: block;
             padding-top: 4px;
-            background: linear-gradient(95deg, #8585ff 8%, #c473df 88%);
-            background-clip: text;
-            color: transparent;
-            -webkit-background-clip: text;
+            color: var(--text);
         }
-        .hero-copy {
-            max-width: 800px;
-            margin: 0 auto;
-            color: var(--muted);
-            font-size: 18px;
-            line-height: 1.6;
-        }
-        .benefits {
-            margin: 24px 0 46px;
-            padding: 0;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 14px 26px;
-            color: var(--subtle);
-            font-size: 13px;
-            list-style: none;
-        }
-        .benefits li { display: inline-flex; align-items: center; gap: 7px; }
-        .benefits svg { width: 17px; height: 17px; color: var(--green); }
         .preview-nav {
+            margin-top: 46px;
             width: min(100%, 600px);
             min-height: 72px;
             margin: 0 auto;
@@ -201,10 +180,10 @@
             align-items: center;
             justify-content: space-around;
             gap: 4px;
-            border: 1px solid rgba(168, 181, 211, .05);
+            border: 1px solid var(--line);
             border-radius: 19px;
             background: var(--surface);
-            box-shadow: 0 18px 55px rgba(0, 0, 0, .2);
+            box-shadow: 0 18px 55px rgba(0, 0, 0, .12);
         }
         .preview-nav a {
             min-height: 48px;
@@ -220,7 +199,7 @@
         }
         .preview-nav a:first-child {
             background: var(--surface-hover);
-            color: #9998ff;
+            color: var(--text);
         }
         .preview-nav svg { width: 17px; height: 17px; flex: 0 0 auto; }
         .section {
@@ -231,7 +210,7 @@
         .section-inner { width: min(100%, 1040px); margin: 0 auto; }
         .section-kicker {
             margin: 0 0 12px;
-            color: #a18cff;
+            color: var(--text);
             font-size: 12px;
             font-weight: 700;
             letter-spacing: 1.4px;
@@ -263,12 +242,47 @@
             display: grid;
             place-items: center;
             border-radius: 13px;
-            background: rgba(111, 85, 244, .16);
-            color: #a18cff;
+            background: rgba(23, 23, 23, .08);
+            color: var(--text);
         }
         .feature-icon svg { width: 21px; height: 21px; }
         .feature-card h3 { margin: 0 0 9px; font-size: 17px; }
         .feature-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+        .location-card {
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            background: var(--surface);
+        }
+        .location-map {
+            width: 100%;
+            height: 390px;
+            display: block;
+            border: 0;
+            background: var(--surface-hover);
+        }
+        .location-info {
+            padding: 22px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+        .location-info h3 { margin: 0 0 6px; font-size: 17px; }
+        .location-info p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+        .location-link {
+            min-height: 42px;
+            padding: 0 16px;
+            display: inline-flex;
+            flex: 0 0 auto;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #222, #111);
+            color: #fff;
+            font-size: 14px;
+            font-weight: 700;
+        }
         .testimonial {
             max-width: 740px;
             margin: 0 auto;
@@ -289,7 +303,11 @@
             font-size: 13px;
             text-align: center;
         }
-        :root[data-theme="light"] .hero { background: radial-gradient(ellipse at 50% 34%, rgba(177, 132, 246, .2), transparent 47%), var(--page); }
+        :root[data-theme="dark"] .hero {
+            background:
+                linear-gradient(rgba(20, 20, 20, .3), rgba(20, 20, 20, .4)),
+                url('/assets/kost-background.png') center 48% / cover no-repeat;
+        }
 
         @media (max-width: 760px) {
             .site-header { height: 72px; }
@@ -302,12 +320,17 @@
             .login-button { min-height: 40px; padding: 0 13px; }
             .hero { min-height: 560px; padding: 72px 20px 38px; }
             .hero h1 { max-width: 640px; font-size: clamp(41px, 8vw, 58px); letter-spacing: -2.7px; }
-            .hero-copy { font-size: 16px; }
-            .benefits { margin-bottom: 38px; gap: 12px 18px; }
             .preview-nav { min-height: auto; flex-wrap: wrap; justify-content: center; }
             .preview-nav a { min-height: 43px; padding: 0 9px; font-size: 12px; }
             .section { padding: 68px 20px; scroll-margin-top: 72px; }
             .feature-grid { grid-template-columns: 1fr; }
+            .location-map { height: 320px; }
+            .location-info { align-items: flex-start; flex-direction: column; }
+        }
+        @media (max-width: 900px) {
+            .header-inner { width: min(100% - 32px, 1276px); gap: 12px; }
+            .main-nav { display: none; }
+            .header-actions { margin-left: auto; }
         }
         @media (max-width: 420px) {
             .header-inner { width: calc(100% - 24px); }
@@ -316,7 +339,6 @@
             .theme-toggle { width: 39px; min-height: 39px; }
             .hero { padding-top: 62px; }
             .hero h1 { font-size: 40px; letter-spacing: -2.3px; }
-            .benefits { align-items: flex-start; flex-direction: column; width: fit-content; margin-right: auto; margin-left: auto; }
             .preview-nav { border-radius: 15px; }
             .preview-nav a { flex: 1 1 42%; }
         }
@@ -339,6 +361,7 @@
             <nav class="main-nav" aria-label="Navigasi utama">
                 <a href="#home">Home</a>
                 <a href="#cara-kerja">Cara Kerja</a>
+                <a href="#lokasi">Lokasi</a>
                 <a href="#testimoni">Testimoni</a>
                 <a href="#faq">FAQ</a>
             </nav>
@@ -363,18 +386,40 @@
         <section class="hero" id="home">
             <div class="hero-content">
                 <h1>Kelola Bisnis Kost Lebih Rapi,<span>Tagihan Lancar Tanpa Ribet Nagih</span></h1>
-                <p class="hero-copy">Software kasir dan manajemen kos-kosan terlengkap. Pantau status kamar real-time, buat tagihan bulanan + meteran listrik otomatis, cetak kuitansi QRIS, dan kirim pengingat WhatsApp tanpa simpan nomor.</p>
-                <ul class="benefits" aria-label="Keuntungan KostGo">
-                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg>Gratis untuk s/d 5 kamar</li>
-                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg>Tanpa install aplikasi</li>
-                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg>Export PDF &amp; Laporan Excel</li>
-                </ul>
                 <nav class="preview-nav" aria-label="Fitur KostGo">
                     <a href="#status-kamar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V6m0 11h18M7 17v-6h11a3 3 0 0 1 3 3v3M7 11V8h8a3 3 0 0 1 3 3"/></svg>Status Kamar</a>
                     <a href="#cara-kerja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 7h6M9 11h1m4 0h1m-6 4h1m4 0h1"/></svg>Kasir &amp; Kwitansi</a>
                     <a href="#cara-kerja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg>Notifikasi WA</a>
                     <a href="#cara-kerja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 14l4-4 4 3 6-7"/><path d="M16 6h5v5"/></svg>Laporan Finansial</a>
                 </nav>
+            </div>
+        </section>
+
+        <section class="section" id="lokasi">
+            <div class="section-inner">
+                <p class="section-kicker">Lokasi strategis</p>
+                <h2>Area sekitar UNSRI Palembang</h2>
+                <div class="location-card">
+                    <iframe
+                        class="location-map"
+                        src="https://www.google.com/maps?q=Universitas+Sriwijaya+Kampus+Palembang,+Bukit+Besar&output=embed"
+                        title="Peta Universitas Sriwijaya Kampus Palembang di Bukit Besar"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                    ></iframe>
+                    <div class="location-info">
+                        <div>
+                            <h3>Universitas Sriwijaya — Kampus Palembang</h3>
+                            <p>Area Bukit Besar, Bukit Lama, Kecamatan Ilir Barat I, Kota Palembang. Peta menunjukkan area kampus; alamat kost dapat disesuaikan dengan lokasi sebenarnya.</p>
+                        </div>
+                        <a
+                            class="location-link"
+                            href="https://www.google.com/maps/search/?api=1&amp;query=Universitas+Sriwijaya+Kampus+Palembang,+Bukit+Besar"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >Buka Petunjuk Arah</a>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -447,13 +492,13 @@
             themeToggle.setAttribute('aria-label', light ? 'Aktifkan mode gelap' : 'Aktifkan mode terang');
             themeToggle.title = light ? 'Aktifkan mode gelap' : 'Aktifkan mode terang';
             try {
-                localStorage.setItem('KostGo-theme', light ? 'light' : 'dark');
+                localStorage.setItem('KostGo-theme-v2', light ? 'light' : 'dark');
             } catch (error) {}
         }
 
         let savedTheme = 'dark';
         try {
-            savedTheme = localStorage.getItem('KostGo-theme') || 'dark';
+            savedTheme = localStorage.getItem('KostGo-theme-v2') || 'light';
         } catch (error) {}
         applyTheme(savedTheme);
         themeToggle.addEventListener('click', () => {
