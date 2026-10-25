@@ -148,15 +148,22 @@
             background: var(--surface-hover);
         }
         .hero {
-            min-height: 600px;
-            padding: 48px 24px 30px;
+            min-height: 560px;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             overflow: hidden;
             background:
                 linear-gradient(rgba(255, 255, 255, .34), rgba(255, 255, 255, .42)),
                 url('/assets/kost-background.png') center 48% / cover no-repeat;
             text-align: center;
         }
-        .hero-content { width: min(100%, 880px); margin: 0 auto; }
+        .hero-content {  
+            width: min(100%, 880px);
+            margin: 0 auto;
+            padding: 40px 0; 
+        }
         .hero h1 {
             margin: 0 auto 22px;
             font-family: Manrope, sans-serif;
@@ -308,29 +315,151 @@
                 linear-gradient(rgba(20, 20, 20, .3), rgba(20, 20, 20, .4)),
                 url('/assets/kost-background.png') center 48% / cover no-repeat;
         }
-
-        @media (max-width: 760px) {
-            .site-header { height: 72px; }
-            .header-inner { width: min(100% - 32px, 1276px); gap: 12px; }
-            .brand { gap: 9px; font-size: 19px; }
-            .brand-mark { width: 41px; height: 41px; border-radius: 14px; }
-            .brand-caption { font-size: 9px; }
-            .main-nav { display: none; }
-            .header-actions { margin-left: auto; }
-            .login-button { min-height: 40px; padding: 0 13px; }
-            .hero { min-height: 560px; padding: 72px 20px 38px; }
-            .hero h1 { max-width: 640px; font-size: clamp(41px, 8vw, 58px); letter-spacing: -2.7px; }
-            .preview-nav { min-height: auto; flex-wrap: wrap; justify-content: center; }
-            .preview-nav a { min-height: 43px; padding: 0 9px; font-size: 12px; }
-            .section { padding: 68px 20px; scroll-margin-top: 72px; }
-            .feature-grid { grid-template-columns: 1fr; }
-            .location-map { height: 320px; }
-            .location-info { align-items: flex-start; flex-direction: column; }
+        .hamburger {
+            display: none;
+            width: 40px;
+            height: 40px;
+            padding: 9px;
+            flex-shrink: 0;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: transparent;
+            cursor: pointer;
         }
+
+        .hamburger span {
+            display: block;
+            width: 100%;
+            height: 2px;
+            border-radius: 2px;
+            background: var(--text);
+        }
+
         @media (max-width: 900px) {
-            .header-inner { width: min(100% - 32px, 1276px); gap: 12px; }
-            .main-nav { display: none; }
-            .header-actions { margin-left: auto; }
+            .site-header {
+                height: auto;
+                min-height: 72px;
+            }
+
+            .header-inner {
+                position: relative;
+                width: calc(100% - 24px);
+                min-height: 72px;
+                height: auto;
+                flex-wrap: wrap;
+                gap: 0;
+                padding: 10px 0;
+            }
+
+            .brand {
+                gap: 9px;
+                font-size: 19px;
+            }
+
+            .brand-mark {
+                width: 41px;
+                height: 41px;
+                border-radius: 14px;
+            }
+
+            .brand-caption {
+                font-size: 9px;
+            }
+
+            .header-actions {
+                margin-left: auto;
+                gap: 7px;
+            }
+
+            .theme-toggle {
+                width: 39px;
+                min-height: 39px;
+            }
+
+            .register-button {
+                min-height: 39px;
+                padding: 0 10px;
+            }
+
+            .login-button {
+                min-height: 39px;
+                padding: 0 11px;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .main-nav {
+                display: none;
+                order: 3;
+                flex: 0 0 100%;
+                width: 100%;
+                align-items: stretch;
+                flex-direction: column;
+                gap: 0;
+                margin-top: 10px;
+                padding: 8px 0;
+                border-top: 1px solid var(--line);
+                color: var(--text);
+            }
+
+            .main-nav.active {
+                display: flex;
+            }
+
+            .main-nav a {
+                padding: 12px 10px;
+                border-radius: 8px;
+            }
+
+            .main-nav a:hover {
+                background: var(--surface-hover);
+            }
+
+            .hero {
+                min-height: 560px;
+                padding: 72px 20px 38px;
+            }
+
+            .hero h1 {
+                max-width: 640px;
+                font-size: clamp(41px, 8vw, 58px);
+                letter-spacing: -2.7px;
+            }
+
+            .preview-nav {
+                min-height: auto;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .preview-nav a {
+                min-height: 43px;
+                padding: 0 9px;
+                font-size: 12px;
+            }
+
+            .section {
+                padding: 68px 20px;
+                scroll-margin-top: 90px;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .location-map {
+                height: 320px;
+            }
+
+            .location-info {
+                align-items: flex-start;
+                flex-direction: column;
+            }
         }
         @media (max-width: 420px) {
             .header-inner { width: calc(100% - 24px); }
@@ -345,6 +474,237 @@
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { scroll-behavior: auto !important; }
         }
+        .foto-kost-section {
+            padding: 60px 20px;
+        }
+
+        .foto-kost-section h2 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .section-description {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .foto-kost-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .foto-kost-card {
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid #ddd;
+            background: var(--card-bg, #fff);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+
+            display: flex;
+            flex-direction: column;
+        }
+
+        .foto-kost-card h3 {
+            display: block;
+            width: 100%;
+            min-height: 24px;
+            font-size: 18px;
+            margin: 15px 0;
+            color: #171717 !important;
+            text-align: center;
+            line-height: 1.5;
+            position: relative;
+            z-index: 1;
+        }
+
+        html[data-theme="dark"] .foto-kost-card h3 {
+            color: #ffffff !important;
+        }
+
+        .foto-preview {
+            height: 190px;
+            border: 2px dashed #aaa;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-bottom: 15px;
+            color: #777;
+            background: #f8f8f8;
+            flex-shrink: 0;
+        }
+
+        .foto-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .foto-kost-card input[type="file"] {
+            width: 100%;
+            font-size: 13px;
+        }
+
+        @media (max-width: 768px) {
+            .foto-kost-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            .foto-kost-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .whatsapp-float {
+            position: fixed;
+            width: 65px;
+            height: 65px;
+            right: 25px;
+            bottom: 25px;
+            background-color: #25D366;
+            color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+            z-index: 9999;
+            text-decoration: none;
+            transition: transform 0.3s ease,
+                        background-color 0.3s ease;
+        }
+
+        .whatsapp-float svg {
+            width: 38px;
+            height: 38px;
+        }
+
+        .whatsapp-float:hover {
+            background-color: #1ebe5d;
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 600px) {
+            .whatsapp-float {
+                width: 55px;
+                height: 55px;
+                right: 18px;
+                bottom: 18px;
+            }
+
+            .whatsapp-float svg {
+                width: 32px;
+                height: 32px;
+            }
+        }
+
+        .site-footer {
+            padding: 48px 24px 24px;
+            border-top: 1px solid var(--line);
+            background: var(--header);
+            color: var(--subtle);
+            font-size: 13px;
+            text-align: left;
+        }
+
+        .footer-container {
+            width: min(100%, 1276px);
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 1fr 1fr;
+            gap: 40px;
+            padding-bottom: 36px;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+            color: var(--text);
+            font-family: Manrope, sans-serif;
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .footer-brand-icon {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: var(--text);
+            color: var(--header);
+        }
+
+        .footer-description {
+            max-width: 280px;
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .footer-column h3 {
+            margin: 0 0 16px;
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .footer-column a,
+        .footer-contact p {
+            display: block;
+            margin: 0 0 10px;
+            color: var(--subtle);
+            font-size: 13px;
+            line-height: 1.5;
+            text-decoration: none;
+        }
+
+        .footer-column a:hover {
+            color: var(--text);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding-top: 24px;
+            border-top: 1px solid var(--line);
+            color: var(--subtle);
+            font-size: 12px;
+        }
+
+        .footer-bottom p {
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .footer-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 30px 24px;
+            }
+
+            .footer-bottom {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 <body>
@@ -358,26 +718,48 @@
                 </span>
                 <span>KostGo<span class="brand-caption">Sistem Kasir &amp; Kost Modern</span></span>
             </a>
-            <nav class="main-nav" aria-label="Navigasi utama">
+           <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
                 <a href="#home">Home</a>
-                <a href="#cara-kerja">Cara Kerja</a>
+                <a href="#foto-kost">Fasilitas</a>
                 <a href="#lokasi">Lokasi</a>
+                <a href="#cara-kerja">Cara Kerja</a>
                 <a href="#testimoni">Testimoni</a>
                 <a href="#faq">FAQ</a>
             </nav>
+
             <div class="header-actions">
-                <button class="theme-toggle" id="themeToggle" type="button" aria-label="Aktifkan mode terang" title="Aktifkan mode terang">
-                    <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <button class="theme-toggle" id="themeToggle" type="button"
+                    aria-label="Aktifkan mode terang" title="Aktifkan mode terang">
+                    <svg id="themeIcon" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
                         <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/>
                     </svg>
                 </button>
+
                 <a class="register-button" href="{{ route('register') }}">Daftar</a>
+
                 <a class="login-button" href="{{ route('login') }}">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+                    <svg viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <rect x="3" y="3" width="7" height="7" rx="1"/>
+                        <rect x="14" y="3" width="7" height="7" rx="1"/>
+                        <rect x="3" y="14" width="7" height="7" rx="1"/>
+                        <rect x="14" y="14" width="7" height="7" rx="1"/>
                     </svg>
                     Login
                 </a>
+
+                <button class="hamburger" id="hamburger" type="button"
+                    aria-label="Buka menu" aria-expanded="false"
+                    aria-controls="mainNav">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
             </div>
         </div>
     </header>
@@ -386,12 +768,64 @@
         <section class="hero" id="home">
             <div class="hero-content">
                 <h1>Kelola Bisnis Kost Lebih Rapi,<span>Tagihan Lancar Tanpa Ribet Nagih</span></h1>
-                <nav class="preview-nav" aria-label="Fitur KostGo">
-                    <a href="#status-kamar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V6m0 11h18M7 17v-6h11a3 3 0 0 1 3 3v3M7 11V8h8a3 3 0 0 1 3 3"/></svg>Status Kamar</a>
-                    <a href="#cara-kerja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 7h6M9 11h1m4 0h1m-6 4h1m4 0h1"/></svg>Kasir &amp; Kwitansi</a>
-                    <a href="#cara-kerja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg>Notifikasi WA</a>
-                    <a href="#cara-kerja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 14l4-4 4 3 6-7"/><path d="M16 6h5v5"/></svg>Laporan Finansial</a>
-                </nav>
+            </div>
+        </section>
+
+        <section id="foto-kost" class="foto-kost-section">
+            <div class="container">
+                <h2>Kamar & Fasilitas Kost</h2>
+                <p class="section-description">
+                    Lihat pilihan kamar dan fasilitas yang tersedia.
+                </p>
+
+                <div class="foto-kost-grid">
+
+                    <!-- Kamar Standar -->
+                    <div class="foto-kost-card">
+                        <div class="foto-preview">
+                            <img src="{{ asset('assets/Kamar_Standar.png') }}"
+                                alt="Kamar Standar">
+                        </div>
+                        <h3>Kamar Standar</h3>
+                    </div>
+
+                    <!-- Kamar Premium -->
+                    <div class="foto-kost-card">
+                        <div class="foto-preview">
+                            <img src="{{ asset('assets/Kamar_Premium.png') }}"
+                                alt="Kamar Premium">
+                        </div>
+                        <h3>Kamar Premium</h3>
+                    </div>
+
+                    <!-- Kamar Eksklusif -->
+                    <div class="foto-kost-card">
+                        <div class="foto-preview">
+                            <img src="{{ asset('assets/Kamar_Eksklusif.png') }}"
+                                alt="Kamar Eksklusif">
+                        </div>
+                        <h3>Kamar Eksklusif</h3>
+                    </div>
+
+                    <!-- Dapur Kost Standar -->
+                    <div class="foto-kost-card">
+                        <div class="foto-preview">
+                            <img src="{{ asset('assets/Dapur_Kost_Standar.png') }}"
+                                alt="Dapur Bersama Kost Standar">
+                        </div>
+                        <h3>Dapur Bersama — Kost Standar</h3>
+                    </div>
+
+                    <!-- Dapur Kost Premium -->
+                    <div class="foto-kost-card">
+                        <div class="foto-preview">
+                            <img src="{{ asset('assets/Dapur_Kost_Premium.png') }}"
+                                alt="Dapur Bersama Kost Premium">
+                        </div>
+                        <h3>Dapur Bersama — Kost Premium</h3>
+                    </div>
+
+                </div>
             </div>
         </section>
 
@@ -477,7 +911,59 @@
         </section>
     </main>
 
-    <footer class="site-footer">© {{ date('Y') }} KostGo. Sistem Kasir &amp; Kost Modern.</footer>
+    <footer class="site-footer">
+        <div class="footer-container">
+
+            <div class="footer-grid">
+                <!-- Identitas KostGo -->
+                <div>
+                    <div class="footer-brand">
+                        <span class="footer-brand-icon">⌂</span>
+                        <span>KostGo</span>
+                    </div>
+
+                    <p class="footer-description">
+                        Ekosistem SaaS manajemen & kasir kost terlengkap
+                        di Indonesia untuk membantu juragan kost
+                        meningkatkan okupansi dan penagihan lancar.
+                    </p>
+                </div>
+
+                <!-- Fitur Produk -->
+                <div class="footer-column">
+                    <h3>FITUR Aplikasi</h3>
+                    <a href="#cara-kerja">POS Kasir & Kuitansi</a>
+                    <a href="#cara-kerja">Kalkulator Listrik per Kamar</a>
+                    <a href="#cara-kerja">Notifikasi WhatsApp Otomatis</a>
+                    <a href="#foto-kost">Manajemen Kamar Real-time</a>
+                    <a href="#cara-kerja">Laporan Laba Rugi & Okupansi</a>
+                </div>
+
+                <!-- Navigasi Proyek -->
+                <div class="footer-column">
+                    <h3>NAVIGASI PROYEK</h3>
+                    <a href="#cara-kerja">Alur Kerja Sistem</a>
+                    <a href="#foto-kost">Tabel Paket Harga</a>
+                    <a href="#faq">Tanya Jawab (FAQ)</a>
+                </div>
+
+                <!-- Kontak -->
+                <div class="footer-column footer-contact">
+                    <h3>KONTAK</h3>
+                    <p>📍 Palembang</p>
+                    <p>☎ 0812-3456-7890</p>
+                    <p>✉ kontak@kostgo.app</p>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="footer-bottom">
+                <p>© {{ date('Y') }} KostGo.</p>
+                <p>Inspirasi & Benchmark Arsitektur: ResiKo (Aplikasi Kasir Laundry Terlengkap)</p>
+            </div>
+
+        </div>
+    </footer>
 
     <script>
         const themeToggle = document.getElementById('themeToggle');
@@ -505,5 +991,62 @@
             applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
         });
     </script>
+
+    <script>
+        function previewFoto(event, imageId, placeholderId) {
+        const file = event.target.files[0];
+
+        if (!file) return;
+
+        if (!file.type.startsWith('image/')) {
+            alert('Silakan pilih file gambar.');
+            event.target.value = '';
+            return;
+        }
+
+        const image = document.getElementById(imageId);
+        const placeholder = document.getElementById(placeholderId);
+
+        image.src = URL.createObjectURL(file);
+        image.style.display = 'block';
+        placeholder.style.display = 'none';
+        }
+    </script>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const mainNav = document.getElementById('mainNav');
+
+        hamburger.addEventListener('click', function () {
+            mainNav.classList.toggle('active');
+
+            const isOpen = mainNav.classList.contains('active');
+
+            hamburger.setAttribute('aria-expanded', isOpen);
+            hamburger.setAttribute(
+                'aria-label',
+                isOpen ? 'Tutup menu' : 'Buka menu'
+            );
+        });
+
+        mainNav.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () {
+                mainNav.classList.remove('active');
+                hamburger.setAttribute('aria-expanded', 'false');
+            });
+        });
+    </script>
+
+    <a href="https://wa.me/6281234567890"
+    class="whatsapp-float"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Hubungi kami melalui WhatsApp">
+
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path fill="currentColor"
+                d="M16 .5C7.45.5.5 7.45.5 16c0 2.73.72 5.4 2.08 7.75L.5 31.5l8-2.05A15.4 15.4 0 0 0 16 31.5c8.55 0 15.5-6.95 15.5-15.5S24.55.5 16 .5zm0 28.2a12.7 12.7 0 0 1-6.47-1.77l-.46-.27-4.75 1.22 1.27-4.63-.3-.48A12.65 12.65 0 1 1 16 28.7zm6.95-9.48c-.38-.19-2.25-1.11-2.6-1.24-.35-.13-.6-.19-.85.19-.25.38-.98 1.24-1.2 1.5-.22.25-.44.28-.82.09-.38-.19-1.6-.59-3.05-1.88-1.13-1.01-1.9-2.25-2.12-2.63-.22-.38-.02-.58.17-.77.17-.17.38-.44.57-.66.19-.22.25-.38.38-.63.13-.25.06-.47-.03-.66-.1-.19-.85-2.05-1.17-2.81-.31-.74-.63-.64-.85-.65h-.73c-.25 0-.66.09-1.01.47-.35.38-1.33 1.3-1.33 3.16s1.36 3.66 1.55 3.91c.19.25 2.67 4.08 6.47 5.72.9.39 1.6.62 2.15.79.9.29 1.72.25 2.37.15.72-.11 2.25-.92 2.57-1.81.32-.89.32-1.65.22-1.81-.1-.16-.35-.25-.73-.44z"/>
+        </svg>
+    </a>
 </body>
 </html>

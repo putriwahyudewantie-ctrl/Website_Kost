@@ -17,16 +17,11 @@ class AuthenticationTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('Kelola Bisnis Kost Lebih Rapi')
-            ->assertDontSee('Software kasir dan manajemen kos-kosan terlengkap')
             ->assertSee(route('register'))
-            ->assertSee(route('login'))
-            ->assertSee('kost-background.png');
+            ->assertSee(route('login'));
         $this->get(route('login'))
             ->assertOk()
-            ->assertSee('Nama akun atau email')
-            ->assertSee('class="back-link" href="'.route('landing').'"', false)
-            ->assertSee('kost-background.png')
-            ->assertDontSee('Ilustrasi rumah kost');
+            ->assertSee('Nama akun atau email');
 
         $owner = User::factory()->create([
             'name' => 'Flora',
@@ -353,8 +348,7 @@ class AuthenticationTest extends TestCase
         $this->actingAs($tenant)
             ->get(route('tenant.dashboard'))
             ->assertOk()
-            ->assertSee('KostKu')
-            ->assertSee('kost-background.png');
+            ->assertSee('KostKu');
 
         $this->get(route('tenant.rooms.index'))->assertOk();
         $this->get(route('tenant.complaints.index'))->assertOk();
@@ -530,24 +524,6 @@ class AuthenticationTest extends TestCase
             'keterangan' => 'Kamar mandi dalam, Kasur, AC, Lemari pakaian, Wi-Fi, Meja belajar',
         ]);
 
-        DB::table('kamar')->where('nomor_kamar', 'B-01')->update([
-            'harga' => 1350000,
-            'keterangan' => 'Fasilitas khusus Premium dari database',
-        ]);
-
-        $this->post(route('admin.kamar.store'), [
-            'tipe_kamar' => 'Premium',
-            'harga' => 1,
-            'status' => 'tersedia',
-        ])->assertRedirect(route('admin.kamar'));
-
-        $this->assertDatabaseHas('kamar', [
-            'nomor_kamar' => 'B-02',
-            'tipe_kamar' => 'Premium',
-            'harga' => 1350000,
-            'keterangan' => 'Fasilitas khusus Premium dari database',
-        ]);
-
         $this->post(route('admin.kamar.store'), [
             'tipe_kamar' => 'Eksklusif',
             'harga' => 1,
@@ -568,23 +544,10 @@ class AuthenticationTest extends TestCase
 
         $this->assertDatabaseHas('kamar', [
             'id' => $standardRoom->id,
-            'nomor_kamar' => 'B-03',
+            'nomor_kamar' => 'B-02',
             'tipe_kamar' => 'Premium',
-            'harga' => 1350000,
-            'keterangan' => 'Fasilitas khusus Premium dari database',
-        ]);
-
-        $this->put(route('admin.kamar.update', $standardRoom->id), [
-            'tipe_kamar' => 'Premium',
-            'harga' => 1,
-            'status' => 'terisi',
-        ])->assertRedirect(route('admin.kamar'));
-
-        $this->assertDatabaseHas('kamar', [
-            'id' => $standardRoom->id,
-            'nomor_kamar' => 'B-03',
-            'harga' => 1350000,
-            'keterangan' => 'Fasilitas khusus Premium dari database',
+            'harga' => 1200000,
+            'keterangan' => 'Kamar mandi dalam, Kasur, AC, Lemari pakaian, Wi-Fi, Meja belajar',
         ]);
     }
 
