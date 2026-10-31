@@ -604,7 +604,7 @@
         }
 
         .site-footer {
-            padding: 48px 24px 24px;
+            padding: 24px;
             border-top: 1px solid var(--line);
             background: var(--header);
             color: var(--subtle);
@@ -677,8 +677,9 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 20px;
-            padding-top: 24px;
+            flex-wrap: wrap;
+            gap: 12px 24px;
+            padding-top: 20px;
             border-top: 1px solid var(--line);
             color: var(--subtle);
             font-size: 12px;
@@ -686,23 +687,296 @@
 
         .footer-bottom p {
             margin: 0;
+            line-height: 1.6;
         }
 
-        @media (max-width: 768px) {
-            .footer-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 30px 24px;
-            }
+        .footer-bottom p:last-child {
+            max-width: 100%;
+            text-align: right;
+        }
 
+        @media (max-width: 600px) {
             .footer-bottom {
-                align-items: flex-start;
                 flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .footer-bottom p:last-child {
+                text-align: left;
+            }
+        }
+        /* KARTU PILIHAN KATEGORI KOST */
+        .foto-kost-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+            max-width: 1100px;
+            margin: 30px auto 0;
+        }
+
+        .foto-kost-card {
+            width: 100%;
+            padding: 18px;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            background: var(--surface);
+            color: var(--text);
+            text-align: left;
+            font: inherit;
+            cursor: pointer;
+            transition: transform .25s ease, box-shadow .25s ease,
+                        border-color .25s ease;
+        }
+
+        .foto-kost-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--text);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, .10);
+        }
+
+        .foto-kost-card:focus-visible {
+            outline: 3px solid var(--text);
+            outline-offset: 4px;
+        }
+
+        .foto-kost-card h3 {
+            margin: 16px 0 8px;
+            color: var(--text);
+            font-size: 20px;
+            text-align: left;
+        }
+
+        .foto-kost-card p {
+            margin: 0 0 18px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .foto-kost-card .foto-preview {
+            height: 210px;
+            margin: 0;
+            border: none;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .foto-kost-card .foto-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .3s ease;
+        }
+
+        .foto-kost-card:hover .foto-preview img {
+            transform: scale(1.04);
+        }
+
+        .kost-card-link {
+            display: inline-block;
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        /* PANEL DETAIL FASILITAS */
+        .detail-kost {
+            max-width: 1100px;
+            margin: 45px auto 0;
+            padding: 30px;
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            background: var(--surface);
+            animation: munculDetail .3s ease;
+            scroll-margin-top: 110px;
+        }
+
+        .detail-kost[hidden] {
+            display: none;
+        }
+
+        @keyframes munculDetail {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
             }
         }
 
-        @media (max-width: 480px) {
-            .footer-grid {
+        .detail-kost-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .detail-kost-header .section-kicker {
+            text-align: left;
+        }
+
+        .detail-kost-header h2 {
+            margin: 0 0 10px;
+            font-size: clamp(26px, 4vw, 36px);
+            text-align: left;
+        }
+
+        .detail-kost-header p:last-child {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .tutup-detail-kost {
+            flex-shrink: 0;
+            padding: 10px 16px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: var(--surface);
+            color: var(--text);
+            cursor: pointer;
+        }
+
+        .tutup-detail-kost:hover {
+            background: var(--surface-hover);
+        }
+
+        /* FOTO KAMAR DAN DAFTAR FASILITAS */
+        .detail-kamar {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .detail-foto-kamar {
+            height: 350px;
+            overflow: hidden;
+            border-radius: 16px;
+            background: var(--surface-hover);
+        }
+
+        .detail-foto-kamar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .detail-info-kamar h3 {
+            margin: 0 0 18px;
+            font-size: 21px;
+        }
+
+        .daftar-fasilitas-kost {
+            display: grid;
+            gap: 12px;
+        }
+
+        .item-fasilitas-kost {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 14px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: var(--surface);
+        }
+
+        .item-fasilitas-kost .ikon-fasilitas {
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: var(--surface-hover);
+            font-size: 19px;
+        }
+
+        .item-fasilitas-kost h4 {
+            margin: 0 0 5px;
+            font-size: 15px;
+        }
+
+        .item-fasilitas-kost p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* FASILITAS TAMBAHAN */
+        .fasilitas-tambahan-kost {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .kost-fasilitas-card {
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: var(--surface);
+        }
+
+        .kost-fasilitas-card img {
+            display: block;
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+        }
+
+        .kost-fasilitas-card .kost-fasilitas-caption {
+            padding: 18px;
+        }
+
+        .kost-fasilitas-caption h3 {
+            margin: 0 0 8px;
+            font-size: 17px;
+        }
+
+        .kost-fasilitas-caption p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* TAMPILAN HP DAN TABLET */
+        @media (max-width: 768px) {
+            .foto-kost-grid {
                 grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .foto-kost-card .foto-preview {
+                height: 240px;
+            }
+
+            .detail-kost {
+                padding: 20px;
+            }
+
+            .detail-kamar {
+                grid-template-columns: 1fr;
+                gap: 22px;
+            }
+
+            .detail-foto-kamar {
+                height: 280px;
+            }
+
+            .fasilitas-tambahan-kost {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-kost-header {
+                flex-direction: column;
             }
         }
     </style>
@@ -721,10 +995,10 @@
            <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
                 <a href="#home">Home</a>
                 <a href="#foto-kost">Fasilitas</a>
-                <a href="#lokasi">Lokasi</a>
                 <a href="#cara-kerja">Cara Kerja</a>
                 <a href="#testimoni">Testimoni</a>
                 <a href="#faq">FAQ</a>
+                <a href="#lokasi">Lokasi</a>
             </nav>
 
             <div class="header-actions">
@@ -771,91 +1045,117 @@
             </div>
         </section>
 
-        <section id="foto-kost" class="foto-kost-section">
+       <section id="foto-kost" class="foto-kost-section">
             <div class="container">
+
                 <h2>Kamar & Fasilitas Kost</h2>
                 <p class="section-description">
-                    Lihat pilihan kamar dan fasilitas yang tersedia.
+                    Pilih kategori kost untuk melihat kamar dan fasilitas
+                    yang tersedia sesuai kebutuhanmu.
                 </p>
 
+                <!-- PILIHAN KATEGORI KOST -->
                 <div class="foto-kost-grid">
 
-                    <!-- Kamar Standar -->
-                    <div class="foto-kost-card">
+                    <!-- KOST STANDAR -->
+                    <button type="button"
+                        class="foto-kost-card"
+                        onclick="pilihKost('standar')">
+
                         <div class="foto-preview">
                             <img src="{{ asset('assets/Kamar_Standar.png') }}"
-                                alt="Kamar Standar">
+                                alt="Kamar Kost Standar">
                         </div>
-                        <h3>Kamar Standar</h3>
-                    </div>
 
-                    <!-- Kamar Premium -->
-                    <div class="foto-kost-card">
+                        <h3>Kost Standar</h3>
+
+                        <p>Kamar nyaman dengan fasilitas dasar
+                            untuk kebutuhan sehari-hari.</p>
+
+                        <span class="kost-card-link">Lihat Fasilitas →</span>
+                    </button>
+
+                    <!-- KOST PREMIUM -->
+                    <button type="button"
+                        class="foto-kost-card"
+                        onclick="pilihKost('premium')">
+
                         <div class="foto-preview">
                             <img src="{{ asset('assets/Kamar_Premium.png') }}"
-                                alt="Kamar Premium">
+                                alt="Kamar Kost Premium">
                         </div>
-                        <h3>Kamar Premium</h3>
-                    </div>
 
-                    <!-- Kamar Eksklusif -->
-                    <div class="foto-kost-card">
+                        <h3>Kost Premium</h3>
+
+                        <p>Kamar dengan fasilitas lebih lengkap
+                            untuk kenyamanan ekstra.</p>
+
+                        <span class="kost-card-link">Lihat Fasilitas →</span>
+                    </button>
+
+                    <!-- KOST EKSKLUSIF -->
+                    <button type="button"
+                        class="foto-kost-card"
+                        onclick="pilihKost('eksklusif')">
+
                         <div class="foto-preview">
                             <img src="{{ asset('assets/Kamar_Eksklusif.png') }}"
-                                alt="Kamar Eksklusif">
+                                alt="Kamar Kost Eksklusif">
                         </div>
-                        <h3>Kamar Eksklusif</h3>
-                    </div>
 
-                    <!-- Dapur Kost Standar -->
-                    <div class="foto-kost-card">
-                        <div class="foto-preview">
-                            <img src="{{ asset('assets/Dapur_Kost_Standar.png') }}"
-                                alt="Dapur Bersama Kost Standar">
-                        </div>
-                        <h3>Dapur Bersama — Kost Standar</h3>
-                    </div>
+                        <h3>Kost Eksklusif</h3>
 
-                    <!-- Dapur Kost Premium -->
-                    <div class="foto-kost-card">
-                        <div class="foto-preview">
-                            <img src="{{ asset('assets/Dapur_Kost_Premium.png') }}"
-                                alt="Dapur Bersama Kost Premium">
-                        </div>
-                        <h3>Dapur Bersama — Kost Premium</h3>
-                    </div>
+                        <p>Hunian dengan fasilitas pribadi
+                            dan kenyamanan lebih.</p>
+
+                        <span class="kost-card-link">Lihat Fasilitas →</span>
+                    </button>
 
                 </div>
-            </div>
-        </section>
 
-        <section class="section" id="lokasi">
-            <div class="section-inner">
-                <p class="section-kicker">Lokasi strategis</p>
-                <h2>Area sekitar UNSRI Palembang</h2>
-                <div class="location-card">
-                    <iframe
-                        class="location-map"
-                        src="https://www.google.com/maps?q=Universitas+Sriwijaya+Kampus+Palembang,+Bukit+Besar&output=embed"
-                        title="Peta Universitas Sriwijaya Kampus Palembang di Bukit Besar"
-                        loading="lazy"
-                        referrerpolicy="no-referrer-when-downgrade"
-                    ></iframe>
-                    <div class="location-info">
+                <!-- DETAIL FASILITAS -->
+                <div id="detail-kost" class="detail-kost" hidden>
+
+                    <div class="detail-kost-header">
                         <div>
-                            <h3>Universitas Sriwijaya — Kampus Palembang</h3>
-                            <p>Area Bukit Besar, Bukit Lama, Kecamatan Ilir Barat I, Kota Palembang. Peta menunjukkan area kampus; alamat kost dapat disesuaikan dengan lokasi sebenarnya.</p>
+                            <p class="section-kicker">INFORMASI KATEGORI</p>
+                            <h2 id="judul-detail-kost">Fasilitas Kost</h2>
+                            <p id="deskripsi-detail-kost"></p>
                         </div>
-                        <a
-                            class="location-link"
-                            href="https://www.google.com/maps/search/?api=1&amp;query=Universitas+Sriwijaya+Kampus+Palembang,+Bukit+Besar"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >Buka Petunjuk Arah</a>
+
+                        <button type="button"
+                            class="tutup-detail-kost"
+                            onclick="tutupDetailKost()">
+                            ✕ Tutup
+                        </button>
                     </div>
+
+                    <!-- FOTO DAN INFORMASI KAMAR -->
+                    <div class="detail-kamar">
+                        <div class="detail-foto-kamar">
+                            <img id="gambar-detail-kost"
+                                src="{{ asset('assets/Kamar_Standar.png') }}"
+                                alt="Foto kamar">
+                        </div>
+
+                        <div class="detail-info-kamar">
+                            <h3>Fasilitas yang Didapat</h3>
+
+                            <div id="daftar-fasilitas-kost"
+                                class="daftar-fasilitas-kost">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FOTO FASILITAS TAMBAHAN -->
+                    <div id="fasilitas-tambahan-kost"
+                        class="fasilitas-tambahan-kost">
+                    </div>
+
                 </div>
+
             </div>
-        </section>
+        </section> 
 
         <section class="section" id="cara-kerja">
             <div class="section-inner">
@@ -909,60 +1209,42 @@
                 </div>
             </div>
         </section>
-    </main>
 
-    <footer class="site-footer">
-        <div class="footer-container">
-
-            <div class="footer-grid">
-                <!-- Identitas KostGo -->
-                <div>
-                    <div class="footer-brand">
-                        <span class="footer-brand-icon">⌂</span>
-                        <span>KostGo</span>
+        <section class="section" id="lokasi">
+            <div class="section-inner">
+                <p class="section-kicker">Lokasi strategis</p>
+                <h2>Area sekitar UNSRI Palembang</h2>
+                <div class="location-card">
+                    <iframe
+                        class="location-map"
+                        src="https://www.google.com/maps?q=Universitas+Sriwijaya+Kampus+Palembang,+Bukit+Besar&output=embed"
+                        title="Peta Universitas Sriwijaya Kampus Palembang di Bukit Besar"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                    ></iframe>
+                    <div class="location-info">
+                        <div>
+                            <h3>Universitas Sriwijaya — Kampus Palembang</h3>
+                            <p>Area Bukit Besar, Bukit Lama, Kecamatan Ilir Barat I, Kota Palembang. Peta menunjukkan area kampus; alamat kost dapat disesuaikan dengan lokasi sebenarnya.</p>
+                        </div>
+                        <a
+                            class="location-link"
+                            href="https://www.google.com/maps/search/?api=1&amp;query=Universitas+Sriwijaya+Kampus+Palembang,+Bukit+Besar"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >Buka Petunjuk Arah</a>
                     </div>
-
-                    <p class="footer-description">
-                        Ekosistem SaaS manajemen & kasir kost terlengkap
-                        di Indonesia untuk membantu juragan kost
-                        meningkatkan okupansi dan penagihan lancar.
-                    </p>
-                </div>
-
-                <!-- Fitur Produk -->
-                <div class="footer-column">
-                    <h3>FITUR Aplikasi</h3>
-                    <a href="#cara-kerja">POS Kasir & Kuitansi</a>
-                    <a href="#cara-kerja">Kalkulator Listrik per Kamar</a>
-                    <a href="#cara-kerja">Notifikasi WhatsApp Otomatis</a>
-                    <a href="#foto-kost">Manajemen Kamar Real-time</a>
-                    <a href="#cara-kerja">Laporan Laba Rugi & Okupansi</a>
-                </div>
-
-                <!-- Navigasi Proyek -->
-                <div class="footer-column">
-                    <h3>NAVIGASI PROYEK</h3>
-                    <a href="#cara-kerja">Alur Kerja Sistem</a>
-                    <a href="#foto-kost">Tabel Paket Harga</a>
-                    <a href="#faq">Tanya Jawab (FAQ)</a>
-                </div>
-
-                <!-- Kontak -->
-                <div class="footer-column footer-contact">
-                    <h3>KONTAK</h3>
-                    <p>📍 Palembang</p>
-                    <p>☎ 0812-3456-7890</p>
-                    <p>✉ kontak@kostgo.app</p>
                 </div>
             </div>
+        </section>
+    </main>
 
-            <!-- Copyright -->
+
+    <footer class="site-footer">
             <div class="footer-bottom">
                 <p>© {{ date('Y') }} KostGo.</p>
                 <p>Inspirasi & Benchmark Arsitektur: ResiKo (Aplikasi Kasir Laundry Terlengkap)</p>
             </div>
-
-        </div>
     </footer>
 
     <script>
@@ -1035,6 +1317,206 @@
                 hamburger.setAttribute('aria-expanded', 'false');
             });
         });
+    </script>
+   
+    <script>
+        // Data fasilitas setiap kategori kost.
+        // Silakan sesuaikan dengan fasilitas yang benar-benar tersedia.
+        const dataKost = {
+            standar: {
+                nama: 'Kost Standar',
+                deskripsi:
+                    'Pilihan kamar nyaman dengan fasilitas dasar untuk kebutuhan sehari-hari.',
+                gambar: "{{ asset('assets/Kamar_Standar.png') }}",
+
+                fasilitas: [
+                    {
+                        ikon: '🛏️',
+                        nama: 'Tempat Tidur',
+                        deskripsi: 'Tempat tidur untuk menunjang waktu istirahat.'
+                    },
+                    {
+                        ikon: '🪑',
+                        nama: 'Meja dan Kursi',
+                        deskripsi: 'Area untuk belajar atau mengerjakan tugas.'
+                    },
+                    {
+                        ikon: '💡',
+                        nama: 'Penerangan',
+                        deskripsi: 'Lampu kamar untuk aktivitas sehari-hari.'
+                    }
+                ],
+
+                tambahan: [
+                    {
+                        gambar: "{{ asset('assets/Dapur_Kost_Standar.png') }}",
+                        nama: 'Dapur Bersama',
+                        deskripsi:
+                            'Fasilitas dapur bersama yang dapat digunakan penghuni Kost Standar.'
+                    }
+                ]
+            },
+
+            premium: {
+                nama: 'Kost Premium',
+                deskripsi:
+                    'Pilihan kamar dengan fasilitas lebih lengkap untuk kenyamanan ekstra.',
+                gambar: "{{ asset('assets/Kamar_Premium.png') }}",
+
+                fasilitas: [
+                    {
+                        ikon: '🛏️',
+                        nama: 'Tempat Tidur',
+                        deskripsi: 'Tempat tidur untuk menunjang kenyamanan istirahat.'
+                    },
+                    {
+                        ikon: '🪑',
+                        nama: 'Meja dan Kursi',
+                        deskripsi: 'Area khusus untuk belajar atau bekerja.'
+                    },
+                    {
+                        ikon: '👕',
+                        nama: 'Lemari Pakaian',
+                        deskripsi: 'Tempat untuk menyimpan pakaian dan barang pribadi.'
+                    },
+                    {
+                        ikon: '💡',
+                        nama: 'Penerangan',
+                        deskripsi: 'Penerangan kamar untuk menunjang aktivitas.'
+                    }
+                ],
+
+                tambahan: [
+                    {
+                        gambar: "{{ asset('assets/Dapur_Kost_Premium.png') }}",
+                        nama: 'Dapur Bersama',
+                        deskripsi:
+                            'Fasilitas dapur bersama yang dapat digunakan penghuni Kost Premium.'
+                    }
+                ]
+            },
+
+            eksklusif: {
+                nama: 'Kost Eksklusif',
+                deskripsi:
+                    'Pilihan kamar dengan fasilitas pribadi dan kenyamanan lebih.',
+                gambar: "{{ asset('assets/Kamar_Eksklusif.png') }}",
+
+                fasilitas: [
+                    {
+                        ikon: '🛏️',
+                        nama: 'Tempat Tidur',
+                        deskripsi: 'Tempat tidur untuk menunjang kenyamanan istirahat.'
+                    },
+                    {
+                        ikon: '🪑',
+                        nama: 'Meja dan Kursi',
+                        deskripsi: 'Area untuk bekerja, belajar, atau beraktivitas.'
+                    },
+                    {
+                        ikon: '👕',
+                        nama: 'Lemari Pakaian',
+                        deskripsi: 'Tempat menyimpan pakaian dan barang pribadi.'
+                    },
+                    {
+                        ikon: '✨',
+                        nama: 'Kamar Eksklusif',
+                        deskripsi: 'Kamar dengan fasilitas yang disesuaikan dengan kategori eksklusif.'
+                    }
+                ],
+
+                tambahan: []
+            }
+        };
+
+        // Menampilkan detail kategori yang dipilih.
+        function pilihKost(kategori) {
+            const kost = dataKost[kategori];
+
+            if (!kost) return;
+
+            const panel = document.getElementById('detail-kost');
+
+            document.getElementById('judul-detail-kost').textContent =
+                kost.nama;
+
+            document.getElementById('deskripsi-detail-kost').textContent =
+                kost.deskripsi;
+
+            const gambar = document.getElementById('gambar-detail-kost');
+
+            gambar.src = kost.gambar;
+            gambar.alt = 'Foto ' + kost.nama;
+
+            // Membuat daftar fasilitas kamar.
+            const daftar = document.getElementById('daftar-fasilitas-kost');
+
+            daftar.replaceChildren();
+
+            kost.fasilitas.forEach(function(fasilitas) {
+                const item = document.createElement('div');
+                item.className = 'item-fasilitas-kost';
+
+                const ikon = document.createElement('span');
+                ikon.className = 'ikon-fasilitas';
+                ikon.textContent = fasilitas.ikon;
+
+                const isi = document.createElement('div');
+
+                const judul = document.createElement('h4');
+                judul.textContent = fasilitas.nama;
+
+                const deskripsi = document.createElement('p');
+                deskripsi.textContent = fasilitas.deskripsi;
+
+                isi.append(judul, deskripsi);
+                item.append(ikon, isi);
+                daftar.appendChild(item);
+            });
+
+            // Menampilkan foto fasilitas tambahan jika tersedia.
+            const tambahan = document.getElementById(
+                'fasilitas-tambahan-kost'
+            );
+
+            tambahan.replaceChildren();
+
+            kost.tambahan.forEach(function(fasilitas) {
+                const kartu = document.createElement('article');
+                kartu.className = 'kost-fasilitas-card';
+
+                const foto = document.createElement('img');
+                foto.src = fasilitas.gambar;
+                foto.alt = fasilitas.nama;
+                foto.loading = 'lazy';
+
+                const caption = document.createElement('div');
+                caption.className = 'kost-fasilitas-caption';
+
+                const judul = document.createElement('h3');
+                judul.textContent = fasilitas.nama;
+
+                const deskripsi = document.createElement('p');
+                deskripsi.textContent = fasilitas.deskripsi;
+
+                caption.append(judul, deskripsi);
+                kartu.append(foto, caption);
+                tambahan.appendChild(kartu);
+            });
+
+            // Tampilkan detail dan arahkan layar ke bagian tersebut.
+            panel.hidden = false;
+
+            panel.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+
+        // Menutup panel detail fasilitas.
+        function tutupDetailKost() {
+            document.getElementById('detail-kost').hidden = true;
+        }
     </script>
 
     <a href="https://wa.me/6281234567890"
