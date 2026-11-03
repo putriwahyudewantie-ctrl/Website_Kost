@@ -11,25 +11,37 @@ use App\Models\User;
 class AdminController extends Controller
 {
     public function dashboard()
-    {
-        $totalKamar = Kamar::count();
+        {
+            // Statistik kamar
+            $totalKamar = Kamar::count();
 
-        $kamarTerisi = Kamar::where('status', 'terisi')->count();
+            $kamarTerisi = Kamar::where('status', 'terisi')->count();
 
-        $totalPenghuni = Penghuni::where('status', 'aktif')->count();
+            // Kamar yang belum terisi dihitung dari total dikurangi kamar terisi
+            $kamarTersedia = max(0, $totalKamar - $kamarTerisi);
 
-        $belumBayar = Pembayaran::where('status', 'belum_bayar')->count();
-        $akunPenghuniBelumTerhubung = User::query()
-            ->where('role', 'tenant')
-            ->whereDoesntHave('penghuni')
-            ->count();
+            // Statistik penghuni
+            $totalPenghuni = Penghuni::where('status', 'aktif')->count();
 
-        return view('admin.dashboard', compact(
-            'totalKamar',
-            'kamarTerisi',
-            'totalPenghuni',
-            'belumBayar',
-            'akunPenghuniBelumTerhubung'
-        ));
-    }
+            // Statistik pembayaran
+            $belumBayar = Pembayaran::where('status', 'belum_bayar')->count();
+
+            $sudahBayar = Pembayaran::where('status', 'sudah_bayar')->count();
+
+            // Statistik akun penghuni
+            $akunPenghuniBelumTerhubung = User::query()
+                ->where('role', 'tenant')
+                ->whereDoesntHave('penghuni')
+                ->count();
+
+            return view('admin.dashboard', compact(
+                'totalKamar',
+                'kamarTerisi',
+                'kamarTersedia',
+                'totalPenghuni',
+                'belumBayar',
+                'sudahBayar',
+                'akunPenghuniBelumTerhubung'
+            ));
+        }
 }

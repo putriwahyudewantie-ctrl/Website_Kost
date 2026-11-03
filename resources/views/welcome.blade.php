@@ -1519,7 +1519,7 @@
         }
     </script>
 
-    <a href="https://wa.me/6281234567890"
+    <a href="https://wa.me/6282182064200"
     class="whatsapp-float"
     target="_blank"
     rel="noopener noreferrer"

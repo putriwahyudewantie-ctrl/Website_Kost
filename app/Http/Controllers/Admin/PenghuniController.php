@@ -11,12 +11,43 @@ use Illuminate\Validation\Rule;
 
 class PenghuniController extends Controller
 {
-    public function index()
+
+    public function index(Request $request)
     {
-        $penghuni = Penghuni::with('kamar')
-            ->where('status', 'aktif')
+        // Pilihan jumlah data per halaman
+        $perPage = (int) $request->input('per_page', 10);
+
+        // Batasi pilihan jumlah data
+        if (!in_array($perPage, [5, 10, 15, 25, 50], true)) {
+            $perPage = 10;
+        }
+
+        // Ambil data penghuni aktif
+        $query = Penghuni::with('kamar')
+            ->where('status', 'aktif');
+
+        // Pencarian berdasarkan nama, nomor HP, atau nomor kamar
+        if ($request->filled('search')) {
+            $search = $request->input('search');
+
+            $query->where(function ($q) use ($search) {
+                $q->where('nama', 'like', "%{$search}%")
+                    ->orWhere('no_hp', 'like', "%{$search}%")
+                    ->orWhereHas('kamar', function ($kamar) use ($search) {
+                        $kamar->where(
+                            'nomor_kamar',
+                            'like',
+                            "%{$search}%"
+                        );
+                    });
+            });
+        }
+
+        // Urutkan berdasarkan nama dan gunakan pagination
+        $penghuni = $query
             ->orderBy('nama')
-            ->get();
+            ->paginate($perPage)
+            ->withQueryString();
 
         return view('admin.penghuni.index', compact('penghuni'));
     }

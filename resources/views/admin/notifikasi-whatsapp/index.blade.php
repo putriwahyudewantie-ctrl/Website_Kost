@@ -1,14 +1,13 @@
-
 @extends('admin.layouts.app')
 
 @section('content')
-<div class="min-h-screen bg-slate-950 p-4 text-slate-100 sm:p-6">
+<div class="min-h-screen bg-[var(--page)] p-4 text-[var(--text)] sm:p-6">
 
     {{-- Header halaman --}}
     <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
             <div class="mb-2 flex items-center gap-3">
-                <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-400 ring-1 ring-emerald-500/20">
+                <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--success-bg)] text-[var(--success-text)] ring-1 ring-[var(--line)]">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none"
                          viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                         <path stroke-linecap="round" stroke-linejoin="round"
@@ -17,36 +16,37 @@
                 </div>
 
                 <div>
-                    <h1 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                    <h1 class="text-2xl font-bold tracking-tight text-[var(--text)] sm:text-3xl">
                         Notifikasi WhatsApp
                     </h1>
-                    <p class="mt-1 text-sm text-slate-400">
+                    <p class="mt-1 text-sm text-[var(--muted)]">
                         Pengingat pembayaran untuk penghuni KostKu.
                     </p>
                 </div>
             </div>
         </div>
 
-        <div class="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-4 py-2 text-sm font-medium text-emerald-400">
-            <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+        <div class="inline-flex w-fit items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)] px-4 py-2 text-sm font-medium text-[var(--text)]">
+            <span class="h-2 w-2 rounded-full bg-[var(--success-text)]"></span>
             {{ $pembayaran->count() }} Tagihan
         </div>
     </div>
 
     {{-- Informasi halaman --}}
-    <div class="mb-6 flex gap-3 rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:p-5">
-        <div class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-500/10 text-sky-400">
+    <div class="mb-6 flex gap-3 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-4 sm:p-5">
+        <div class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--input)] text-[var(--muted)]">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
                  viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                 <path stroke-linecap="round" stroke-linejoin="round"
                       d="M13 16h-1v-4h-1m1-4h.01M12 22a10 10 0 110-20 10 10 0 010 20z"/>
             </svg>
         </div>
+
         <div>
-            <h2 class="text-sm font-semibold text-slate-200">
+            <h2 class="text-sm font-semibold text-[var(--text)]">
                 Pengingat tagihan penghuni
             </h2>
-            <p class="mt-1 text-sm leading-6 text-slate-400">
+            <p class="mt-1 text-sm leading-6 text-[var(--muted)]">
                 Pilih tombol WhatsApp untuk membuka percakapan dengan pesan pengingat yang sudah disiapkan.
                 Pesan tetap perlu dikirim secara manual.
             </p>
@@ -54,18 +54,21 @@
     </div>
 
     {{-- Tabel pembayaran --}}
-    <div class="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 shadow-xl shadow-black/20">
+    <div class="overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface)]">
 
-        <div class="flex flex-col gap-1 border-b border-slate-800 px-5 py-4 sm:px-6">
-            <h2 class="font-semibold text-white">Daftar Tagihan Belum Dibayar</h2>
-            <p class="text-sm text-slate-400">
+        <div class="flex flex-col gap-1 border-b border-[var(--line)] px-5 py-4 sm:px-6">
+            <h2 class="font-semibold text-[var(--text)]">
+                Daftar Tagihan Belum Dibayar
+            </h2>
+            <p class="text-sm text-[var(--muted)]">
                 Informasi penghuni dan jadwal jatuh tempo pembayaran.
             </p>
         </div>
 
         <div class="overflow-x-auto">
             <table class="w-full min-w-[900px] text-left text-sm">
-                <thead class="bg-slate-800/70 text-xs uppercase tracking-wider text-slate-400">
+
+                <thead class="bg-[var(--input)] text-xs uppercase tracking-wider text-[var(--muted)]">
                     <tr>
                         <th class="px-5 py-4 font-semibold">No.</th>
                         <th class="px-5 py-4 font-semibold">Nama Penghuni</th>
@@ -77,7 +80,7 @@
                     </tr>
                 </thead>
 
-                <tbody class="divide-y divide-slate-800/80">
+                <tbody class="divide-y divide-[var(--line)]">
                     @forelse ($pembayaran as $item)
                         @php
                             $nomorHP = preg_replace(
@@ -110,21 +113,23 @@
                             $pesan = "Halo {$nama}, kami dari KostKu ingin mengingatkan bahwa tagihan kost Anda sebesar Rp {$jumlah} jatuh tempo pada {$jatuhTempo}. Mohon segera melakukan pembayaran. Jika sudah membayar, silakan abaikan pesan ini. Terima kasih.";
                         @endphp
 
-                        <tr class="transition-colors hover:bg-slate-800/40">
-                            <td class="whitespace-nowrap px-5 py-5 text-slate-500">
+                        <tr class="transition-colors hover:bg-[var(--input)]">
+
+                            <td class="whitespace-nowrap px-5 py-5 text-[var(--muted)]">
                                 {{ $loop->iteration }}
                             </td>
 
                             <td class="px-5 py-5">
                                 <div class="flex items-center gap-3">
-                                    <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-500/10 font-semibold text-indigo-300 ring-1 ring-indigo-500/20">
+                                    <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--input)] font-semibold text-[var(--text)] ring-1 ring-[var(--line)]">
                                         {{ strtoupper(substr($nama, 0, 1)) }}
                                     </div>
+
                                     <div>
-                                        <p class="font-semibold text-slate-100">
+                                        <p class="font-semibold text-[var(--text)]">
                                             {{ $nama }}
                                         </p>
-                                        <p class="mt-1 text-xs text-slate-500">
+                                        <p class="mt-1 text-xs text-[var(--muted)]">
                                             Penghuni KostKu
                                         </p>
                                     </div>
@@ -132,33 +137,33 @@
                             </td>
 
                             <td class="whitespace-nowrap px-5 py-5">
-                                <span class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 font-medium text-slate-200">
+                                <span class="rounded-lg border border-[var(--line)] bg-[var(--input)] px-3 py-1.5 font-medium text-[var(--text)]">
                                     {{ $item->penghuni->kamar->nomor_kamar ?? '-' }}
                                 </span>
                             </td>
 
-                            <td class="whitespace-nowrap px-5 py-5 text-slate-300">
+                            <td class="whitespace-nowrap px-5 py-5 text-[var(--text)]">
                                 {{ $item->penghuni->no_hp ?? '-' }}
                             </td>
 
                             <td class="whitespace-nowrap px-5 py-5">
-                                <p class="font-medium text-slate-200">
+                                <p class="font-medium text-[var(--text)]">
                                     {{ $jatuhTempo }}
                                 </p>
 
                                 @if ($terlambat)
-                                    <span class="mt-1 inline-flex rounded-full bg-rose-500/10 px-2.5 py-1 text-xs font-medium text-rose-400 ring-1 ring-rose-500/20">
+                                    <span class="mt-1 inline-flex rounded-full bg-[var(--danger-bg)] px-2.5 py-1 text-xs font-medium text-[var(--danger-text)]">
                                         Terlambat
                                     </span>
                                 @else
-                                    <span class="mt-1 inline-flex rounded-full bg-amber-500/10 px-2.5 py-1 text-xs font-medium text-amber-400 ring-1 ring-amber-500/20">
+                                    <span class="mt-1 inline-flex rounded-full bg-[var(--warning-bg)] px-2.5 py-1 text-xs font-medium text-[var(--warning-text)]">
                                         Belum dibayar
                                     </span>
                                 @endif
                             </td>
 
                             <td class="whitespace-nowrap px-5 py-5">
-                                <span class="font-bold text-emerald-400">
+                                <span class="font-bold text-[var(--success-text)]">
                                     Rp {{ $jumlah }}
                                 </span>
                             </td>
@@ -169,7 +174,7 @@
                                         href="https://wa.me/{{ $nomorHP }}?text={{ urlencode($pesan) }}"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 font-semibold text-white shadow-lg shadow-emerald-950/30 transition hover:bg-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2 focus:ring-offset-slate-900"
+                                        class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 font-semibold text-white transition hover:bg-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2"
                                     >
                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4"
                                              viewBox="0 0 24 24" fill="currentColor">
@@ -178,26 +183,29 @@
                                         Kirim Pesan
                                     </a>
                                 @else
-                                    <span class="inline-flex items-center rounded-xl border border-rose-500/20 bg-rose-500/10 px-3 py-2 text-xs font-medium text-rose-400">
+                                    <span class="inline-flex items-center rounded-xl border border-[var(--danger-bg)] bg-[var(--danger-bg)] px-3 py-2 text-xs font-medium text-[var(--danger-text)]">
                                         Nomor belum tersedia
                                     </span>
                                 @endif
                             </td>
                         </tr>
+
                     @empty
                         <tr>
                             <td colspan="7" class="px-6 py-16 text-center">
-                                <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-400">
+                                <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--success-bg)] text-[var(--success-text)]">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7"
                                          fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
                                         <path stroke-linecap="round" stroke-linejoin="round"
                                               d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                                     </svg>
                                 </div>
-                                <h3 class="mt-4 font-semibold text-white">
+
+                                <h3 class="mt-4 font-semibold text-[var(--text)]">
                                     Semua tagihan sudah tertangani
                                 </h3>
-                                <p class="mt-2 text-sm text-slate-400">
+
+                                <p class="mt-2 text-sm text-[var(--muted)]">
                                     Saat ini tidak ada tagihan yang perlu diingatkan.
                                 </p>
                             </td>
@@ -209,8 +217,8 @@
 
         {{-- Footer tabel --}}
         @if ($pembayaran->count() > 0)
-            <div class="border-t border-slate-800 bg-slate-900/70 px-5 py-4">
-                <p class="text-xs text-slate-500">
+            <div class="border-t border-[var(--line)] bg-[var(--surface)] px-5 py-4">
+                <p class="text-xs text-[var(--muted)]">
                     Menampilkan {{ $pembayaran->count() }} tagihan yang belum dibayar.
                 </p>
             </div>

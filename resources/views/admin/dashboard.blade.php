@@ -1,436 +1,1294 @@
 @extends('admin.layouts.app')
 
 @section('title', auth()->user()->role === 'pemilik' ? 'Dashboard Pemilik' : 'Dashboard Admin')
-@section('page-title', auth()->user()->role === 'pemilik' ? 'Dashboard Pemilik' : 'Dashboard Admin')
+@section('page-title', 'Dashboard')
 
 @section('content')
 
-    <!-- HEADER DASHBOARD -->
-    <div class="dashboard-welcome-banner relative overflow-hidden bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950 border border-slate-800 rounded-2xl p-6 md:p-8 mb-8">
-        <div class="absolute -right-10 -top-10 w-48 h-48 bg-emerald-400/10 rounded-full blur-3xl"></div>
-        <div class="absolute right-20 bottom-0 w-32 h-32 bg-emerald-500/5 rounded-full blur-2xl"></div>
-        <div class="relative flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-            <div>
-                <div class="inline-flex items-center gap-2 bg-emerald-400/10 text-emerald-300 border border-emerald-400/20 rounded-full px-3 py-1.5 text-xs font-semibold tracking-wider mb-4">
-                    <span class="w-2 h-2 bg-emerald-400 rounded-full"></span>
-                    KOSTGO {{ strtoupper(auth()->user()->role) }} PANEL
-                </div>
+@php
+    $totalKamar = $totalKamar ?? 0;
+    $kamarTerisi = $kamarTerisi ?? 0;
+    $totalPenghuni = $totalPenghuni ?? 0;
+    $belumBayar = $belumBayar ?? 0;
+    $sudahBayar = $sudahBayar ?? 0;
+    $akunPenghuniBelumTerhubung = $akunPenghuniBelumTerhubung ?? 0;
 
-                <h1 class="text-2xl md:text-3xl font-bold text-white tracking-tight">
-                    Selamat Datang, {{ auth()->user()->name }}!
-                    <span class="inline-block">👋</span>
-                </h1>
+    $kamarKosong = max(0, $totalKamar - $kamarTerisi);
 
-                <p class="text-sm md:text-base text-slate-400 mt-3 max-w-xl leading-relaxed">
-                    Pantau kamar, penghuni, dan pembayaran kost dari satu dashboard yang praktis.
-                </p>
-            </div>
+    $persentaseKamar = $totalKamar > 0
+        ? min(100, max(0, ($kamarTerisi / $totalKamar) * 100))
+        : 0;
 
-            <div class="flex items-center gap-4 self-start md:self-auto">
-                <div class="hidden sm:block text-right">
-                    <p class="text-xs text-slate-500 uppercase tracking-wider">Sistem</p>
-                    <p class="text-sm font-semibold text-emerald-300 mt-1">KostKu Management</p>
-                </div>
+    $totalTransaksi = $sudahBayar + $belumBayar;
 
-                <div class="dashboard-welcome-icon flex items-center justify-center w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-emerald-400/10 border border-emerald-400/20 shadow-lg shadow-emerald-950/20">
-                    <span class="text-4xl md:text-5xl">🏡</span>
-                </div>
-            </div>
+    $persentasePembayaran = $totalTransaksi > 0
+        ? round(($sudahBayar / $totalTransaksi) * 100)
+        : 0;
+@endphp
+
+<style>
+/* ================================
+   DASHBOARD KOSTGO
+   Tema Earth Tone
+================================ */
+
+.dashboard,
+.dashboard * {
+    box-sizing: border-box;
+}
+
+.dashboard {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    color: var(--text);
+}
+
+.dashboard h1,
+.dashboard h2,
+.dashboard h3,
+.dashboard p {
+    overflow-wrap: anywhere;
+}
+
+/* ================================
+   BANNER SAMBUTAN
+================================ */
+
+.dashboard .welcome-panel {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 190px;
+    padding: 30px 32px;
+    margin-bottom: 24px;
+    overflow: hidden;
+
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+}
+
+.dashboard .welcome-panel::after {
+    position: absolute;
+    top: -95px;
+    right: 8%;
+    width: 260px;
+    height: 260px;
+    content: "";
+
+    border: 1px solid var(--line);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 28px color-mix(in srgb, var(--line) 25%, transparent),
+        0 0 0 58px color-mix(in srgb, var(--line) 15%, transparent);
+
+    pointer-events: none;
+}
+
+.dashboard .welcome-content {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+}
+
+.dashboard .welcome-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 7px 12px;
+    margin: 0 0 14px;
+
+    color: var(--muted);
+    background: var(--page);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.dashboard .welcome-dot {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+
+    background: #84916d;
+    border-radius: 50%;
+}
+
+.dashboard .welcome-title {
+    margin: 0;
+
+    color: var(--text);
+
+    font-size: clamp(23px, 2.4vw, 32px);
+    font-weight: 800;
+    letter-spacing: -.7px;
+    line-height: 1.3;
+}
+
+.dashboard .welcome-title span {
+    color: var(--muted);
+}
+
+.dashboard .welcome-description {
+    max-width: 680px;
+    margin: 10px 0 0;
+
+    color: var(--muted);
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.dashboard .welcome-decoration {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 62px;
+    height: 62px;
+    flex: 0 0 62px;
+
+    background: var(--page);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+
+    font-size: 28px;
+}
+
+/* ================================
+   JUDUL BAGIAN
+================================ */
+
+.dashboard .section-heading {
+    margin-bottom: 14px;
+}
+
+.dashboard .section-eyebrow {
+    margin: 0 0 5px;
+
+    color: var(--muted);
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.dashboard .section-title {
+    margin: 0;
+
+    color: var(--text);
+
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.dashboard .section-description {
+    margin: 5px 0 0;
+
+    color: var(--muted);
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* ================================
+   KARTU STATISTIK
+================================ */
+
+.dashboard .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+
+    margin-bottom: 26px;
+}
+
+.dashboard .stat-card {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    min-height: 180px;
+    padding: 20px;
+
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+
+    transition:
+        transform .2s ease,
+        border-color .2s ease;
+}
+
+.dashboard .stat-card:hover {
+    transform: translateY(-2px);
+    border-color: #a19c86;
+}
+
+.dashboard .stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.dashboard .stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+
+    background: var(--page);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+
+    font-size: 19px;
+}
+
+.dashboard .stat-tag {
+    max-width: 100%;
+    padding: 5px 8px;
+
+    color: var(--muted);
+    background: var(--page);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.4;
+}
+
+.dashboard .stat-label {
+    margin: 17px 0 5px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.dashboard .stat-number {
+    margin: 0;
+
+    color: var(--text);
+
+    font-size: 31px;
+    font-weight: 800;
+    letter-spacing: -.7px;
+    line-height: 1.3;
+}
+
+.dashboard .stat-description {
+    margin: 7px 0 12px;
+
+    color: var(--muted);
+
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.dashboard .stat-progress {
+    height: 5px;
+    margin-top: auto;
+    overflow: hidden;
+
+    background: var(--page);
+    border-radius: 20px;
+}
+
+.dashboard .stat-progress span {
+    display: block;
+    height: 100%;
+
+    background: #84916d;
+    border-radius: inherit;
+}
+
+/* ================================
+   NOTIFIKASI AKUN
+================================ */
+
+.dashboard .account-notice {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    padding: 18px 20px;
+    margin-bottom: 26px;
+
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 4px solid #a19c78;
+    border-radius: 13px;
+    box-shadow: var(--shadow);
+}
+
+.dashboard .notice-content {
+    min-width: 0;
+}
+
+.dashboard .notice-title {
+    margin: 0;
+
+    color: var(--text);
+
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+.dashboard .notice-description {
+    margin: 5px 0 0;
+
+    color: var(--muted);
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.dashboard .notice-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    min-height: 40px;
+    padding: 0 15px;
+    flex-shrink: 0;
+
+    color: var(--surface-solid);
+    background: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 9px;
+
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+
+    transition: background .2s ease;
+}
+
+.dashboard .notice-button:hover {
+    color: var(--surface-solid);
+    background: var(--accent-hover);
+}
+
+html[data-theme="dark"] .dashboard .notice-button {
+    color: #20211d;
+}
+
+.dashboard .account-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 8px 11px;
+
+    color: var(--success-text);
+    background: var(--success-bg);
+    border-radius: 8px;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.dashboard .account-status::before {
+    width: 7px;
+    height: 7px;
+    content: "";
+
+    background: #84916d;
+    border-radius: 50%;
+}
+
+/* ================================
+   GRAFIK STATISTIK
+================================ */
+
+.dashboard .chart-section {
+    margin-bottom: 14px;
+}
+
+.dashboard .chart-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 18px;
+}
+
+.dashboard .chart-card {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    padding: 22px;
+
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+.dashboard .chart-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.dashboard .chart-heading-content {
+    min-width: 0;
+}
+
+.dashboard .chart-title {
+    margin: 0;
+
+    color: var(--text);
+
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+.dashboard .chart-description {
+    margin: 5px 0 0;
+
+    color: var(--muted);
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.dashboard .chart-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+
+    background: var(--page);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+
+    font-size: 18px;
+}
+
+.dashboard .chart-container {
+    position: relative;
+
+    width: 100%;
+    height: 220px;
+    margin: 12px 0;
+}
+
+.dashboard .chart-center-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 42%;
+
+    pointer-events: none;
+    text-align: center;
+    transform: translate(-50%, -50%);
+}
+
+.dashboard .chart-center-label strong {
+    color: var(--text);
+
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -.5px;
+    line-height: 1.3;
+}
+
+.dashboard .chart-center-label span {
+    margin-top: 4px;
+
+    color: var(--muted);
+
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.dashboard .chart-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+
+    padding-top: 14px;
+    margin-top: auto;
+
+    border-top: 1px solid var(--line);
+}
+
+.dashboard .chart-summary-item {
+    display: grid;
+    grid-template-columns: 9px minmax(0, 1fr);
+    align-items: center;
+    gap: 5px;
+
+    min-width: 0;
+
+    color: var(--muted);
+
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.dashboard .chart-summary-item strong {
+    grid-column: 2;
+
+    color: var(--text);
+
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.dashboard .legend-dot {
+    width: 8px;
+    height: 8px;
+
+    grid-row: span 2;
+
+    border-radius: 50%;
+}
+
+.dashboard .legend-occupied {
+    background: #84916d;
+}
+
+.dashboard .legend-available {
+    background: #c9c5b9;
+}
+
+.dashboard .legend-paid {
+    background: #719681;
+}
+
+.dashboard .legend-unpaid {
+    background: #c58d65;
+}
+
+/* ================================
+   RESPONSIF LAPTOP
+================================ */
+
+@media (max-width: 1100px) {
+    .dashboard .stats-grid {
+        gap: 12px;
+    }
+
+    .dashboard .stat-card {
+        padding: 16px;
+    }
+
+    .dashboard .stat-number {
+        font-size: 27px;
+    }
+
+    .dashboard .chart-card {
+        padding: 18px;
+    }
+
+    .dashboard .chart-container {
+        height: 195px;
+    }
+}
+
+/* ================================
+   RESPONSIF TABLET DAN HP
+================================ */
+
+@media (max-width: 760px) {
+    .dashboard .welcome-panel {
+        min-height: 0;
+        padding: 22px;
+    }
+
+    .dashboard .welcome-description {
+        font-size: 13px;
+    }
+
+    .dashboard .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .dashboard .stat-card {
+        min-height: 155px;
+    }
+
+    .dashboard .chart-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard .chart-container {
+        height: 210px;
+    }
+
+    .dashboard .account-notice {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .dashboard .notice-button {
+        width: 100%;
+    }
+}
+
+/* ================================
+   RESPONSIF HP KECIL
+================================ */
+
+@media (max-width: 480px) {
+    .dashboard .welcome-panel {
+        gap: 12px;
+        padding: 17px;
+        margin-bottom: 20px;
+    }
+
+    .dashboard .welcome-title {
+        font-size: 21px;
+    }
+
+    .dashboard .welcome-description {
+        font-size: 12px;
+    }
+
+    .dashboard .welcome-decoration {
+        width: 42px;
+        height: 42px;
+        flex-basis: 42px;
+        font-size: 21px;
+    }
+
+    .dashboard .section-title {
+        font-size: 19px;
+    }
+
+    .dashboard .stats-grid {
+        gap: 9px;
+        margin-bottom: 21px;
+    }
+
+    .dashboard .stat-card {
+        min-height: 148px;
+        padding: 13px;
+    }
+
+    .dashboard .stat-icon {
+        width: 32px;
+        height: 32px;
+        flex-basis: 32px;
+        font-size: 16px;
+    }
+
+    .dashboard .stat-tag {
+        padding: 4px 6px;
+        font-size: 9px;
+    }
+
+    .dashboard .stat-label {
+        margin-top: 13px;
+        font-size: 11px;
+    }
+
+    .dashboard .stat-number {
+        font-size: 25px;
+    }
+
+    .dashboard .stat-description {
+        font-size: 10px;
+    }
+
+    .dashboard .chart-card {
+        padding: 16px;
+    }
+
+    .dashboard .chart-container {
+        height: 180px;
+    }
+
+    .dashboard .chart-title {
+        font-size: 15px;
+    }
+
+    .dashboard .chart-summary {
+        gap: 8px;
+    }
+}
+
+/* ================================
+   AKSESIBILITAS
+================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .dashboard .stat-card,
+    .dashboard .notice-button {
+        transition: none;
+    }
+
+    .dashboard .stat-card:hover {
+        transform: none;
+    }
+}
+</style>
+
+<div class="dashboard">
+
+    {{-- BANNER SAMBUTAN --}}
+    <section class="welcome-panel">
+        <div class="welcome-content">
+
+            <p class="welcome-eyebrow">
+                <span class="welcome-dot"></span>
+                Sistem KostGo Aktif
+            </p>
+
+            <h1 class="welcome-title">
+                Selamat datang kembali,
+                <span>{{ auth()->user()->name }}</span>!
+            </h1>
+
+            <p class="welcome-description">
+                Berikut ringkasan operasional kost, ketersediaan kamar,
+                dan status pembayaran hari ini.
+            </p>
+
         </div>
-    </div>
 
+        <div class="welcome-decoration" aria-hidden="true">
+            🏡
+        </div>
+    </section>
 
-    <!-- RINGKASAN STATISTIK -->
-    <section class="mb-9">
-        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-5">
-            <div>
-                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-400 mb-2">
-                    Ikhtisar
-                </p>
-                <h2 class="text-xl font-bold text-white">Ringkasan Kost</h2>
-                <p class="text-sm text-slate-400 mt-1">
-                    Gambaran kondisi kost berdasarkan data yang tercatat.
-                </p>
-            </div>
+    {{-- STATISTIK UTAMA --}}
+    <section>
 
-            <div class="inline-flex items-center gap-2 self-start sm:self-auto bg-slate-900 border border-slate-800 rounded-xl px-3 py-2">
-                <span class="text-sm">📋</span>
-                <span class="text-xs font-medium text-slate-400">Statistik utama</span>
-            </div>
+        <div class="section-heading">
+            <p class="section-eyebrow">Ringkasan utama</p>
+
+            <h2 class="section-title">
+                Gambaran Kost
+            </h2>
+
+            <p class="section-description">
+                Pantau kondisi kamar, penghuni, dan pembayaran kost.
+            </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <div class="stats-grid">
 
-            <!-- TOTAL KAMAR -->
-            <div class="group relative overflow-hidden bg-slate-900 border border-slate-800 rounded-2xl p-5 hover:border-emerald-400/40 transition duration-300">
-                <div class="absolute right-0 top-0 w-24 h-24 bg-emerald-400/5 rounded-full blur-2xl group-hover:bg-emerald-400/10 transition"></div>
+            {{-- TOTAL KAMAR --}}
+            <article class="stat-card">
 
-                <div class="relative flex items-start justify-between">
-                    <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-emerald-400/10 border border-emerald-400/10 text-2xl">
-                        🏠
-                    </div>
-                    <span class="text-xs font-medium text-emerald-300 bg-emerald-400/10 rounded-full px-3 py-1.5">
-                        Total
+                <div class="stat-top">
+                    <div class="stat-icon" aria-hidden="true">🏠</div>
+                    <span class="stat-tag">Keseluruhan</span>
+                </div>
+
+                <p class="stat-label">Total Kamar</p>
+
+                <h3 class="stat-number">
+                    {{ number_format($totalKamar, 0, ',', '.') }}
+                </h3>
+
+                <p class="stat-description">
+                    Jumlah kamar yang terdaftar.
+                </p>
+
+                <div class="stat-progress" aria-hidden="true">
+                    <span style="width: 100%"></span>
+                </div>
+
+            </article>
+
+            {{-- KAMAR TERISI --}}
+            <article class="stat-card">
+
+                <div class="stat-top">
+                    <div class="stat-icon" aria-hidden="true">🛏️</div>
+                    <span class="stat-tag">Tingkat hunian</span>
+                </div>
+
+                <p class="stat-label">Kamar Terisi</p>
+
+                <h3 class="stat-number">
+                    {{ number_format($kamarTerisi, 0, ',', '.') }}
+                </h3>
+
+                <p class="stat-description">
+                    {{ number_format($persentaseKamar, 1, ',', '.') }}%
+                    kamar sedang ditempati.
+                </p>
+
+                <div class="stat-progress" aria-hidden="true">
+                    <span style="width: {{ $persentaseKamar }}%"></span>
+                </div>
+
+            </article>
+
+            {{-- TOTAL PENGHUNI --}}
+            <article class="stat-card">
+
+                <div class="stat-top">
+                    <div class="stat-icon" aria-hidden="true">👥</div>
+                    <span class="stat-tag">Aktif</span>
+                </div>
+
+                <p class="stat-label">Total Penghuni</p>
+
+                <h3 class="stat-number">
+                    {{ number_format($totalPenghuni, 0, ',', '.') }}
+                </h3>
+
+                <p class="stat-description">
+                    Jumlah penghuni aktif.
+                </p>
+
+                <div class="stat-progress" aria-hidden="true">
+                    <span style="width: 100%"></span>
+                </div>
+
+            </article>
+
+            {{-- TAGIHAN BELUM DIBAYAR --}}
+            <article class="stat-card">
+
+                <div class="stat-top">
+                    <div class="stat-icon" aria-hidden="true">💳</div>
+
+                    <span class="stat-tag">
+                        {{ $belumBayar > 0 ? 'Perlu dipantau' : 'Terkendali' }}
                     </span>
                 </div>
 
-                <p class="text-sm text-slate-400 mt-5">Total Kamar</p>
-                <h3 class="text-3xl font-bold text-white mt-1 tracking-tight">
-                    {{ $totalKamar }}
+                <p class="stat-label">Belum Dibayar</p>
+
+                <h3 class="stat-number">
+                    {{ number_format($belumBayar, 0, ',', '.') }}
                 </h3>
-                <p class="text-xs text-slate-500 mt-2">Kamar yang terdaftar dalam sistem</p>
 
-                <div class="h-1 w-full bg-slate-800 rounded-full mt-5 overflow-hidden">
-                    <div class="h-full w-full bg-emerald-400/70 rounded-full"></div>
-                </div>
-            </div>
+                <p class="stat-description">
+                    Transaksi yang menunggu pembayaran.
+                </p>
 
-
-            <!-- KAMAR TERISI -->
-            <div class="group relative overflow-hidden bg-slate-900 border border-slate-800 rounded-2xl p-5 hover:border-sky-400/40 transition duration-300">
-                <div class="absolute right-0 top-0 w-24 h-24 bg-sky-400/5 rounded-full blur-2xl group-hover:bg-sky-400/10 transition"></div>
-
-                <div class="relative flex items-start justify-between">
-                    <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-sky-400/10 border border-sky-400/10 text-2xl">
-                        🛏️
-                    </div>
-                    <span class="text-xs font-medium text-sky-300 bg-sky-400/10 rounded-full px-3 py-1.5">
-                        Terisi
-                    </span>
+                <div class="stat-progress" aria-hidden="true">
+                    <span style="width: 100%; background: {{ $belumBayar > 0 ? '#c58d65' : '#84916d' }};"></span>
                 </div>
 
-                <p class="text-sm text-slate-400 mt-5">Kamar Terisi</p>
-                <h3 class="text-3xl font-bold text-white mt-1 tracking-tight">
-                    {{ $kamarTerisi }}
-                </h3>
-                <p class="text-xs text-slate-500 mt-2">Kamar yang sedang ditempati</p>
-
-                <div class="h-1 w-full bg-slate-800 rounded-full mt-5 overflow-hidden">
-                    <div class="h-full bg-sky-400/70 rounded-full"
-                         style="width: {{ $totalKamar > 0 ? min(100, max(0, ($kamarTerisi / $totalKamar) * 100)) : 0 }}%;">
-                    </div>
-                </div>
-            </div>
-
-
-            <!-- TOTAL PENGHUNI -->
-            <div class="group relative overflow-hidden bg-slate-900 border border-slate-800 rounded-2xl p-5 hover:border-violet-400/40 transition duration-300">
-                <div class="absolute right-0 top-0 w-24 h-24 bg-violet-400/5 rounded-full blur-2xl group-hover:bg-violet-400/10 transition"></div>
-
-                <div class="relative flex items-start justify-between">
-                    <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-violet-400/10 border border-violet-400/10 text-2xl">
-                        👥
-                    </div>
-                    <span class="text-xs font-medium text-violet-300 bg-violet-400/10 rounded-full px-3 py-1.5">
-                        Penghuni
-                    </span>
-                </div>
-
-                <p class="text-sm text-slate-400 mt-5">Total Penghuni</p>
-                <h3 class="text-3xl font-bold text-white mt-1 tracking-tight">
-                    {{ $totalPenghuni }}
-                </h3>
-                <p class="text-xs text-slate-500 mt-2">Penghuni yang tercatat dalam sistem</p>
-
-                <div class="h-1 w-full bg-slate-800 rounded-full mt-5 overflow-hidden">
-                    <div class="h-full w-full bg-violet-400/70 rounded-full"></div>
-                </div>
-            </div>
-
-
-            <!-- PEMBAYARAN BELUM LUNAS -->
-            <div class="group relative overflow-hidden bg-slate-900 border border-slate-800 rounded-2xl p-5 hover:border-amber-400/40 transition duration-300">
-                <div class="absolute right-0 top-0 w-24 h-24 bg-amber-400/5 rounded-full blur-2xl group-hover:bg-amber-400/10 transition"></div>
-
-                <div class="relative flex items-start justify-between">
-                    <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-amber-400/10 border border-amber-400/10 text-2xl">
-                        💰
-                    </div>
-                    <span class="text-xs font-medium text-amber-300 bg-amber-400/10 rounded-full px-3 py-1.5">
-                        Perhatian
-                    </span>
-                </div>
-
-                <p class="text-sm text-slate-400 mt-5">Belum Bayar</p>
-                <h3 class="text-3xl font-bold text-white mt-1 tracking-tight">
-                    {{ $belumBayar }}
-                </h3>
-                <p class="text-xs text-slate-500 mt-2">Pembayaran yang perlu dipantau</p>
-
-                <div class="h-1 w-full bg-slate-800 rounded-full mt-5 overflow-hidden">
-                    <div class="h-full w-full bg-amber-400/70 rounded-full"></div>
-                </div>
-            </div>
+            </article>
 
         </div>
     </section>
 
+    {{-- PEMBERITAHUAN AKUN ADMIN --}}
     @if (auth()->user()->role === 'admin')
-        <section class="mb-9 rounded-2xl border border-cyan-400/20 bg-cyan-400/5 p-5 md:p-6">
-            <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300 mb-2">
-                        Koneksi akun penghuni
-                    </p>
-                    <h2 class="text-lg font-bold text-white">
-                        {{ $akunPenghuniBelumTerhubung }} akun menunggu ditautkan
-                    </h2>
-                    <p class="text-sm text-slate-400 mt-1">
-                        Tautkan akun yang sudah mendaftar ke data penghuni aktif agar mereka dapat masuk ke portal.
-                    </p>
-                </div>
 
-                @if ($akunPenghuniBelumTerhubung > 0)
-                    <a href="{{ route('admin.penghuni.create') }}"
-                       class="inline-flex shrink-0 items-center justify-center rounded-lg bg-cyan-500 px-4 py-3 font-semibold text-slate-950 hover:bg-cyan-400">
-                        Hubungkan akun
-                    </a>
-                @else
-                    <span class="inline-flex shrink-0 items-center rounded-lg border border-emerald-400/20 bg-emerald-400/10 px-4 py-3 text-sm font-semibold text-emerald-300">
-                        Semua akun sudah terhubung
-                    </span>
-                @endif
-            </div>
-        </section>
-    @endif
+        <section class="account-notice">
 
+            <div class="notice-content">
 
-    <!-- RINGKASAN KONDISI KOST -->
-    <section class="mb-10">
-        <div class="mb-5">
-            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-400 mb-2">
-                Pantauan
-            </p>
-            <h2 class="text-xl font-bold text-white">Kondisi Kost Saat Ini</h2>
-            <p class="text-sm text-slate-400 mt-1">
-                Ringkasan otomatis dari statistik yang tersedia.
-            </p>
-        </div>
+                <p class="section-eyebrow">
+                    Administrasi akun
+                </p>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <h2 class="notice-title">
+                    {{ number_format($akunPenghuniBelumTerhubung, 0, ',', '.') }}
+                    akun belum terhubung
+                </h2>
 
-            <!-- KONDISI KAMAR -->
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
-                <div class="flex items-center gap-3 mb-4">
-                    <div class="w-10 h-10 flex items-center justify-center rounded-xl bg-emerald-400/10 text-xl">
-                        🏘️
-                    </div>
-                    <div>
-                        <h3 class="text-sm font-semibold text-white">Kondisi Kamar</h3>
-                        <p class="text-xs text-slate-500">Berdasarkan data kamar</p>
-                    </div>
-                </div>
+                <p class="notice-description">
+                    Hubungkan akun yang sudah mendaftar dengan data penghuni.
+                </p>
 
-                @if ($totalKamar > 0)
-                    <p class="text-sm text-slate-300 leading-relaxed">
-                        Sebanyak <span class="font-semibold text-emerald-300">{{ $kamarTerisi }}</span>
-                        dari <span class="font-semibold text-white">{{ $totalKamar }}</span> kamar tercatat sedang terisi.
-                    </p>
-                    <p class="text-xs text-slate-500 mt-3">
-                        {{ number_format(min(100, max(0, ($kamarTerisi / $totalKamar) * 100)), 1, ',', '.') }}% dari total kamar.
-                    </p>
-                @else
-                    <p class="text-sm text-slate-400 leading-relaxed">
-                        Belum ada data kamar yang dapat diringkas.
-                    </p>
-                @endif
             </div>
 
+            @if ($akunPenghuniBelumTerhubung > 0)
 
-            <!-- KONDISI PEMBAYARAN -->
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
-                <div class="flex items-center gap-3 mb-4">
-                    <div class="w-10 h-10 flex items-center justify-center rounded-xl bg-amber-400/10 text-xl">
-                        💳
-                    </div>
-                    <div>
-                        <h3 class="text-sm font-semibold text-white">Kondisi Pembayaran</h3>
-                        <p class="text-xs text-slate-500">Berdasarkan data pembayaran</p>
-                    </div>
-                </div>
+                <a
+                    href="{{ route('admin.penghuni.create') }}"
+                    class="notice-button"
+                >
+                    Hubungkan akun
+                    <span aria-hidden="true">↗</span>
+                </a>
 
-                @if ($belumBayar > 0)
-                    <p class="text-sm text-slate-300 leading-relaxed">
-                        Ada <span class="font-semibold text-amber-300">{{ $belumBayar }}</span>
-                        pembayaran yang belum diselesaikan dan perlu dipantau.
-                    </p>
-                @else
-                    <p class="text-sm text-slate-300 leading-relaxed">
-                        Tidak ada pembayaran berstatus belum bayar yang tercatat pada ringkasan ini.
-                    </p>
-                @endif
-            </div>
+            @else
 
+                <span class="account-status">
+                    Semua akun sudah terhubung
+                </span>
 
-            <!-- KONDISI PENGHUNI -->
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
-                <div class="flex items-center gap-3 mb-4">
-                    <div class="w-10 h-10 flex items-center justify-center rounded-xl bg-violet-400/10 text-xl">
-                        👥
-                    </div>
-                    <div>
-                        <h3 class="text-sm font-semibold text-white">Data Penghuni</h3>
-                        <p class="text-xs text-slate-500">Berdasarkan data tercatat</p>
-                    </div>
-                </div>
-
-                <p class="text-sm text-slate-300 leading-relaxed">
-                    Saat ini terdapat <span class="font-semibold text-violet-300">{{ $totalPenghuni }}</span>
-                    penghuni yang tercatat dalam sistem.
-                </p>
-            </div>
-
-        </div>
-    </section>
-
-
-    <!-- MENU PENGELOLAAN -->
-    <section class="mb-5">
-        <div class="flex items-start gap-3 mb-5">
-            <div class="w-1.5 h-12 bg-emerald-400 rounded-full"></div>
-            <div>
-                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-400 mb-1">
-                    Akses cepat
-                </p>
-                <h2 class="text-xl font-bold text-white">Menu Pengelolaan</h2>
-                <p class="text-sm text-slate-400 mt-1">
-                    Pilih menu untuk melanjutkan pengelolaan KostKu.
-                </p>
-            </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-
-            <!-- ARSIP PEMBAYARAN -->
-            <a href="{{ route('admin.pembayaran.arsip') }}"
-               class="group flex flex-col bg-slate-900 border border-slate-800 rounded-2xl p-5 hover:border-emerald-400/50 hover:bg-slate-800/70 transition duration-300">
-                <div class="flex items-center justify-between">
-                    <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-emerald-400/10 text-2xl group-hover:scale-105 transition">
-                        📁
-                    </div>
-                    <span class="text-slate-600 group-hover:text-emerald-400 transition text-xl">↗</span>
-                </div>
-                <h3 class="font-semibold text-white mt-5">Arsip Pembayaran</h3>
-                <p class="text-sm text-slate-400 mt-2 leading-relaxed">
-                    Lihat riwayat pembayaran penghuni.
-                </p>
-            </a>
-
-
-            <!-- PENGINGAT PEMBAYARAN -->
-            <a href="{{ route('admin.pengingat-pembayaran') }}"
-               class="group flex flex-col bg-slate-900 border border-slate-800 rounded-2xl p-5 hover:border-amber-400/50 hover:bg-slate-800/70 transition duration-300">
-                <div class="flex items-center justify-between">
-                    <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-amber-400/10 text-2xl group-hover:scale-105 transition">
-                        🔔
-                    </div>
-                    <span class="text-slate-600 group-hover:text-amber-400 transition text-xl">↗</span>
-                </div>
-                <h3 class="font-semibold text-white mt-5">Pengingat Pembayaran</h3>
-                <p class="text-sm text-slate-400 mt-2 leading-relaxed">
-                    Pantau tagihan dan status jatuh tempo pembayaran.
-                </p>
-            </a>
-
-
-            <!-- NOTIFIKASI WHATSAPP -->
-            @if (auth()->user()->role === 'admin')
-            <a href="{{ route('admin.notifikasi-whatsapp') }}"
-               class="group flex flex-col bg-slate-900 border border-slate-800 rounded-2xl p-5 hover:border-green-400/50 hover:bg-slate-800/70 transition duration-300">
-                <div class="flex items-center justify-between">
-                    <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-green-400/10 text-2xl group-hover:scale-105 transition">
-                        💬
-                    </div>
-                    <span class="text-slate-600 group-hover:text-green-400 transition text-xl">↗</span>
-                </div>
-                <h3 class="font-semibold text-white mt-5">Notifikasi WhatsApp</h3>
-                <p class="text-sm text-slate-400 mt-2 leading-relaxed">
-                    Kelola informasi dan pengingat untuk penghuni.
-                </p>
-            </a>
             @endif
 
+        </section>
 
-            <!-- MANAJEMEN KAMAR -->
-            <a href="{{ route('admin.kamar') }}"
-               class="group flex flex-col bg-slate-900 border border-slate-800 rounded-2xl p-5 hover:border-sky-400/50 hover:bg-slate-800/70 transition duration-300">
-                <div class="flex items-center justify-between">
-                    <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-sky-400/10 text-2xl group-hover:scale-105 transition">
-                        🏠
-                    </div>
-                    <span class="text-slate-600 group-hover:text-sky-400 transition text-xl">↗</span>
-                </div>
-                <h3 class="font-semibold text-white mt-5">Manajemen Kamar</h3>
-                <p class="text-sm text-slate-400 mt-2 leading-relaxed">
-                    Pantau data kamar dan status ketersediaannya.
-                </p>
-            </a>
+    @endif
 
+    {{-- GRAFIK STATISTIK --}}
+    <section class="chart-section">
 
-            <!-- LAPORAN KEUANGAN -->
-            <a href="{{ route('admin.laporan-keuangan') }}"
-               class="group flex flex-col bg-slate-900 border border-slate-800 rounded-2xl p-5 hover:border-violet-400/50 hover:bg-slate-800/70 transition duration-300">
-                <div class="flex items-center justify-between">
-                    <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-violet-400/10 text-2xl group-hover:scale-105 transition">
-                        📊
-                    </div>
-                    <span class="text-slate-600 group-hover:text-violet-400 transition text-xl">↗</span>
-                </div>
-                <h3 class="font-semibold text-white mt-5">Laporan Keuangan</h3>
-                <p class="text-sm text-slate-400 mt-2 leading-relaxed">
-                    Lihat ringkasan pemasukan dan transaksi kost.
-                </p>
-            </a>
+        <div class="section-heading">
 
+            <p class="section-eyebrow">
+                Visualisasi data
+            </p>
 
-            <!-- LAYANAN ADUAN -->
-            <a href="{{ route('admin.layanan-aduan') }}"
-               class="group flex flex-col bg-slate-900 border border-slate-800 rounded-2xl p-5 hover:border-orange-400/50 hover:bg-slate-800/70 transition duration-300">
-                <div class="flex items-center justify-between">
-                    <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-orange-400/10 text-2xl group-hover:scale-105 transition">
-                        🛠️
-                    </div>
-                    <span class="text-slate-600 group-hover:text-orange-400 transition text-xl">↗</span>
-                </div>
-                <h3 class="font-semibold text-white mt-5">Layanan Aduan</h3>
-                <p class="text-sm text-slate-400 mt-2 leading-relaxed">
-                    Pantau laporan kerusakan dan keluhan penghuni.
-                </p>
-            </a>
+            <h2 class="section-title">
+                Statistik Kost
+            </h2>
 
-
-            <!-- DATA PENGHUNI -->
-            <a href="{{ route('admin.penghuni') }}"
-               class="group flex flex-col bg-slate-900 border border-slate-800 rounded-2xl p-5 hover:border-cyan-400/50 hover:bg-slate-800/70 transition duration-300">
-                <div class="flex items-center justify-between">
-                    <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-cyan-400/10 text-2xl group-hover:scale-105 transition">
-                        👥
-                    </div>
-                    <span class="text-slate-600 group-hover:text-cyan-400 transition text-xl">↗</span>
-                </div>
-                <h3 class="font-semibold text-white mt-5">Data Penghuni</h3>
-                <p class="text-sm text-slate-400 mt-2 leading-relaxed">
-                    Lihat data penghuni kost.
-                </p>
-            </a>
-
-
-            <!-- ARSIP PENGHUNI -->
-            <a href="{{ route('admin.penghuni.arsip') }}"
-               class="group flex flex-col bg-slate-900 border border-slate-800 rounded-2xl p-5 hover:border-pink-400/50 hover:bg-slate-800/70 transition duration-300">
-                <div class="flex items-center justify-between">
-                    <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-pink-400/10 text-2xl group-hover:scale-105 transition">
-                        📄
-                    </div>
-                    <span class="text-slate-600 group-hover:text-pink-400 transition text-xl">↗</span>
-                </div>
-                <h3 class="font-semibold text-white mt-5">Arsip Penghuni</h3>
-                <p class="text-sm text-slate-400 mt-2 leading-relaxed">
-                    Lihat data penghuni yang sudah tidak aktif.
-                </p>
-            </a>
+            <p class="section-description">
+                Keterisian kamar dan status pembayaran.
+            </p>
 
         </div>
+
+        <div class="chart-grid">
+
+            {{-- GRAFIK KETERISIAN KAMAR --}}
+            <article class="chart-card">
+
+                <div class="chart-header">
+
+                    <div class="chart-heading-content">
+
+                        <h3 class="chart-title">
+                            Keterisian Kamar
+                        </h3>
+
+                        <p class="chart-description">
+                            Perbandingan kamar terisi dan belum terisi.
+                        </p>
+
+                    </div>
+
+                    <div class="chart-icon" aria-hidden="true">
+                        🏠
+                    </div>
+
+                </div>
+
+                <div class="chart-container">
+
+                    <canvas
+                        id="kamarChart"
+                        aria-label="Grafik keterisian kamar"
+                        role="img"
+                    ></canvas>
+
+                    <div class="chart-center-label" aria-hidden="true">
+
+                        <strong>
+                            {{ number_format($persentaseKamar, 0, ',', '.') }}%
+                        </strong>
+
+                        <span>Kamar terisi</span>
+
+                    </div>
+
+                </div>
+
+                <div class="chart-summary">
+
+                    <div class="chart-summary-item">
+
+                        <span class="legend-dot legend-occupied"></span>
+
+                        Kamar terisi
+
+                        <strong>
+                            {{ number_format($kamarTerisi, 0, ',', '.') }}
+                        </strong>
+
+                    </div>
+
+                    <div class="chart-summary-item">
+
+                        <span class="legend-dot legend-available"></span>
+
+                        Belum terisi
+
+                        <strong>
+                            {{ number_format($kamarKosong, 0, ',', '.') }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            {{-- GRAFIK PEMBAYARAN --}}
+            <article class="chart-card">
+
+                <div class="chart-header">
+
+                    <div class="chart-heading-content">
+
+                        <h3 class="chart-title">
+                            Status Pembayaran
+                        </h3>
+
+                        <p class="chart-description">
+                            Perbandingan transaksi lunas dan belum dibayar.
+                        </p>
+
+                    </div>
+
+                    <div class="chart-icon" aria-hidden="true">
+                        💳
+                    </div>
+
+                </div>
+
+                <div class="chart-container">
+
+                    <canvas
+                        id="pembayaranChart"
+                        aria-label="Grafik status pembayaran"
+                        role="img"
+                    ></canvas>
+
+                    <div class="chart-center-label" aria-hidden="true">
+
+                        <strong>
+                            {{ $persentasePembayaran }}%
+                        </strong>
+
+                        <span>Sudah dibayar</span>
+
+                    </div>
+
+                </div>
+
+                <div class="chart-summary">
+
+                    <div class="chart-summary-item">
+
+                        <span class="legend-dot legend-paid"></span>
+
+                        Sudah dibayar
+
+                        <strong>
+                            {{ number_format($sudahBayar, 0, ',', '.') }}
+                        </strong>
+
+                    </div>
+
+                    <div class="chart-summary-item">
+
+                        <span class="legend-dot legend-unpaid"></span>
+
+                        Belum dibayar
+
+                        <strong>
+                            {{ number_format($belumBayar, 0, ',', '.') }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        </div>
+
     </section>
+
+</div>
+
+{{-- LIBRARY CHART.JS --}}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+(function () {
+    function initKostGoCharts() {
+
+        if (typeof Chart === 'undefined') {
+            console.error('Chart.js tidak berhasil dimuat.');
+            return;
+        }
+
+        const kamarCanvas = document.getElementById('kamarChart');
+        const pembayaranCanvas = document.getElementById('pembayaranChart');
+
+        if (!kamarCanvas || !pembayaranCanvas) {
+            return;
+        }
+
+        // Hapus grafik lama jika inisialisasi dijalankan kembali.
+        if (Chart.getChart(kamarCanvas)) {
+            Chart.getChart(kamarCanvas).destroy();
+        }
+
+        if (Chart.getChart(pembayaranCanvas)) {
+            Chart.getChart(pembayaranCanvas).destroy();
+        }
+
+        const commonOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '74%',
+
+            animation: {
+                duration: 500
+            },
+
+            plugins: {
+                legend: {
+                    display: false
+                },
+
+                tooltip: {
+                    backgroundColor: '#292a24',
+                    titleColor: '#ffffff',
+                    bodyColor: '#ffffff',
+                    padding: 10,
+                    cornerRadius: 8,
+                    displayColors: true
+                }
+            }
+        };
+
+        // Grafik keterisian kamar.
+        new Chart(kamarCanvas, {
+            type: 'doughnut',
+
+            data: {
+                labels: [
+                    'Kamar terisi',
+                    'Belum terisi'
+                ],
+
+                datasets: [{
+                    data: [
+                        {{ $kamarTerisi }},
+                        {{ $kamarKosong }}
+                    ],
+
+                    backgroundColor: [
+                        '#84916d',
+                        '#c9c5b9'
+                    ],
+
+                    borderWidth: 0,
+                    hoverOffset: 4,
+                    spacing: 3,
+                    borderRadius: 4
+                }]
+            },
+
+            options: {
+                ...commonOptions,
+
+                plugins: {
+                    ...commonOptions.plugins,
+
+                    tooltip: {
+                        ...commonOptions.plugins.tooltip,
+
+                        callbacks: {
+                            label: function (context) {
+                                return context.label + ': ' +
+                                    context.raw + ' kamar';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Grafik status pembayaran.
+        new Chart(pembayaranCanvas, {
+            type: 'doughnut',
+
+            data: {
+                labels: [
+                    'Sudah dibayar',
+                    'Belum dibayar'
+                ],
+
+                datasets: [{
+                    data: [
+                        {{ $sudahBayar }},
+                        {{ $belumBayar }}
+                    ],
+
+                    backgroundColor: [
+                        '#719681',
+                        '#c58d65'
+                    ],
+
+                    borderWidth: 0,
+                    hoverOffset: 4,
+                    spacing: 3,
+                    borderRadius: 4
+                }]
+            },
+
+            options: {
+                ...commonOptions,
+
+                plugins: {
+                    ...commonOptions.plugins,
+
+                    tooltip: {
+                        ...commonOptions.plugins.tooltip,
+
+                        callbacks: {
+                            label: function (context) {
+                                return context.label + ': ' +
+                                    context.raw + ' transaksi';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener(
+            'DOMContentLoaded',
+            initKostGoCharts,
+            { once: true }
+        );
+    } else {
+        initKostGoCharts();
+    }
+})();
+</script>
 
 @endsection
