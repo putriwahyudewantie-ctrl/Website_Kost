@@ -1262,7 +1262,6 @@
     <footer class="site-footer">
             <div class="footer-bottom">
                 <p>© {{ date('Y') }} KostGo.</p>
-                <p>Inspirasi & Benchmark Arsitektur: ResiKo (Aplikasi Kasir Laundry Terlengkap)</p>
             </div>
     </footer>
 
@@ -1361,7 +1360,7 @@
                     },
                     {
                         ikon: '💡',
-                        nama: 'Penerangan',
+                        nama: 'Listrik',
                         deskripsi: 'Lampu kamar untuk aktivitas sehari-hari.'
                     }
                 ],
@@ -1400,7 +1399,7 @@
                     },
                     {
                         ikon: '💡',
-                        nama: 'Penerangan',
+                        nama: 'listrik',
                         deskripsi: 'Penerangan kamar untuk menunjang aktivitas.'
                     }
                 ],
