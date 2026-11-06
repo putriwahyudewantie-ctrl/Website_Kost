@@ -7,35 +7,35 @@
 
 @section('content')
 
-<div class="space-y-6">
+<div class="stack-gap-4">
 
     <!-- JUDUL HALAMAN -->
     <div>
-        <h1 class="text-2xl font-bold text-white">
+        <h1 class="fs-3 fw-bold text-white">
             Arsip Pembayaran
         </h1>
-        <p class="mt-2 text-sm text-slate-400">
+        <p class="mt-2 small text-body-secondary">
             Riwayat pembayaran penghuni KostKu.
         </p>
     </div>
 
     <!-- PENCARIAN DAN FILTER -->
-    <div class="rounded-xl border border-slate-800 bg-slate-900 p-4">
+    <div class="rounded-4 border border-theme bg-surface p-3">
 
         <form action="{{ route('admin.pembayaran.arsip') }}"
               method="GET"
-              class="flex flex-col gap-3 sm:flex-row">
+              class="d-flex flex-column gap-3 flex-sm-row">
 
             <input
                 type="text"
                 name="cari"
                 value="{{ request('cari') }}"
                 placeholder="Cari nama penghuni atau nomor kamar..."
-                class="min-w-0 flex-1 rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none">
+                class="min-w-0 flex-fill rounded-3 border border-theme bg-page px-3 py-2 text-white placeholder-muted form-control">
 
             <select
                 name="status"
-                class="rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 text-white focus:border-emerald-500 focus:outline-none">
+                class="rounded-3 border border-theme bg-page px-3 py-2 text-white form-select">
 
                 <option value="">Semua Status</option>
 
@@ -53,13 +53,13 @@
 
             <button
                 type="submit"
-                class="rounded-lg bg-emerald-500 px-5 py-3 font-semibold text-slate-950 hover:bg-emerald-400">
+                class="rounded-3 bg-primary px-4 py-2 fw-semibold text-body hover-bg-primary">
                 Cari
             </button>
 
             <a
                 href="{{ route('admin.pembayaran.arsip') }}"
-                class="rounded-lg border border-slate-700 px-5 py-3 text-center text-slate-300 hover:bg-slate-800">
+                class="rounded-3 border border-theme px-4 py-2 text-center text-body-secondary hover-bg-page">
                 Reset
             </a>
 
@@ -68,66 +68,66 @@
     </div>
 
     <!-- TABEL PEMBAYARAN -->
-    <div class="overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
+    <div class="overflow-hidden rounded-4 border border-theme bg-surface">
 
         <div class="overflow-x-auto">
 
-            <table class="w-full min-w-[900px] text-left text-sm">
+            <table class="w-100 min-w-900 text-start small">
 
-                <thead class="bg-slate-800 text-slate-300">
+                <thead class="bg-surface text-body-secondary">
                     <tr>
-                        <th class="px-5 py-4">No.</th>
-                        <th class="px-5 py-4">Nama Penghuni</th>
-                        <th class="px-5 py-4">Kamar</th>
-                        <th class="px-5 py-4">Periode / Jatuh Tempo</th>
-                        <th class="px-5 py-4">Tanggal Bayar</th>
-                        <th class="px-5 py-4">Jumlah</th>
-                        <th class="px-5 py-4">Metode</th>
-                        <th class="px-5 py-4">Status</th>
+                        <th class="px-4 py-3">No.</th>
+                        <th class="px-4 py-3">Nama Penghuni</th>
+                        <th class="px-4 py-3">Kamar</th>
+                        <th class="px-4 py-3">Periode / Jatuh Tempo</th>
+                        <th class="px-4 py-3">Tanggal Bayar</th>
+                        <th class="px-4 py-3">Jumlah</th>
+                        <th class="px-4 py-3">Metode</th>
+                        <th class="px-4 py-3">Status</th>
                     </tr>
                 </thead>
 
-                <tbody class="divide-y divide-slate-800">
+                <tbody class="divide-y divide-theme">
 
                     @forelse ($pembayaran as $item)
 
-                        <tr class="hover:bg-slate-800/50">
+                        <tr class="hover-bg-page">
 
-                            <td class="px-5 py-4 text-slate-400">
+                            <td class="px-4 py-3 text-body-secondary">
                                 {{ $pembayaran->firstItem() + $loop->index }}
                             </td>
 
-                            <td class="px-5 py-4 font-medium text-white">
+                            <td class="px-4 py-3 fw-medium text-white">
                                 {{ $item->penghuni->nama ?? 'Penghuni tidak ditemukan' }}
                             </td>
 
-                            <td class="px-5 py-4 text-slate-300">
+                            <td class="px-4 py-3 text-body-secondary">
                                 {{ $item->penghuni->kamar->nomor_kamar ?? '-' }}
                             </td>
 
-                            <td class="px-5 py-4 text-slate-300">
+                            <td class="px-4 py-3 text-body-secondary">
                                 {{ $item->tanggal_jatuh_tempo?->format('d-m-Y') ?? '-' }}
                             </td>
 
-                            <td class="px-5 py-4 text-slate-300">
+                            <td class="px-4 py-3 text-body-secondary">
                                 {{ $item->tanggal_bayar?->format('d-m-Y') ?? '-' }}
                             </td>
 
-                            <td class="whitespace-nowrap px-5 py-4 text-emerald-400">
+                            <td class="text-nowrap px-4 py-3 text-success-emphasis">
                                 Rp {{ number_format((float) $item->jumlah, 0, ',', '.') }}
                             </td>
 
-                            <td class="px-5 py-4 capitalize text-slate-300">
+                            <td class="px-4 py-3 text-capitalize text-body-secondary">
                                 {{ $item->metode_pembayaran ?? '-' }}
                             </td>
 
-                            <td class="px-5 py-4">
+                            <td class="px-4 py-3">
                                 @if ($item->status === 'sudah_bayar')
-                                    <span class="rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-400">
+                                    <span class="rounded-pill bg-success-subtle px-2 py-1 small fw-semibold text-success-emphasis">
                                         Sudah Lunas
                                     </span>
                                 @else
-                                    <span class="rounded-full bg-red-500/10 px-3 py-1 text-xs font-semibold text-red-400">
+                                    <span class="rounded-pill bg-danger-subtle px-2 py-1 small fw-semibold text-danger-emphasis">
                                         Belum Lunas
                                     </span>
                                 @endif
@@ -139,7 +139,7 @@
 
                         <tr>
                             <td colspan="8"
-                                class="px-5 py-10 text-center text-slate-400">
+                                class="px-4 py-5 text-center text-body-secondary">
                                 Belum ada data pembayaran yang ditemukan.
                             </td>
                         </tr>
@@ -154,14 +154,14 @@
 
         <!-- PAGINATION -->
         @if ($pembayaran->hasPages())
-            <div class="border-t border-slate-800 p-4">
+            <div class="border-top border-theme p-3">
                 {{ $pembayaran->links() }}
             </div>
         @endif
 
     </div>
 
-    <p class="text-sm text-slate-400">
+    <p class="small text-body-secondary">
         Menampilkan {{ $pembayaran->count() }} dari
         {{ $pembayaran->total() }} data pembayaran.
     </p>

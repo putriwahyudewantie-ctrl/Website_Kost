@@ -5,428 +5,29 @@
 
 @section('content')
 
-<style>
-    /* AREA UTAMA */
-    .penghuni-page {
-        max-width: 1200px;
-        margin: 0 auto;
-        color: #4F5F4B;
-    }
-
-    .penghuni-card {
-        background: var(--surface, #FFFFFF);
-        border: 1px solid #DCE6D9;
-        border-radius: 16px;
-    }
-
-    /* TOMBOL */
-    .btn-penghuni {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 6px;
-        padding: 9px 13px;
-        border: 1px solid transparent;
-        border-radius: 9px;
-        font-size: 13px;
-        font-weight: 600;
-        line-height: 1.4;
-        text-decoration: none;
-        cursor: pointer;
-        white-space: nowrap;
-        transition: background-color .2s ease,
-                    border-color .2s ease,
-                    transform .2s ease,
-                    box-shadow .2s ease;
-    }
-
-    .btn-penghuni:hover {
-        transform: translateY(-1px);
-        box-shadow: 0 3px 8px rgba(65, 85, 60, .08);
-    }
-
-    .btn-penghuni:focus-visible {
-        outline: 3px solid #B9CCB2;
-        outline-offset: 2px;
-    }
-
-    /* TAMBAH */
-    .btn-tambah {
-        background: #E1EBDD;
-        color: #496448;
-        border-color: #C9DCC4;
-    }
-
-    .btn-tambah:hover {
-        background: #D2E3CD;
-    }
-
-    /* CARI DAN DETAIL */
-    .btn-cari,
-    .btn-detail {
-        background: #E8EFE4;
-        color: #526D4E;
-        border-color: #D2E0CC;
-    }
-
-    .btn-cari:hover,
-    .btn-detail:hover {
-        background: #DCE8D6;
-    }
-
-    /* EDIT */
-    .btn-edit {
-        background: #F4F0DF;
-        color: #807044;
-        border-color: #E7E0C5;
-    }
-
-    .btn-edit:hover {
-        background: #ECE6CE;
-    }
-
-    /* ARSIP */
-    .btn-arsip {
-        background: #F5E8E5;
-        color: #9B625B;
-        border-color: #EBD3CE;
-    }
-
-    .btn-arsip:hover {
-        background: #EEDBD6;
-    }
-
-    /* RESET */
-    .btn-reset {
-        background: #F2F3ED;
-        color: #687264;
-        border-color: #DFE3D8;
-    }
-
-    .btn-reset:hover {
-        background: #E7EAE0;
-    }
-
-    /* INPUT PENCARIAN */
-    .input-penghuni {
-        width: 100%;
-        min-width: 0;
-        padding: 11px 14px;
-        border: 1px solid #DCE6D9;
-        border-radius: 9px;
-        background: #FCFDFB;
-        color: #4F5F4B;
-        outline: none;
-        transition: border-color .2s ease, box-shadow .2s ease;
-    }
-
-    .input-penghuni::placeholder {
-        color: #929D8C;
-        opacity: 1;
-    }
-
-    .input-penghuni:focus {
-        border-color: #8FA889;
-        box-shadow: 0 0 0 3px rgba(143, 168, 137, .20);
-    }
-
-    /* SELECT JUMLAH DATA */
-    .select-penghuni {
-        min-width: 76px;
-        padding: 9px 30px 9px 12px;
-        border: 1px solid #DCE6D9;
-        border-radius: 9px;
-        background: #FCFDFB;
-        color: #52644E;
-        font-size: 13px;
-        font-weight: 600;
-        cursor: pointer;
-        outline: none;
-    }
-
-    .select-penghuni:focus {
-        border-color: #8FA889;
-        box-shadow: 0 0 0 3px rgba(143, 168, 137, .20);
-    }
-
-    /* NOTIFIKASI */
-    .alert-penghuni {
-        display: flex;
-        align-items: flex-start;
-        gap: 10px;
-        padding: 13px 16px;
-        border: 1px solid #D4E5CE;
-        border-radius: 11px;
-        background: #F0F7ED;
-        color: #52734F;
-    }
-
-    /* TABEL */
-    .tabel-penghuni {
-        background: #FFFFFF;
-        border: 1px solid #DCE6D9;
-        border-radius: 16px;
-        overflow: hidden;
-    }
-
-    .tabel-penghuni table {
-        border-collapse: separate;
-        border-spacing: 0;
-    }
-
-    /* HEADER TABEL: SAGE GREEN */
-    .tabel-penghuni thead tr {
-        background: #E5EDE1;
-        color: #50664F;
-    }
-
-    .tabel-penghuni thead th {
-        padding: 16px 18px;
-        font-size: 12px;
-        font-weight: 700;
-        letter-spacing: .035em;
-        text-transform: uppercase;
-        white-space: nowrap;
-        border-bottom: 1px solid #D4E0D0;
-    }
-
-    /* BARIS TABEL */
-    .tabel-penghuni tbody tr {
-        background: #FFFFFF;
-        transition: background-color .2s ease;
-    }
-
-    .tabel-penghuni tbody tr:not(:last-child) td {
-        border-bottom: 1px solid #EDF1EA;
-    }
-
-    .tabel-penghuni tbody tr:hover {
-        background: #F5F8F2;
-    }
-
-    .tabel-penghuni tbody td {
-        padding: 16px 18px;
-        vertical-align: middle;
-    }
-
-    /* NOMOR URUT */
-    .nomor-penghuni {
-        display: inline-flex;
-        width: 30px;
-        height: 30px;
-        align-items: center;
-        justify-content: center;
-        border-radius: 9px;
-        background: #EDF2E9;
-        color: #60765B;
-        font-size: 12px;
-        font-weight: 700;
-    }
-
-    /* NAMA */
-    .nama-penghuni {
-        color: #455642;
-        font-size: 13px;
-        font-weight: 650;
-    }
-
-    /* KAMAR */
-    .kamar-penghuni {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 6px 10px;
-        border: 1px solid #E0D8EB;
-        border-radius: 8px;
-        background: #F0EDF5;
-        color: #78668E;
-        font-size: 12px;
-        font-weight: 700;
-        white-space: nowrap;
-    }
-
-    /* NOMOR HP DAN TANGGAL */
-    .hp-penghuni,
-    .tanggal-penghuni {
-        color: #777F70;
-        font-size: 13px;
-        white-space: nowrap;
-    }
-
-    /* STATUS */
-    .badge-status {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 6px 11px;
-        border-radius: 999px;
-        font-size: 12px;
-        font-weight: 600;
-        white-space: nowrap;
-    }
-
-    .badge-aktif {
-        background: #E5F0E0;
-        color: #4F754B;
-        border: 1px solid #CFE2C8;
-    }
-
-    .badge-nonaktif {
-        background: #F0F0EC;
-        color: #777A70;
-        border: 1px solid #E0E1D9;
-    }
-
-    /* AKSI */
-    .aksi-penghuni {
-        min-width: 190px;
-    }
-
-    /* DATA KOSONG */
-    .kosong-penghuni {
-        padding: 48px 20px;
-        text-align: center;
-        color: #879181;
-    }
-
-    .kosong-penghuni .ikon-kosong {
-        display: inline-flex;
-        width: 58px;
-        height: 58px;
-        align-items: center;
-        justify-content: center;
-        margin-bottom: 12px;
-        border-radius: 16px;
-        background: #EAF1E5;
-        color: #789272;
-        font-size: 27px;
-    }
-
-    /* PAGINATION */
-    .pagination-penghuni {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        padding: 17px 18px;
-        border-top: 1px solid #DCE6D9;
-        background: #FCFDFB;
-    }
-
-    .pagination-info {
-        color: #7B8575;
-        font-size: 13px;
-        line-height: 1.6;
-    }
-
-    .pagination-info strong {
-        color: #52644E;
-    }
-
-    .pagination-links {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 5px;
-    }
-
-    .page-link-penghuni {
-        display: inline-flex;
-        min-width: 36px;
-        min-height: 36px;
-        align-items: center;
-        justify-content: center;
-        padding: 0 10px;
-        border: 1px solid #DCE6D9;
-        border-radius: 9px;
-        background: #FFFFFF;
-        color: #60705B;
-        font-size: 13px;
-        font-weight: 600;
-        text-decoration: none;
-        transition: background-color .2s ease,
-                    border-color .2s ease;
-    }
-
-    .page-link-penghuni:hover {
-        background: #EDF3E9;
-        border-color: #C9DCC4;
-        color: #496448;
-    }
-
-    .page-link-penghuni.aktif {
-        background: #8FA889;
-        border-color: #8FA889;
-        color: #FFFFFF;
-    }
-
-    .page-link-penghuni.disabled {
-        background: #F5F6F2;
-        color: #B9BFB3;
-        border-color: #E6E9E1;
-        cursor: not-allowed;
-        pointer-events: none;
-    }
-
-    /* RESPONSIF */
-    @media (max-width: 640px) {
-        .btn-penghuni {
-            padding: 9px 11px;
-        }
-
-        .tabel-penghuni thead th,
-        .tabel-penghuni tbody td {
-            padding: 13px 14px;
-        }
-
-        .aksi-penghuni {
-            min-width: 190px;
-        }
-
-        .pagination-penghuni {
-            align-items: flex-start;
-            flex-direction: column;
-        }
-
-        .pagination-links {
-            width: 100%;
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        .btn-penghuni,
-        .tabel-penghuni tbody tr,
-        .input-penghuni,
-        .page-link-penghuni {
-            transition: none;
-        }
-
-        .btn-penghuni:hover {
-            transform: none;
-        }
-    }
-</style>
+@push('styles')
+    @vite('resources/css/admin/penghuni/index.css')
+@endpush
 
 <div class="penghuni-page">
 
     {{-- NOTIFIKASI BERHASIL --}}
     @if(session('success'))
-        <div class="alert-penghuni mb-5" role="status">
+        <div class="alert-penghuni mb-4" role="status">
             <span aria-hidden="true">✓</span>
             <span>{{ session('success') }}</span>
         </div>
     @endif
 
     {{-- PENCARIAN DAN TOMBOL TAMBAH --}}
-    <div class="penghuni-card p-4 sm:p-5 mb-5">
+    <div class="penghuni-card p-3 p-sm-4 mb-4">
         <form action="{{ route('admin.penghuni') }}"
               method="GET"
-              class="flex flex-col sm:flex-row sm:items-end gap-3">
+              class="d-flex flex-column flex-sm-row align-items-sm-end gap-3">
 
-            <div class="flex-1 min-w-0">
+            <div class="flex-fill min-w-0">
                 <label for="search"
-                       class="block text-sm font-semibold mb-2"
+                       class="d-block small fw-semibold mb-2"
                        style="color: var(--text);">
                     Cari Penghuni
                 </label>
@@ -437,11 +38,11 @@
                     id="search"
                     value="{{ request('search') }}"
                     placeholder="Nama, nomor kamar, atau nomor HP..."
-                    class="input-penghuni"
+                    class="input-penghuni form-control"
                 >
             </div>
 
-            <div class="flex flex-wrap items-center gap-2">
+            <div class="d-flex flex-wrap align-items-center gap-2">
 
                 <button type="submit" class="btn-penghuni btn-cari">
                     <span aria-hidden="true">⌕</span>
@@ -468,9 +69,9 @@
     </div>
 
     {{-- INFORMASI HASIL DAN PILIHAN JUMLAH DATA --}}
-    <div class="flex flex-wrap items-center justify-between gap-4 mb-3">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-4 mb-2">
 
-        <div class="text-sm" style="color: var(--muted);">
+        <div class="small" style="color: var(--muted);">
             @if(request('search'))
                 Hasil pencarian untuk
                 <strong style="color: var(--text);">
@@ -483,7 +84,7 @@
 
         <form action="{{ route('admin.penghuni') }}"
               method="GET"
-              class="flex flex-wrap items-center gap-2">
+              class="d-flex flex-wrap align-items-center gap-2">
 
             @if(request('search'))
                 <input type="hidden"
@@ -492,14 +93,14 @@
             @endif
 
             <label for="per_page"
-                   class="text-sm"
+                   class="small"
                    style="color: var(--muted);">
                 Tampilkan
             </label>
 
             <select name="per_page"
                     id="per_page"
-                    class="select-penghuni"
+                    class="select-penghuni form-select"
                     onchange="this.form.submit()">
 
                 @foreach([5, 6, 10, 25, 50] as $jumlah)
@@ -511,7 +112,7 @@
 
             </select>
 
-            <span class="text-sm" style="color: var(--muted);">
+            <span class="small" style="color: var(--muted);">
                 data
             </span>
         </form>
@@ -520,7 +121,7 @@
     {{-- TABEL PENGHUNI --}}
     <div class="tabel-penghuni">
         <div class="overflow-x-auto">
-            <table class="w-full text-left">
+            <table class="w-100 text-start">
 
                 <thead>
                     <tr>
@@ -591,17 +192,27 @@
 
                             {{-- AKSI --}}
                             <td>
-                                <div class="aksi-penghuni flex flex-wrap items-center gap-2">
+                                <div class="aksi-penghuni d-flex flex-nowrap align-items-center gap-1">
 
                                     <a href="{{ route('admin.penghuni.show', $item->id) }}"
-                                       class="btn-penghuni btn-detail">
-                                        Detail
+                                       class="crud-icon-button view"
+                                       aria-label="Lihat detail penghuni {{ $item->nama }}"
+                                       title="Lihat detail">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/>
+                                            <circle cx="12" cy="12" r="2.5"/>
+                                        </svg>
                                     </a>
 
                                     @if(auth()->user()->role === 'admin')
                                         <a href="{{ route('admin.penghuni.edit', $item->id) }}"
-                                           class="btn-penghuni btn-edit">
-                                            Edit
+                                           class="crud-icon-button edit"
+                                           aria-label="Edit penghuni {{ $item->nama }}"
+                                           title="Edit">
+                                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                                <path d="m14 5 5 5"/>
+                                                <path d="M4 20 5.2 15.3 16.7 3.8a2.1 2.1 0 0 1 3 3L8.2 18.3 4 20Z"/>
+                                            </svg>
                                         </a>
 
                                         @if($item->status === 'aktif')
@@ -614,8 +225,14 @@
                                                 @method('PUT')
 
                                                 <button type="submit"
-                                                        class="btn-penghuni btn-arsip">
-                                                    Arsipkan
+                                                        class="crud-icon-button archive"
+                                                        aria-label="Arsipkan penghuni {{ $item->nama }}"
+                                                        title="Arsipkan">
+                                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                                        <path d="M4 7h16v13H4z"/>
+                                                        <path d="M3 4h18v3H3z"/>
+                                                        <path d="M10 11h4"/>
+                                                    </svg>
                                                 </button>
                                             </form>
                                         @endif
@@ -638,7 +255,7 @@
                                         @endif
                                     </div>
 
-                                    <p class="font-semibold text-base"
+                                    <p class="fw-semibold fs-6"
                                        style="color: #52644E;">
                                         @if(request('search'))
                                             Penghuni tidak ditemukan.
@@ -647,7 +264,7 @@
                                         @endif
                                     </p>
 
-                                    <p class="text-sm mt-2">
+                                    <p class="small mt-2">
                                         @if(request('search'))
                                             Coba gunakan nama, nomor kamar, atau nomor HP yang berbeda.
                                         @else
@@ -657,7 +274,7 @@
 
                                     @if(request('search'))
                                         <a href="{{ route('admin.penghuni', ['per_page' => request('per_page', 10)]) }}"
-                                           class="btn-penghuni btn-reset mt-4">
+                                           class="btn-penghuni btn-reset mt-2">
                                             Hapus Pencarian
                                         </a>
                                     @endif

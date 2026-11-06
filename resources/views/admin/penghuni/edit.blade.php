@@ -7,17 +7,17 @@
 
 <div class="max-w-4xl">
 
-    <div class="mb-6">
-        <h1 class="text-2xl font-bold">
+    <div class="mb-4">
+        <h1 class="fs-3 fw-bold">
             Edit Penghuni
         </h1>
 
-        <p class="text-slate-400 mt-1">
+        <p class="text-body-secondary mt-1">
             Ubah data penghuni kost.
         </p>
     </div>
 
-    <div class="bg-slate-900 border border-slate-800 rounded-xl p-6">
+    <div class="bg-surface border border-theme rounded-4 p-4">
 
         <form action="{{ route('admin.penghuni.update', $penghuni->id) }}" method="POST">
 
@@ -25,25 +25,26 @@
             @method('PUT')
 
             <!-- Nama -->
-            <div class="mb-5">
-                <label class="block text-sm font-medium mb-2">
+            <div class="mb-4">
+                <label class="d-block small fw-medium mb-2">
                     Nama Penghuni
                 </label>
 
                 <input type="text"
+                       id="nama"
                        name="nama"
                        value="{{ old('nama', $penghuni->nama) }}"
                        required
-                       class="w-full px-4 py-3 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-emerald-500">
+                       class="w-100 px-3 py-2 rounded-3 bg-surface border border-theme text-white form-control">
             </div>
 
-            <div class="mb-5">
-                <label for="user_id" class="block text-sm font-medium mb-2">
+            <div class="mb-4">
+                <label for="user_id" class="d-block small fw-medium mb-2">
                     Akun login penghuni (opsional)
                 </label>
 
                 <select id="user_id" name="user_id"
-                        class="w-full px-4 py-3 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-emerald-500">
+                        class="w-100 px-3 py-2 rounded-3 bg-surface border border-theme text-white form-select">
                     <option value="">Belum dihubungkan</option>
                     @foreach($akunPenghuni as $akun)
                         <option value="{{ $akun->id }}"
@@ -53,24 +54,25 @@
                     @endforeach
                 </select>
 
-                <p class="mt-2 text-xs text-slate-400">
+                <p class="mt-2 small text-body-secondary">
                     Penghuni harus berstatus aktif agar akun dapat login.
                 </p>
 
                 @error('user_id')
-                    <p class="text-red-400 text-sm mt-1">{{ $message }}</p>
+                    <p class="text-danger-emphasis small mt-1">{{ $message }}</p>
                 @enderror
             </div>
 
             <!-- Kamar -->
-            <div class="mb-5">
-                <label class="block text-sm font-medium mb-2">
+            <div class="mb-4">
+                <label class="d-block small fw-medium mb-2">
                     Kamar
                 </label>
 
-                <select name="id_kamar"
+                <select id="id_kamar"
+                        name="id_kamar"
                         required
-                        class="w-full px-4 py-3 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-emerald-500">
+                        class="w-100 px-3 py-2 rounded-3 bg-surface border border-theme text-white form-select">
 
                     @foreach($kamar as $item)
                         <option value="{{ $item->id }}"
@@ -83,65 +85,65 @@
             </div>
 
             <!-- No HP -->
-            <div class="mb-5">
-                <label class="block text-sm font-medium mb-2">
+            <div class="mb-4">
+                <label class="d-block small fw-medium mb-2">
                     No. HP
                 </label>
 
                 <input type="text"
                        name="no_hp"
                        value="{{ old('no_hp', $penghuni->no_hp) }}"
-                       class="w-full px-4 py-3 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-emerald-500">
+                       class="w-100 px-3 py-2 rounded-3 bg-surface border border-theme text-white form-control">
             </div>
 
             <!-- Alamat -->
-            <div class="mb-5">
-                <label class="block text-sm font-medium mb-2">
+            <div class="mb-4">
+                <label class="d-block small fw-medium mb-2">
                     Alamat
                 </label>
 
                 <textarea name="alamat"
                           rows="4"
-                          class="w-full px-4 py-3 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-emerald-500">{{ old('alamat', $penghuni->alamat) }}</textarea>
+                          class="w-100 px-3 py-2 rounded-3 bg-surface border border-theme text-white form-control">{{ old('alamat', $penghuni->alamat) }}</textarea>
             </div>
 
             <!-- Tanggal Masuk -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
+            <div class="d-grid grid-template-1 grid-template-md-2 gap-4 mb-4">
 
                 <div>
-                    <label class="block text-sm font-medium mb-2">
+                    <label class="d-block small fw-medium mb-2">
                         Tanggal Masuk
                     </label>
 
                     <input type="date"
                            name="tanggal_masuk"
                            value="{{ old('tanggal_masuk', $penghuni->tanggal_masuk) }}"
-                           class="w-full px-4 py-3 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-emerald-500">
+                           class="w-100 px-3 py-2 rounded-3 bg-surface border border-theme text-white form-control">
                 </div>
 
                 <!-- Tanggal Keluar -->
                 <div>
-                    <label class="block text-sm font-medium mb-2">
+                    <label class="d-block small fw-medium mb-2">
                         Tanggal Keluar
                     </label>
 
                     <input type="date"
                            name="tanggal_keluar"
                            value="{{ old('tanggal_keluar', $penghuni->tanggal_keluar) }}"
-                           class="w-full px-4 py-3 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-emerald-500">
+                           class="w-100 px-3 py-2 rounded-3 bg-surface border border-theme text-white form-control">
                 </div>
 
             </div>
 
             <!-- Status -->
-            <div class="mb-6">
-                <label class="block text-sm font-medium mb-2">
+            <div class="mb-4">
+                <label class="d-block small fw-medium mb-2">
                     Status
                 </label>
 
                 <select name="status"
                         required
-                        class="w-full px-4 py-3 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-emerald-500">
+                        class="w-100 px-3 py-2 rounded-3 bg-surface border border-theme text-white form-select">
 
                     <option value="aktif"
                         {{ old('status', $penghuni->status) == 'aktif' ? 'selected' : '' }}>
@@ -157,7 +159,7 @@
             </div>
 
             <!-- Tombol -->
-            <div class="flex gap-3">
+            <div class="d-flex gap-3">
 
                 <a href="{{ route('admin.penghuni.show', $penghuni->id) }}"
                 style="display: inline-block; padding: 12px 20px; border-radius: 8px; background-color: #334155; color: white;">

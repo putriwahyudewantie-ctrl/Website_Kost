@@ -6,38 +6,38 @@
 
 @section('content')
 
-<div class="space-y-6">
+<div class="stack-gap-4">
 
     <!-- JUDUL -->
     <div>
-        <h1 class="text-2xl font-bold text-white">
+        <h1 class="fs-3 fw-bold text-white">
             Pengingat Pembayaran
         </h1>
-        <p class="mt-2 text-sm text-slate-400">
+        <p class="mt-2 small text-body-secondary">
             Pantau tagihan penghuni berdasarkan tanggal jatuh tempo.
         </p>
     </div>
 
     <!-- RINGKASAN -->
-    <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+    <div class="d-grid grid-template-1 gap-4 grid-template-sm-3">
 
-        <div class="rounded-xl border border-slate-800 bg-slate-900 p-5">
-            <p class="text-sm text-slate-400">Belum Jatuh Tempo</p>
-            <p class="mt-2 text-2xl font-bold text-emerald-400">
+        <div class="rounded-4 border border-theme bg-surface p-4">
+            <p class="small text-body-secondary">Belum Jatuh Tempo</p>
+            <p class="mt-2 fs-3 fw-bold text-success-emphasis">
                 {{ $pembayaran->getCollection()->filter(fn ($item) => $item->tanggal_jatuh_tempo && $item->tanggal_jatuh_tempo->toDateString() > now()->toDateString())->count() }}
             </p>
         </div>
 
-        <div class="rounded-xl border border-slate-800 bg-slate-900 p-5">
-            <p class="text-sm text-slate-400">Jatuh Tempo Hari Ini</p>
-            <p class="mt-2 text-2xl font-bold text-amber-400">
+        <div class="rounded-4 border border-theme bg-surface p-4">
+            <p class="small text-body-secondary">Jatuh Tempo Hari Ini</p>
+            <p class="mt-2 fs-3 fw-bold text-warning-emphasis">
                 {{ $pembayaran->getCollection()->filter(fn ($item) => $item->tanggal_jatuh_tempo && $item->tanggal_jatuh_tempo->toDateString() === now()->toDateString())->count() }}
             </p>
         </div>
 
-        <div class="rounded-xl border border-slate-800 bg-slate-900 p-5">
-            <p class="text-sm text-slate-400">Terlambat</p>
-            <p class="mt-2 text-2xl font-bold text-red-400">
+        <div class="rounded-4 border border-theme bg-surface p-4">
+            <p class="small text-body-secondary">Terlambat</p>
+            <p class="mt-2 fs-3 fw-bold text-danger-emphasis">
                 {{ $pembayaran->getCollection()->filter(fn ($item) => $item->tanggal_jatuh_tempo && $item->tanggal_jatuh_tempo->toDateString() < now()->toDateString())->count() }}
             </p>
         </div>
@@ -45,29 +45,29 @@
     </div>
 
     <!-- TABEL -->
-    <div class="overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
+    <div class="overflow-hidden rounded-4 border border-theme bg-surface">
 
-        <div class="border-b border-slate-800 p-5">
-            <h2 class="font-semibold text-white">
+        <div class="border-bottom border-theme p-4">
+            <h2 class="fw-semibold text-white">
                 Daftar Tagihan Belum Dibayar
             </h2>
         </div>
 
         <div class="overflow-x-auto">
-            <table class="w-full min-w-[850px] text-left text-sm">
+            <table class="w-100 min-w-850 text-start small">
 
-                <thead class="bg-slate-800 text-slate-300">
+                <thead class="bg-surface text-body-secondary">
                     <tr>
-                        <th class="px-5 py-4">No.</th>
-                        <th class="px-5 py-4">Nama Penghuni</th>
-                        <th class="px-5 py-4">Kamar</th>
-                        <th class="px-5 py-4">Jumlah Tagihan</th>
-                        <th class="px-5 py-4">Jatuh Tempo</th>
-                        <th class="px-5 py-4">Status Pengingat</th>
+                        <th class="px-4 py-3">No.</th>
+                        <th class="px-4 py-3">Nama Penghuni</th>
+                        <th class="px-4 py-3">Kamar</th>
+                        <th class="px-4 py-3">Jumlah Tagihan</th>
+                        <th class="px-4 py-3">Jatuh Tempo</th>
+                        <th class="px-4 py-3">Status Pengingat</th>
                     </tr>
                 </thead>
 
-                <tbody class="divide-y divide-slate-800">
+                <tbody class="divide-y divide-theme">
 
                     @forelse ($pembayaran as $item)
 
@@ -76,39 +76,39 @@
                             $hariIni = now()->toDateString();
                         @endphp
 
-                        <tr class="hover:bg-slate-800/50">
+                        <tr class="hover-bg-page">
 
-                            <td class="px-5 py-4 text-slate-400">
+                            <td class="px-4 py-3 text-body-secondary">
                                 {{ $pembayaran->firstItem() + $loop->index }}
                             </td>
 
-                            <td class="px-5 py-4 font-medium text-white">
+                            <td class="px-4 py-3 fw-medium text-white">
                                 {{ $item->penghuni->nama ?? 'Penghuni tidak ditemukan' }}
                             </td>
 
-                            <td class="px-5 py-4 text-slate-300">
+                            <td class="px-4 py-3 text-body-secondary">
                                 {{ $item->penghuni->kamar->nomor_kamar ?? '-' }}
                             </td>
 
-                            <td class="whitespace-nowrap px-5 py-4 text-emerald-400">
+                            <td class="text-nowrap px-4 py-3 text-success-emphasis">
                                 Rp {{ number_format((float) $item->jumlah, 0, ',', '.') }}
                             </td>
 
-                            <td class="whitespace-nowrap px-5 py-4 text-slate-300">
+                            <td class="text-nowrap px-4 py-3 text-body-secondary">
                                 {{ $item->tanggal_jatuh_tempo?->format('d-m-Y') ?? '-' }}
                             </td>
 
-                            <td class="px-5 py-4">
+                            <td class="px-4 py-3">
                                 @if (!$jatuhTempo || $jatuhTempo > $hariIni)
-                                    <span class="rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-400">
+                                    <span class="rounded-pill bg-success-subtle px-2 py-1 small fw-semibold text-success-emphasis">
                                         Belum Jatuh Tempo
                                     </span>
                                 @elseif ($jatuhTempo === $hariIni)
-                                    <span class="rounded-full bg-amber-500/10 px-3 py-1 text-xs font-semibold text-amber-400">
+                                    <span class="rounded-pill bg-warning-subtle px-2 py-1 small fw-semibold text-warning-emphasis">
                                         Jatuh Tempo Hari Ini
                                     </span>
                                 @else
-                                    <span class="rounded-full bg-red-500/10 px-3 py-1 text-xs font-semibold text-red-400">
+                                    <span class="rounded-pill bg-danger-subtle px-2 py-1 small fw-semibold text-danger-emphasis">
                                         Terlambat
                                     </span>
                                 @endif
@@ -119,7 +119,7 @@
                     @empty
 
                         <tr>
-                            <td colspan="6" class="px-5 py-10 text-center text-slate-400">
+                            <td colspan="6" class="px-4 py-5 text-center text-body-secondary">
                                 Tidak ada tagihan yang belum dibayar.
                             </td>
                         </tr>
@@ -132,7 +132,7 @@
         </div>
 
         @if ($pembayaran->hasPages())
-            <div class="border-t border-slate-800 p-4">
+            <div class="border-top border-theme p-3">
                 {{ $pembayaran->links() }}
             </div>
         @endif

@@ -1,24 +1,24 @@
 @extends('admin.layouts.app')
 
 @section('content')
-<div class="min-h-screen bg-[var(--page)] p-4 text-[var(--text)] sm:p-6">
+<div class="min-vh-100 bg-page p-3 text-body p-sm-4">
 
     {{-- Header --}}
-    <div class="mb-6">
-        <h1 class="text-2xl font-bold text-[var(--text)]">Laporan Keuangan</h1>
-        <p class="mt-1 text-sm text-[var(--muted)]">
+    <div class="mb-4">
+        <h1 class="fs-3 fw-bold text-body">Laporan Keuangan</h1>
+        <p class="mt-1 small text-body-secondary">
             Ringkasan pemasukan dan transaksi pembayaran kost.
         </p>
     </div>
 
     {{-- Filter Bulan dan Tahun --}}
     <form action="{{ route('admin.laporan-keuangan') }}" method="GET"
-        class="mb-6 flex flex-wrap items-end gap-3 rounded-xl border border-[var(--line)] bg-[var(--surface)] p-4">
+        class="mb-4 d-flex flex-wrap align-items-end gap-3 rounded-4 border border-theme bg-surface p-3">
 
         <div>
-            <label for="bulan" class="mb-2 block text-sm text-[var(--muted)]">Bulan</label>
+            <label for="bulan" class="mb-2 d-block small text-body-secondary">Bulan</label>
             <select name="bulan" id="bulan"
-                class="rounded-lg border border-[var(--line)] bg-[var(--input)] px-3 py-2 text-[var(--text)] focus:border-[var(--accent)] focus:outline-none">
+                class="rounded-3 border border-theme bg-input px-2 py-2 text-body form-select">
 
                 @foreach ([
                     1 => 'Januari',
@@ -42,9 +42,9 @@
         </div>
 
         <div>
-            <label for="tahun" class="mb-2 block text-sm text-[var(--muted)]">Tahun</label>
+            <label for="tahun" class="mb-2 d-block small text-body-secondary">Tahun</label>
             <select name="tahun" id="tahun"
-                class="rounded-lg border border-[var(--line)] bg-[var(--input)] px-3 py-2 text-[var(--text)] focus:border-[var(--accent)] focus:outline-none">
+                class="rounded-3 border border-theme bg-input px-2 py-2 text-body form-select">
 
                 @for ($th = now()->year; $th >= now()->year - 5; $th--)
                     <option value="{{ $th }}" @selected((int) $tahun === $th)>
@@ -55,47 +55,47 @@
         </div>
 
         <button type="submit"
-            class="rounded-lg bg-[var(--accent)] px-5 py-2 font-semibold text-[var(--page)] transition hover:bg-[var(--accent-hover)]">
+            class="rounded-3 bg-primary px-4 py-2 fw-semibold text-page transition hover-bg-primary">
             Tampilkan
         </button>
     </form>
 
     {{-- Kartu Ringkasan --}}
-    <div class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+    <div class="mb-4 d-grid grid-template-1 gap-4 grid-template-sm-2">
 
         {{-- Total Pemasukan --}}
-        <div class="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5">
-            <div class="mb-3 flex items-center gap-3">
-                <div class="rounded-lg p-3"
+        <div class="rounded-4 border border-theme bg-surface p-4">
+            <div class="mb-2 d-flex align-items-center gap-3">
+                <div class="rounded-3 p-2"
                     style="background: var(--success-bg); color: var(--success-text);">
-                    <span class="text-xl">💰</span>
+                    <span class="fs-4">💰</span>
                 </div>
-                <p class="text-sm text-[var(--muted)]">Total Pemasukan</p>
+                <p class="small text-body-secondary">Total Pemasukan</p>
             </div>
 
-            <p class="text-2xl font-bold" style="color: var(--success-text);">
+            <p class="fs-3 fw-bold" style="color: var(--success-text);">
                 Rp {{ number_format((float) $totalPemasukan, 0, ',', '.') }}
             </p>
 
-            <p class="mt-2 text-xs text-[var(--muted)]">
+            <p class="mt-2 small text-body-secondary">
                 Bulan yang dipilih
             </p>
         </div>
 
         {{-- Jumlah Transaksi --}}
-        <div class="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5">
-            <div class="mb-3 flex items-center gap-3">
-                <div class="rounded-lg bg-[var(--input)] p-3 text-[var(--text)]">
-                    <span class="text-xl">🧾</span>
+        <div class="rounded-4 border border-theme bg-surface p-4">
+            <div class="mb-2 d-flex align-items-center gap-3">
+                <div class="rounded-3 bg-input p-2 text-body">
+                    <span class="fs-4">🧾</span>
                 </div>
-                <p class="text-sm text-[var(--muted)]">Jumlah Transaksi</p>
+                <p class="small text-body-secondary">Jumlah Transaksi</p>
             </div>
 
-            <p class="text-2xl font-bold text-[var(--text)]">
+            <p class="fs-3 fw-bold text-body">
                 {{ number_format($jumlahTransaksi, 0, ',', '.') }}
             </p>
 
-            <p class="mt-2 text-xs text-[var(--muted)]">
+            <p class="mt-2 small text-body-secondary">
                 Pembayaran yang sudah lunas
             </p>
         </div>
@@ -103,13 +103,13 @@
     </div>
 
     {{-- Grafik Pemasukan per Bulan --}}
-    <div class="mb-6 rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5">
+    <div class="mb-4 rounded-4 border border-theme bg-surface p-4">
 
-        <div class="mb-5">
-            <h2 class="text-lg font-semibold text-[var(--text)]">
+        <div class="mb-4">
+            <h2 class="fs-5 fw-semibold text-body">
                 Pemasukan per Bulan
             </h2>
-            <p class="mt-1 text-sm text-[var(--muted)]">
+            <p class="mt-1 small text-body-secondary">
                 Grafik pemasukan selama tahun {{ $tahun }}.
             </p>
         </div>
@@ -134,8 +134,8 @@
         @endphp
 
         {{-- Area Grafik --}}
-        <div class="w-full overflow-x-auto">
-            <div class="flex h-72 min-w-[600px] gap-3 border-b border-[var(--line)] px-2 sm:gap-5">
+        <div class="w-100 overflow-x-auto">
+            <div class="d-flex height-72 min-w-600 gap-3 border-bottom border-theme px-2 gap-sm-3">
 
                 @for ($i = 1; $i <= 12; $i++)
                     @php
@@ -143,10 +143,10 @@
                         $persentase = ($nilaiBulan / $nilaiTertinggi) * 100;
                     @endphp
 
-                    <div class="flex min-w-0 flex-1 flex-col items-center justify-end">
+                    <div class="d-flex min-w-0 flex-fill flex-column align-items-center justify-content-end">
 
                         {{-- Nilai Pemasukan --}}
-                        <span class="mb-2 whitespace-nowrap text-xs font-medium text-[var(--muted)]">
+                        <span class="mb-2 text-nowrap small fw-medium text-body-secondary">
                             @if ($nilaiBulan > 0)
                                 Rp {{ number_format($nilaiBulan, 0, ',', '.') }}
                             @else
@@ -155,9 +155,9 @@
                         </span>
 
                         {{-- Batang Grafik --}}
-                        <div class="flex h-48 w-full items-end justify-center">
+                        <div class="d-flex height-48 w-100 align-items-end justify-content-center">
                             <div
-                                class="w-full max-w-10 rounded-t-md transition-all duration-300"
+                                class="w-100 max-w-10 rounded-top transition"
                                 style="
                                     height: {{ $nilaiBulan > 0 ? max(4, $persentase) : 0 }}%;
                                     background: var(--success-text);
@@ -168,7 +168,7 @@
                         </div>
 
                         {{-- Nama Bulan --}}
-                        <span class="mt-3 whitespace-nowrap text-xs text-[var(--muted)]">
+                        <span class="mt-2 text-nowrap small text-body-secondary">
                             {{ substr($namaBulanGrafik[$i], 0, 3) }}
                         </span>
 
@@ -178,9 +178,9 @@
             </div>
         </div>
 
-        <div class="mt-4 flex items-center gap-2 text-xs text-[var(--muted)]">
+        <div class="mt-2 d-flex align-items-center gap-2 small text-body-secondary">
             <span
-                class="inline-block h-3 w-3 rounded-sm"
+                class="d-inline-block size-3 rounded-1"
                 style="background: var(--success-text);"
             ></span>
             Total pemasukan per bulan
@@ -189,62 +189,62 @@
     </div>
 
     {{-- Tabel Detail Transaksi --}}
-    <div class="overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--surface)]">
+    <div class="overflow-hidden rounded-4 border border-theme bg-surface">
 
-        <div class="border-b border-[var(--line)] p-5">
-            <h2 class="text-lg font-semibold text-[var(--text)]">
+        <div class="border-bottom border-theme p-4">
+            <h2 class="fs-5 fw-semibold text-body">
                 Detail Transaksi
             </h2>
-            <p class="mt-1 text-sm text-[var(--muted)]">
+            <p class="mt-1 small text-body-secondary">
                 Daftar pembayaran yang sudah lunas pada periode terpilih.
             </p>
         </div>
 
         <div class="overflow-x-auto">
-            <table class="w-full text-left text-sm">
+            <table class="w-100 text-start small">
 
-                <thead class="text-xs uppercase text-[var(--muted)]"
+                <thead class="small text-uppercase text-body-secondary"
                     style="background: var(--input);">
                     <tr>
-                        <th class="px-5 py-4">No.</th>
-                        <th class="px-5 py-4">Nama Penghuni</th>
-                        <th class="px-5 py-4">Kamar</th>
-                        <th class="px-5 py-4">Tanggal Bayar</th>
-                        <th class="px-5 py-4">Metode</th>
-                        <th class="px-5 py-4 text-right">Jumlah</th>
+                        <th class="px-4 py-3">No.</th>
+                        <th class="px-4 py-3">Nama Penghuni</th>
+                        <th class="px-4 py-3">Kamar</th>
+                        <th class="px-4 py-3">Tanggal Bayar</th>
+                        <th class="px-4 py-3">Metode</th>
+                        <th class="px-4 py-3 text-end">Jumlah</th>
                     </tr>
                 </thead>
 
-                <tbody class="divide-y divide-[var(--line)]">
+                <tbody class="divide-y divide-theme">
                     @forelse ($pembayaran as $item)
-                        <tr class="transition hover:bg-[var(--input)]">
+                        <tr class="transition hover-bg-input">
 
-                            <td class="px-5 py-4 text-[var(--muted)]">
+                            <td class="px-4 py-3 text-body-secondary">
                                 {{ $pembayaran->firstItem() + $loop->index }}
                             </td>
 
-                            <td class="px-5 py-4 font-medium text-[var(--text)]">
+                            <td class="px-4 py-3 fw-medium text-body">
                                 {{ $item->penghuni->nama ?? 'Penghuni tidak ditemukan' }}
                             </td>
 
-                            <td class="px-5 py-4 text-[var(--text)]">
+                            <td class="px-4 py-3 text-body">
                                 {{ $item->penghuni->kamar->nomor_kamar ?? '-' }}
                             </td>
 
-                            <td class="px-5 py-4 text-[var(--text)]">
+                            <td class="px-4 py-3 text-body">
                                 {{ $item->tanggal_bayar?->format('d/m/Y') ?? '-' }}
                             </td>
 
-                            <td class="px-5 py-4">
+                            <td class="px-4 py-3">
                                 <span
-                                    class="rounded-full px-3 py-1 text-xs"
+                                    class="rounded-pill px-2 py-1 small"
                                     style="background: var(--input); color: var(--text);"
                                 >
                                     {{ ucfirst($item->metode_pembayaran ?? '-') }}
                                 </span>
                             </td>
 
-                            <td class="px-5 py-4 text-right font-semibold"
+                            <td class="px-4 py-3 text-end fw-semibold"
                                 style="color: var(--success-text);">
                                 Rp {{ number_format((float) $item->jumlah, 0, ',', '.') }}
                             </td>
@@ -252,14 +252,14 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="px-5 py-12 text-center">
-                                <div class="mb-2 text-3xl">📊</div>
+                            <td colspan="6" class="px-4 py-5 text-center">
+                                <div class="mb-2 fs-2">📊</div>
 
-                                <p class="font-medium text-[var(--text)]">
+                                <p class="fw-medium text-body">
                                     Belum ada transaksi
                                 </p>
 
-                                <p class="mt-1 text-sm text-[var(--muted)]">
+                                <p class="mt-1 small text-body-secondary">
                                     Tidak ada pembayaran lunas pada bulan dan tahun ini.
                                 </p>
                             </td>
@@ -272,7 +272,7 @@
 
         {{-- Pagination --}}
         @if ($pembayaran->hasPages())
-            <div class="border-t border-[var(--line)] p-4">
+            <div class="border-top border-theme p-3">
                 {{ $pembayaran->links() }}
             </div>
         @endif

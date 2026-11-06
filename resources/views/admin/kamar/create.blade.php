@@ -7,85 +7,88 @@
 
 <div class="max-w-2xl">
 
-    <div class="mb-6">
-        <h1 class="text-2xl font-bold">
+    <div class="mb-4">
+        <h1 class="fs-3 fw-bold">
             Tambah Kamar
         </h1>
 
-        <p class="text-slate-400 mt-1">
+        <p class="text-body-secondary mt-1">
             Masukkan data kamar yang ingin ditambahkan.
         </p>
     </div>
 
-    <div class="bg-slate-900 border border-slate-800 rounded-xl p-6">
+    <div class="bg-surface border border-theme rounded-4 p-4">
 
         <form action="{{ route('admin.kamar.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
 
             <!-- TIPE KAMAR -->
-            <div class="mb-5">
-                <label class="block text-sm font-medium mb-2">
+            <div class="mb-4">
+                <label class="d-block small fw-medium mb-2">
                     Tipe Kamar
                 </label>
 
                 <select id="tipe_kamar" name="tipe_kamar" required
-                        class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-emerald-400">
+                        class="w-100 bg-surface border border-theme rounded-3 px-3 py-2 text-white form-select">
                     <option value="">Pilih tipe kamar</option>
                     <option value="Standar" {{ old('tipe_kamar') === 'Standar' ? 'selected' : '' }}>Standar (A-01, A-02, ...)</option>
                     <option value="Premium" {{ old('tipe_kamar') === 'Premium' ? 'selected' : '' }}>Premium (B-01, B-02, ...)</option>
                     <option value="Eksklusif" {{ old('tipe_kamar') === 'Eksklusif' ? 'selected' : '' }}>Eksklusif (C-01, C-02, ...)</option>
                 </select>
                 @error('tipe_kamar')
-                    <p class="mt-2 text-sm text-red-400">{{ $message }}</p>
+                    <p class="mt-2 small text-danger-emphasis">{{ $message }}</p>
                 @enderror
-                <p class="mt-2 text-sm text-slate-400">Nomor, harga, dan fasilitas kamar ditentukan otomatis berdasarkan tipe.</p>
+                <p class="mt-2 small text-body-secondary">Nomor, harga, dan fasilitas kamar ditentukan otomatis berdasarkan tipe.</p>
             </div>
 
             <!-- HARGA -->
-            <div class="mb-5">
-                <label class="block text-sm font-medium mb-2">
+            <div class="mb-4">
+                <label class="d-block small fw-medium mb-2">
                     Harga per bulan (Rp)
                 </label>
 
                 <input type="number"
                        id="harga"
                        readonly
-                       class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-emerald-400"
+                       class="w-100 bg-surface border border-theme rounded-3 px-3 py-2 text-white form-control"
                        placeholder="Pilih tipe kamar">
             </div>
 
             <!-- STATUS -->
-            <div class="mb-5">
-                <label class="block text-sm font-medium mb-2">
+            <div class="mb-4">
+                <label class="d-block small fw-medium mb-2">
                     Status
                 </label>
 
                 <select name="status"
-                        class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-emerald-400">
+                        class="w-100 bg-surface border border-theme rounded-3 px-3 py-2 text-white form-select">
 
-                    <option value="tersedia">Tersedia</option>
-                    <option value="terisi">Terisi</option>
+                    <option value="tersedia" {{ old('status', 'tersedia') === 'tersedia' ? 'selected' : '' }}>Tersedia</option>
                     <option value="perbaikan">Perbaikan</option>
 
                 </select>
+                @error('status')
+                    <p class="mt-2 small text-danger-emphasis">{{ $message }}</p>
+                @enderror
+                <p class="mt-2 small text-body-secondary">Untuk mengubah status menjadi Terisi, tambahkan penghuni melalui menu Penghuni.</p>
             </div>
 
             <!-- KETERANGAN -->
-            <div class="mb-6">
-                <label class="block text-sm font-medium mb-2">
+            <div class="mb-4">
+                <label class="d-block small fw-medium mb-2">
                     Keterangan
                 </label>
 
                 <textarea id="keterangan"
                           rows="4"
                           readonly
-                          class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-emerald-400"
+                          class="w-100 bg-surface border border-theme rounded-3 px-3 py-2 text-white form-control"
                           placeholder="Fasilitas kamar tampil otomatis setelah tipe dipilih"></textarea>
             </div>
 
             <!-- FOTO KAMAR -->
-            <div class="mb-6">
-                <label class="block text-sm font-medium mb-2">
+            <div class="mb-4">
+                <label class="d-block small fw-medium mb-2">
                     Foto Kamar
                 </label>
 
@@ -93,23 +96,23 @@
                     name="foto[]"
                     multiple
                     accept="image/*"
-                    class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white">
+                    class="w-100 bg-surface border border-theme rounded-3 px-3 py-2 text-white form-control">
 
-                <p class="text-slate-400 text-sm mt-2">
+                <p class="text-body-secondary small mt-2">
                     Kamu bisa memilih beberapa foto sekaligus.
                 </p>
             </div>
 
             <!-- TOMBOL -->
-            <div class="flex gap-3">
+            <div class="d-flex gap-3">
 
                 <a href="{{ url('/admin/kamar') }}"
-                   class="px-5 py-3 rounded-lg bg-slate-700 hover:bg-slate-600">
+                   class="px-4 py-2 rounded-3 bg-page hover-bg-line">
                     Batal
                 </a>
 
                 <button type="submit"
-                        class="px-5 py-3 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-semibold">
+                        class="px-4 py-2 rounded-3 bg-primary hover-bg-primary text-body fw-semibold">
                     Simpan Kamar
                 </button>
 

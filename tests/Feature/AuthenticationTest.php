@@ -69,7 +69,7 @@ class AuthenticationTest extends TestCase
         $this->assertDatabaseCount('users', 0);
     }
 
-    public function test_tenant_can_register_with_a_gmail_address_and_six_character_password(): void
+    public function test_tenant_can_register_with_a_gmail_address_and_password_meeting_the_policy(): void
     {
         $this->get(route('register'))
             ->assertOk()
@@ -80,8 +80,8 @@ class AuthenticationTest extends TestCase
             'name' => 'Nama Bebas',
             'username' => 'Penghuni_Baru',
             'email' => 'Penghuni.Baru@gmail.com',
-            'password' => '123456',
-            'password_confirmation' => '123456',
+            'password' => 'Penghuni-2026!',
+            'password_confirmation' => 'Penghuni-2026!',
         ])->assertRedirect(route('login'))
             ->assertSessionHas('status');
 
@@ -94,7 +94,7 @@ class AuthenticationTest extends TestCase
 
         $this->post(route('login.store'), [
             'login' => $tenant->username,
-            'password' => '123456',
+            'password' => 'Penghuni-2026!',
         ])->assertSessionHasErrors('login');
     }
 
@@ -104,8 +104,8 @@ class AuthenticationTest extends TestCase
             'name' => 'Nama Penghuni Bebas',
             'username' => 'penghuni_pilihan',
             'email' => 'Nama.Penghuni+Kost@gmail.com',
-            'password' => 'password-pilihan-tenant',
-            'password_confirmation' => 'password-pilihan-tenant',
+            'password' => 'Pilihan-2026!Kost',
+            'password_confirmation' => 'Pilihan-2026!Kost',
         ])->assertRedirect(route('login'));
 
         $tenant = User::where('username', 'penghuni_pilihan')->firstOrFail();
@@ -113,7 +113,7 @@ class AuthenticationTest extends TestCase
         $this->assertSame('Nama Penghuni Bebas', $tenant->name);
         $this->assertSame('nama.penghuni+kost@gmail.com', $tenant->email);
         $this->assertSame('tenant', $tenant->role);
-        $this->assertTrue(Hash::check('password-pilihan-tenant', $tenant->password));
+        $this->assertTrue(Hash::check('Pilihan-2026!Kost', $tenant->password));
 
         $roomId = DB::table('kamar')->insertGetId([
             'nomor_kamar' => 'T-01',
@@ -136,7 +136,7 @@ class AuthenticationTest extends TestCase
         $this->post(route('logout'))->assertRedirect(route('login'));
         $this->post(route('login.store'), [
             'login' => $tenant->email,
-            'password' => 'password-pilihan-tenant',
+            'password' => 'Pilihan-2026!Kost',
         ])->assertRedirect(route('dashboard'));
 
         $this->assertAuthenticatedAs($tenant);
@@ -146,7 +146,7 @@ class AuthenticationTest extends TestCase
             ->assertSee('Kamar T-01');
     }
 
-    public function test_tenant_registration_rejects_non_gmail_addresses_and_short_passwords(): void
+    public function test_tenant_registration_rejects_non_gmail_addresses_and_passwords_that_break_the_policy(): void
     {
         $payload = [
             'name' => 'Penghuni Baru',
@@ -160,6 +160,49 @@ class AuthenticationTest extends TestCase
             ->assertSessionHasErrors(['email', 'password']);
 
         $this->assertDatabaseMissing('users', ['username' => 'penghuni_baru']);
+    }
+
+    public function test_tenant_registration_enforces_username_rules(): void
+    {
+        foreach (['.penghuni', 'penghuni.', 'penghuni-baru', 'admin'] as $username) {
+            $this->post(route('register.store'), [
+                'name' => 'Penghuni Baru',
+                'username' => $username,
+                'email' => 'penghuni@example.com',
+                'password' => 'Pilihan-2026!',
+                'password_confirmation' => 'Pilihan-2026!',
+            ])->assertSessionHasErrors('username');
+        }
+
+        $this->assertDatabaseCount('users', 0);
+    }
+
+    public function test_tenant_registration_rejects_passwords_with_missing_character_classes_or_forbidden_patterns(): void
+    {
+        foreach ([
+            'lowercase-2026!',
+            'UPPERCASE-2026!',
+            'NoDigits-Here!',
+            'NoSymbol2026',
+            'Has Space-2026!',
+            "Emoji-2026!\xF0\x9F\x99\x82",
+            'Password-2026!',
+            'User.penghuni_baru-2026!',
+            'User-12345678!',
+            'Short1!',
+            'ThisPasswordIsDefinitelyWayTooLong-2026!',
+        ] as $index => $password) {
+            $this->withServerVariables(['REMOTE_ADDR' => '192.0.2.'.($index + 1)])
+                ->post(route('register.store'), [
+                'name' => 'Penghuni Baru',
+                'username' => 'penghuni_baru',
+                'email' => 'penghuni@example.com',
+                'password' => $password,
+                'password_confirmation' => $password,
+            ])->assertSessionHasErrors('password');
+        }
+
+        $this->assertDatabaseCount('users', 0);
     }
 
     public function test_unlinked_tenant_login_explains_that_admin_must_connect_the_account(): void
@@ -213,7 +256,8 @@ class AuthenticationTest extends TestCase
 
         $this->get(route('admin.dashboard'))
             ->assertOk()
-            ->assertSee('1 akun menunggu ditautkan')
+            ->assertSee('1')
+            ->assertSee('akun belum terhubung')
             ->assertSee(route('admin.penghuni.create'));
 
         $this->post(route('admin.penghuni.store'), [
@@ -230,7 +274,8 @@ class AuthenticationTest extends TestCase
 
         $this->get(route('admin.dashboard'))
             ->assertOk()
-            ->assertSee('0 akun menunggu ditautkan');
+            ->assertSee('0')
+            ->assertSee('akun belum terhubung');
 
         $this->post(route('logout'))->assertRedirect(route('login'));
         $this->post(route('login.store'), [
@@ -348,11 +393,21 @@ class AuthenticationTest extends TestCase
         $this->actingAs($tenant)
             ->get(route('tenant.dashboard'))
             ->assertOk()
-            ->assertSee('KostKu');
+            ->assertSee('KostKu')
+            ->assertSee('id="tenantMenuTrigger"', false);
 
-        $this->get(route('tenant.rooms.index'))->assertOk();
-        $this->get(route('tenant.complaints.index'))->assertOk();
-        $this->get(route('tenant.profile.index'))->assertOk();
+        $this->get(route('tenant.rooms.index'))
+            ->assertOk()
+            ->assertSee('id="tenantMenuTrigger"', false);
+        $this->get(route('tenant.complaints.index'))
+            ->assertOk()
+            ->assertSee('id="tenantMenuTrigger"', false);
+        $this->get(route('tenant.complaints.create'))
+            ->assertOk()
+            ->assertSee('id="tenantMenuTrigger"', false);
+        $this->get(route('tenant.profile.index'))
+            ->assertOk()
+            ->assertSee('id="tenantMenuTrigger"', false);
     }
 
     public function test_login_is_required_for_dashboards_and_tenant_cannot_open_admin_routes(): void
@@ -408,6 +463,10 @@ class AuthenticationTest extends TestCase
         $this->actingAs($owner)
             ->get(route('owner.dashboard'))
             ->assertOk()
+            ->assertViewIs('owner.dashboard')
+            ->assertSee('Pantauan keseluruhan')
+            ->assertSee('Mode pemantauan')
+            ->assertDontSee('Pengingat Pembayaran')
             ->assertDontSee(route('admin.notifikasi-whatsapp'));
 
         $this->get(route('admin.kamar'))
@@ -482,13 +541,14 @@ class AuthenticationTest extends TestCase
         $this->actingAs($admin)
             ->get(route('admin.kamar.show', $roomId))
             ->assertOk()
-            ->assertSee('Belum ada foto kamar')
-            ->assertDontSee('id="fotoUtama"');
+            ->assertSee(asset('assets/Kamar_Standar.png'), false)
+            ->assertDontSee('kamar/missing-room-photo.jpg');
     }
 
-    public function test_admin_room_numbers_follow_room_type_and_update_when_type_changes(): void
+    public function test_admin_room_type_changes_only_apply_after_owner_approval(): void
     {
         $admin = User::factory()->create(['role' => 'admin']);
+        $owner = User::factory()->create(['role' => 'pemilik']);
 
         $this->actingAs($admin)
             ->get(route('admin.kamar.create'))
@@ -538,9 +598,22 @@ class AuthenticationTest extends TestCase
 
         $this->put(route('admin.kamar.update', $standardRoom->id), [
             'tipe_kamar' => 'Premium',
-            'harga' => 1,
+            'harga' => 1200000,
+            'keterangan' => 'Kamar mandi dalam, Kasur, AC, Lemari pakaian, Wi-Fi, Meja belajar',
             'status' => 'tersedia',
         ])->assertRedirect(route('admin.kamar'));
+
+        $this->assertDatabaseHas('kamar', [
+            'id' => $standardRoom->id,
+            'nomor_kamar' => 'A-01',
+            'tipe_kamar' => 'Standar',
+            'harga' => 1000000,
+        ]);
+
+        $requestId = DB::table('permintaan_perubahan_kamar')->value('id');
+        $this->actingAs($owner)
+            ->post(route('owner.persetujuan-perubahan.approve', $requestId))
+            ->assertRedirect(route('owner.persetujuan-perubahan'));
 
         $this->assertDatabaseHas('kamar', [
             'id' => $standardRoom->id,

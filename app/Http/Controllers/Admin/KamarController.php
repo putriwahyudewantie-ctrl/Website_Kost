@@ -5,15 +5,36 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\FotoKamar;
 use App\Models\Kamar;
+use App\Models\PermintaanPerubahanKamar;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 
 class KamarController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $kamar = Kamar::orderBy('nomor_kamar')->get();
+        $search = trim((string) $request->query('q', ''));
+        $status = $request->query('status');
+
+        $kamar = Kamar::withCount('penghuni')
+            ->when($search !== '', function ($query) use ($search) {
+                $query->where(function ($query) use ($search) {
+                    $query->where('nomor_kamar', 'like', "%{$search}%")
+                        ->orWhere('tipe_kamar', 'like', "%{$search}%")
+                        ->orWhereHas('penghuni', function ($query) use ($search) {
+                            $query->where('nama', 'like', "%{$search}%");
+                        });
+                });
+            })
+            ->when(
+                in_array($status, ['tersedia', 'terisi', 'perbaikan'], true),
+                fn ($query) => $query->where('status', $status)
+            )
+            ->orderBy('nomor_kamar')
+            ->paginate(10)
+            ->withQueryString();
 
         return view('admin.kamar.index', compact('kamar'));
     }
@@ -40,16 +61,18 @@ class KamarController extends Controller
     {
         $request->validate([
             'tipe_kamar' => ['required', Rule::in(array_keys(Kamar::TYPES))],
-            'status' => ['required', Rule::in(['tersedia', 'terisi', 'perbaikan'])],
+            'status' => ['sometimes', Rule::in(['tersedia', 'perbaikan'])],
             'foto.*' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+        ], [
+            'status.in' => 'Kamar tidak dapat dibuat dengan status Terisi. Tambahkan penghuni terlebih dahulu.',
         ]);
 
         $roomType = $this->roomTypeDetails($request->tipe_kamar);
         $kamar = Kamar::create([
-            'nomor_kamar' => $this->nextRoomNumber($request->tipe_kamar),
+            'nomor_kamar' => Kamar::nextNumberForType($request->tipe_kamar),
             'tipe_kamar' => $request->tipe_kamar,
             'harga' => $roomType['price'],
-            'status' => $request->status,
+            'status' => $request->input('status', 'tersedia'),
             'keterangan' => $roomType['facilities'],
         ]);
 
@@ -72,8 +95,12 @@ class KamarController extends Controller
     public function edit($id)
     {
         $kamar = Kamar::findOrFail($id);
+        $permintaanMenunggu = $kamar->permintaanPerubahan()
+            ->where('status', 'menunggu')
+            ->latest()
+            ->first();
 
-        return view('admin.kamar.edit', compact('kamar'));
+        return view('admin.kamar.edit', compact('kamar', 'permintaanMenunggu'));
     }
 
     public function update(Request $request, $id)
@@ -82,41 +109,62 @@ class KamarController extends Controller
 
         $request->validate([
             'tipe_kamar' => ['required', Rule::in(array_keys(Kamar::TYPES))],
+            'harga' => ['required', 'numeric', 'min:0', 'max:9999999999.99'],
+            'keterangan' => ['nullable', 'string', 'max:5000'],
             'status' => ['required', Rule::in(['tersedia', 'terisi', 'perbaikan'])],
         ]);
 
-        $roomTypeChanged = $request->tipe_kamar !== $kamar->tipe_kamar;
-        $roomType = $roomTypeChanged
-            ? $this->roomTypeDetails($request->tipe_kamar)
-            : [
-                'price' => $kamar->harga,
-                'facilities' => $kamar->keterangan,
-            ];
-        $kamar->update([
-            'nomor_kamar' => !$roomTypeChanged
-                ? $kamar->nomor_kamar
-                : $this->nextRoomNumber($request->tipe_kamar),
+        $newData = [
             'tipe_kamar' => $request->tipe_kamar,
-            'harga' => $roomType['price'],
-            'status' => $request->status,
-            'keterangan' => $roomType['facilities'],
-        ]);
+            'harga' => number_format((float) $request->harga, 2, '.', ''),
+            'keterangan' => trim((string) $request->input('keterangan', '')),
+        ];
+
+        $result = DB::transaction(function () use ($id, $request, $newData): ?bool {
+            $room = Kamar::query()->whereKey($id)->lockForUpdate()->firstOrFail();
+            $oldData = [
+                'tipe_kamar' => $room->tipe_kamar,
+                'harga' => number_format((float) $room->harga, 2, '.', ''),
+                'keterangan' => trim((string) $room->keterangan),
+            ];
+            $specificationsChanged = $newData !== $oldData;
+
+            if ($specificationsChanged && $room->permintaanPerubahan()->where('status', 'menunggu')->exists()) {
+                return null;
+            }
+
+            $room->update(['status' => $request->status]);
+
+            if (!$specificationsChanged) {
+                return false;
+            }
+
+            PermintaanPerubahanKamar::create([
+                'kamar_id' => $room->id,
+                'diminta_oleh' => $request->user()->id,
+                'data_lama' => $oldData,
+                'data_baru' => $newData,
+                'status' => 'menunggu',
+            ]);
+
+            return true;
+        });
+
+        if ($result === null) {
+            return back()
+                ->withErrors([
+                    'tipe_kamar' => 'Masih ada perubahan kamar yang menunggu persetujuan pemilik. Selesaikan permintaan tersebut sebelum mengajukan perubahan baru.',
+                ])
+                ->withInput();
+        }
 
         return redirect()->route('admin.kamar')
-            ->with('success', 'Data kamar berhasil diperbarui.');
-    }
-
-    private function nextRoomNumber(string $roomType): string
-    {
-        $prefix = Kamar::TYPES[$roomType]['prefix'];
-
-        for ($sequence = 1; ; $sequence++) {
-            $roomNumber = sprintf('%s-%02d', $prefix, $sequence);
-
-            if (!Kamar::where('nomor_kamar', $roomNumber)->exists()) {
-                return $roomNumber;
-            }
-        }
+            ->with(
+                'success',
+                $result
+                    ? 'Perubahan tipe, harga, dan fasilitas diajukan kepada pemilik. Status kamar diperbarui langsung.'
+                    : 'Status kamar berhasil diperbarui.'
+            );
     }
 
     private function roomTypeDetails(string $roomType): array
@@ -143,6 +191,13 @@ class KamarController extends Controller
     public function destroy($id)
     {
         $kamar = Kamar::findOrFail($id);
+
+        if ($kamar->penghuni()->exists()) {
+            return redirect()->route('admin.kamar')
+                ->withErrors([
+                    'kamar' => 'Kamar tidak dapat dihapus selama masih terhubung dengan data penghuni.',
+                ]);
+        }
 
         $kamar->delete();
 

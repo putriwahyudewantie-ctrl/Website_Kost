@@ -9,8 +9,10 @@ use App\Http\Controllers\Admin\LayananAduanController;
 use App\Http\Controllers\Admin\NotifikasiWhatsAppController;
 use App\Http\Controllers\Admin\PenghuniController;
 use App\Http\Controllers\Admin\PengingatPembayaranController;
+use App\Http\Controllers\Owner\RoomChangeApprovalController;
 
 use App\Http\Controllers\Auth\SessionController;
+use App\Http\Controllers\Auth\SocialLoginController;
 
 use App\Http\Controllers\Tenant\TenantComplaintController;
 use App\Http\Controllers\Tenant\TenantDashboardController;
@@ -51,6 +53,21 @@ Route::middleware('guest')->group(function () {
     ])
         ->middleware('throttle:5,1')
         ->name('register.store');
+
+    Route::get('/auth/{provider}/redirect', [
+        SocialLoginController::class,
+        'redirect',
+    ])
+        ->middleware('throttle:10,1')
+        ->whereIn('provider', ['google', 'facebook'])
+        ->name('social.redirect');
+
+    Route::get('/auth/{provider}/callback', [
+        SocialLoginController::class,
+        'callback',
+    ])
+        ->whereIn('provider', ['google', 'facebook'])
+        ->name('social.callback');
 
 });
 
@@ -327,6 +344,26 @@ Route::middleware('auth')->group(function () {
     ])
         ->middleware('role:pemilik')
         ->name('owner.dashboard');
+
+    Route::prefix('pemilik')
+        ->name('owner.')
+        ->middleware('role:pemilik')
+        ->group(function () {
+            Route::get('/persetujuan-perubahan', [
+                RoomChangeApprovalController::class,
+                'index',
+            ])->name('persetujuan-perubahan');
+
+            Route::post('/persetujuan-perubahan/{id}/setujui', [
+                RoomChangeApprovalController::class,
+                'approve',
+            ])->name('persetujuan-perubahan.approve');
+
+            Route::post('/persetujuan-perubahan/{id}/tolak', [
+                RoomChangeApprovalController::class,
+                'reject',
+            ])->name('persetujuan-perubahan.reject');
+        });
 
 
     /*

@@ -1,0 +1,168 @@
+.tenant-menu-trigger {
+        display: none;
+        width: 40px;
+        height: 40px;
+        flex: 0 0 40px;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        color: var(--text);
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+    }
+
+    .tenant-menu-trigger svg,
+    .tenant-menu-close svg,
+    .tenant-menu-link svg {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .tenant-menu-overlay {
+        position: fixed;
+        z-index: 1000;
+        inset: 0;
+        visibility: hidden;
+        background: rgba(18, 27, 19, .45);
+        opacity: 0;
+        transition: opacity .2s ease, visibility .2s ease;
+    }
+
+    .tenant-menu-drawer {
+        position: fixed;
+        z-index: 1001;
+        inset: 0 auto 0 0;
+        width: min(84vw, 320px);
+        display: flex;
+        flex-direction: column;
+        padding: 22px 18px max(22px, env(safe-area-inset-bottom));
+        color: var(--text);
+        background: var(--card);
+        border-right: 1px solid var(--line);
+        box-shadow: 18px 0 50px rgba(0, 0, 0, .14);
+        transform: translateX(-105%);
+        visibility: hidden;
+        transition: transform .22s ease, visibility .22s ease;
+    }
+
+    .tenant-menu-overlay.is-open {
+        visibility: visible;
+        opacity: 1;
+    }
+
+    .tenant-menu-drawer.is-open {
+        visibility: visible;
+        transform: translateX(0);
+    }
+
+    .tenant-menu-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 0 2px 20px;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .tenant-menu-brand {
+        color: var(--text);
+        font: 800 18px 'Plus Jakarta Sans', sans-serif;
+        letter-spacing: -.4px;
+    }
+
+    .tenant-menu-brand span {
+        color: var(--primary);
+    }
+
+    .tenant-menu-close {
+        width: 38px;
+        height: 38px;
+        display: grid;
+        place-items: center;
+        padding: 0;
+        color: var(--muted);
+        background: transparent;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+    }
+
+    .tenant-menu-label {
+        margin: 22px 10px 9px;
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: .9px;
+        text-transform: uppercase;
+    }
+
+    .tenant-menu-links {
+        display: grid;
+        gap: 5px;
+    }
+
+    .tenant-menu-link {
+        min-height: 46px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 12px;
+        color: var(--muted);
+        border-radius: 12px;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .tenant-menu-link:hover,
+    .tenant-menu-link.active {
+        color: var(--primary-dark);
+        background: var(--soft);
+    }
+
+    .tenant-menu-link svg {
+        width: 19px;
+        height: 19px;
+        flex: 0 0 19px;
+    }
+
+    .tenant-menu-logout {
+        margin-top: auto;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+    }
+
+    .tenant-menu-logout button {
+        width: 100%;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 12px;
+        color: #a4473d;
+        background: transparent;
+        border: 0;
+        border-radius: 12px;
+        font-size: 13px;
+        font-weight: 700;
+        text-align: left;
+    }
+
+    .tenant-menu-trigger:focus-visible,
+    .tenant-menu-close:focus-visible,
+    .tenant-menu-link:focus-visible,
+    .tenant-menu-logout button:focus-visible {
+        outline: 3px solid var(--primary);
+        outline-offset: 3px;
+    }
+
+    @media (max-width: 760px) {
+        .tenant-menu-trigger {
+            display: inline-flex;
+        }
+    }

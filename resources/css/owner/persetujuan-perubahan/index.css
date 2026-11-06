@@ -1,0 +1,304 @@
+.approval-page {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        color: var(--text);
+    }
+
+    .approval-page *,
+    .approval-page *::before,
+    .approval-page *::after {
+        box-sizing: border-box;
+    }
+
+    .approval-heading {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 18px;
+        margin-bottom: 20px;
+    }
+
+    .approval-heading h1 {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: -.5px;
+    }
+
+    .approval-heading p {
+        margin: 7px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .approval-count {
+        flex: 0 0 auto;
+        padding: 9px 13px;
+        color: #315c2b;
+        background: #e8efdf;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 800;
+    }
+
+    .approval-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 16px;
+    }
+
+    .approval-filter {
+        display: inline-flex;
+        align-items: center;
+        min-height: 36px;
+        padding: 0 12px;
+        color: var(--muted);
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .approval-filter.active {
+        color: #315c2b;
+        background: #e8efdf;
+        border-color: #c8d8c0;
+    }
+
+    html[data-theme="dark"] .approval-count {
+        color: #c5d3c0;
+        background: #2b3a2c;
+    }
+
+    .approval-alert {
+        padding: 12px 15px;
+        margin-bottom: 15px;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        font-size: 13px;
+    }
+
+    .approval-alert.success {
+        color: var(--success-text);
+        background: var(--success-bg);
+    }
+
+    .approval-alert.error {
+        color: var(--danger-text);
+        background: var(--danger-bg);
+    }
+
+    .approval-list {
+        display: grid;
+        gap: 14px;
+    }
+
+    .approval-card {
+        min-width: 0;
+        padding: 20px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        box-shadow: var(--shadow);
+    }
+
+    .approval-card-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 14px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .approval-room {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 800;
+    }
+
+    .approval-meta {
+        margin: 5px 0 0;
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    .approval-status {
+        flex: 0 0 auto;
+        padding: 6px 9px;
+        border-radius: 999px;
+        font-size: 10px;
+        font-weight: 800;
+        text-transform: capitalize;
+    }
+
+    .approval-status.menunggu {
+        color: var(--warning-text);
+        background: var(--warning-bg);
+    }
+
+    .approval-status.disetujui {
+        color: var(--success-text);
+        background: var(--success-bg);
+    }
+
+    .approval-status.ditolak {
+        color: var(--danger-text);
+        background: var(--danger-bg);
+    }
+
+    .approval-diff {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        padding: 15px 0;
+    }
+
+    .approval-field {
+        min-width: 0;
+        padding: 12px;
+        background: var(--page);
+        border-radius: 10px;
+    }
+
+    .approval-field span {
+        display: block;
+        margin-bottom: 7px;
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .5px;
+    }
+
+    .approval-values {
+        display: grid;
+        gap: 5px;
+        min-width: 0;
+        font-size: 12px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .approval-values del {
+        color: var(--muted);
+    }
+
+    .approval-values strong {
+        color: var(--text);
+    }
+
+    .approval-actions {
+        display: flex;
+        align-items: flex-end;
+        gap: 10px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+    }
+
+    .approval-reject {
+        display: flex;
+        align-items: flex-end;
+        gap: 9px;
+        flex: 1;
+    }
+
+    .approval-reject textarea {
+        width: 100%;
+        min-height: 39px;
+        padding: 9px 11px;
+        resize: vertical;
+        color: var(--text);
+        background: var(--input);
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        font-size: 11px;
+    }
+
+    .approval-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 39px;
+        padding: 0 14px;
+        border: 0;
+        border-radius: 9px;
+        cursor: pointer;
+        font-size: 11px;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+
+    .approval-button.approve {
+        color: #fff;
+        background: #315a46;
+    }
+
+    .approval-button.reject {
+        color: var(--danger-text);
+        background: var(--danger-bg);
+    }
+
+    .approval-review-note {
+        padding: 12px;
+        margin-top: 12px;
+        color: var(--muted);
+        background: var(--page);
+        border-radius: 9px;
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    .approval-empty {
+        padding: 42px 18px;
+        background: var(--surface);
+        border: 1px dashed var(--line);
+        border-radius: 15px;
+        color: var(--muted);
+        text-align: center;
+    }
+
+    .approval-empty strong {
+        display: block;
+        margin-bottom: 6px;
+        color: var(--text);
+        font-size: 14px;
+    }
+
+    .approval-pagination {
+        margin-top: 18px;
+    }
+
+    @media (max-width: 700px) {
+        .approval-heading {
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .approval-card {
+            padding: 15px;
+        }
+
+        .approval-diff {
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+
+        .approval-actions,
+        .approval-reject {
+            align-items: stretch;
+            flex-direction: column;
+        }
+
+        .approval-actions > form,
+        .approval-reject,
+        .approval-button {
+            width: 100%;
+        }
+    }

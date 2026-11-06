@@ -1,0 +1,437 @@
+.owner-dashboard {
+        --owner-green: #3e7137;
+        --owner-green-soft: #e8efdf;
+        --owner-orange: #b7783e;
+        --owner-orange-soft: #fbf0e4;
+        width: 100%;
+        max-width: 1440px;
+        margin: 0 auto;
+        color: var(--text);
+    }
+
+    .owner-dashboard *,
+    .owner-dashboard *::before,
+    .owner-dashboard *::after {
+        box-sizing: border-box;
+    }
+
+    .owner-dashboard .owner-hero {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        min-height: 190px;
+        padding: 30px 34px;
+        margin-bottom: 28px;
+        overflow: hidden;
+        color: #fff;
+        background: linear-gradient(120deg, #274936, #50765c);
+        border-radius: 20px;
+        box-shadow: 0 16px 38px rgba(39, 73, 54, .16);
+    }
+
+    .owner-dashboard .owner-hero::after {
+        position: absolute;
+        top: -145px;
+        right: 7%;
+        width: 330px;
+        height: 330px;
+        content: "";
+        border: 1px solid rgba(255, 255, 255, .16);
+        border-radius: 50%;
+        box-shadow: 0 0 0 35px rgba(255, 255, 255, .05), 0 0 0 75px rgba(255, 255, 255, .035);
+        pointer-events: none;
+    }
+
+    .owner-dashboard .hero-copy {
+        position: relative;
+        z-index: 1;
+        max-width: 760px;
+    }
+
+    .owner-dashboard .hero-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 11px;
+        margin: 0 0 13px;
+        color: #e1eee3;
+        background: rgba(255, 255, 255, .12);
+        border: 1px solid rgba(255, 255, 255, .15);
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .3px;
+    }
+
+    .owner-dashboard .hero-label::before {
+        width: 7px;
+        height: 7px;
+        content: "";
+        background: #c5dfb9;
+        border-radius: 50%;
+    }
+
+    .owner-dashboard .hero-title {
+        margin: 0;
+        color: #fff;
+        font-size: clamp(24px, 3vw, 34px);
+        font-weight: 800;
+        letter-spacing: -.8px;
+        line-height: 1.25;
+    }
+
+    .owner-dashboard .hero-description {
+        max-width: 650px;
+        margin: 10px 0 0;
+        color: rgba(255, 255, 255, .78);
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .owner-dashboard .hero-date {
+        position: relative;
+        z-index: 1;
+        flex: 0 0 auto;
+        padding: 13px 15px;
+        color: #f5f8f2;
+        background: rgba(255, 255, 255, .1);
+        border: 1px solid rgba(255, 255, 255, .16);
+        border-radius: 13px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .owner-dashboard .section-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 14px;
+    }
+
+    .owner-dashboard .section-heading h2 {
+        margin: 0;
+        color: var(--text);
+        font-size: 19px;
+        font-weight: 800;
+        letter-spacing: -.3px;
+    }
+
+    .owner-dashboard .section-heading p {
+        margin: 5px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .owner-dashboard .overview-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 15px;
+        margin-bottom: 28px;
+    }
+
+    .owner-dashboard .overview-card {
+        min-width: 0;
+        padding: 19px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        box-shadow: var(--shadow);
+    }
+
+    .owner-dashboard .overview-card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .owner-dashboard .overview-icon {
+        display: grid;
+        width: 40px;
+        height: 40px;
+        place-items: center;
+        color: var(--owner-green);
+        background: var(--owner-green-soft);
+        border-radius: 12px;
+        font-size: 19px;
+    }
+
+    .owner-dashboard .overview-icon.warning {
+        color: var(--owner-orange);
+        background: var(--owner-orange-soft);
+    }
+
+    .owner-dashboard .overview-icon svg,
+    .owner-dashboard .quick-link-icon svg {
+        display: block;
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .owner-dashboard .overview-hint {
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+    .owner-dashboard .overview-label {
+        margin: 16px 0 4px;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .owner-dashboard .overview-value {
+        margin: 0;
+        color: var(--text);
+        font-size: 29px;
+        font-weight: 800;
+        letter-spacing: -.7px;
+        line-height: 1.3;
+    }
+
+    .owner-dashboard .overview-value.currency {
+        font-size: clamp(19px, 2vw, 25px);
+        letter-spacing: -.4px;
+    }
+
+    .owner-dashboard .overview-note {
+        margin: 5px 0 0;
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    .owner-dashboard .monitor-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin-bottom: 28px;
+    }
+
+    .owner-dashboard .monitor-card {
+        min-width: 0;
+        padding: 22px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+    }
+
+    .owner-dashboard .monitor-title {
+        margin: 0;
+        color: var(--text);
+        font-size: 15px;
+        font-weight: 800;
+    }
+
+    .owner-dashboard .monitor-subtitle {
+        margin: 5px 0 18px;
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    .owner-dashboard .progress-track {
+        height: 9px;
+        overflow: hidden;
+        background: var(--page);
+        border-radius: 99px;
+    }
+
+    .owner-dashboard .progress-track span {
+        display: block;
+        height: 100%;
+        background: var(--owner-green);
+        border-radius: inherit;
+        transition: width .3s ease;
+    }
+
+    .owner-dashboard .progress-track.payments span {
+        background: #719681;
+    }
+
+    .owner-dashboard .monitor-summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 16px;
+    }
+
+    .owner-dashboard .summary-item {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        min-width: 0;
+        color: var(--muted);
+        font-size: 11px;
+    }
+
+    .owner-dashboard .summary-item strong {
+        color: var(--text);
+        font-size: 13px;
+    }
+
+    .owner-dashboard .summary-dot {
+        width: 8px;
+        height: 8px;
+        flex: 0 0 8px;
+        background: var(--owner-green);
+        border-radius: 50%;
+    }
+
+    .owner-dashboard .summary-dot.available {
+        background: #c6c3b9;
+    }
+
+    .owner-dashboard .summary-dot.maintenance {
+        background: var(--owner-orange);
+    }
+
+    .owner-dashboard .summary-dot.unpaid {
+        background: #c58d65;
+    }
+
+    .owner-dashboard .quick-links {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .owner-dashboard .quick-link {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+        padding: 15px;
+        color: var(--text);
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        text-decoration: none;
+        transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+
+    .owner-dashboard .quick-link:hover {
+        transform: translateY(-2px);
+        border-color: #9cad9d;
+        box-shadow: var(--shadow);
+    }
+
+    .owner-dashboard .quick-link-icon {
+        display: grid;
+        width: 36px;
+        height: 36px;
+        flex: 0 0 36px;
+        place-items: center;
+        background: var(--page);
+        border-radius: 10px;
+        color: var(--owner-green);
+    }
+
+    .owner-dashboard .quick-link-copy {
+        min-width: 0;
+    }
+
+    .owner-dashboard .quick-link-copy strong {
+        display: block;
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    .owner-dashboard .quick-link-copy span {
+        display: block;
+        margin-top: 2px;
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.45;
+    }
+
+    .owner-dashboard a:focus-visible {
+        outline: 3px solid #8bae92;
+        outline-offset: 3px;
+    }
+
+    @media (max-width: 1000px) {
+        .owner-dashboard .quick-links {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 760px) {
+        .owner-dashboard .owner-hero {
+            align-items: flex-start;
+            flex-direction: column;
+            min-height: 0;
+            padding: 23px;
+        }
+
+        .owner-dashboard .hero-date {
+            padding: 10px 12px;
+        }
+
+        .owner-dashboard .overview-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 11px;
+        }
+
+        .owner-dashboard .overview-card {
+            padding: 15px;
+        }
+
+        .owner-dashboard .overview-value {
+            font-size: 25px;
+        }
+
+        .owner-dashboard .monitor-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 420px) {
+        .owner-dashboard .owner-hero {
+            padding: 19px;
+        }
+
+        .owner-dashboard .overview-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .owner-dashboard .overview-icon {
+            width: 35px;
+            height: 35px;
+        }
+
+        .owner-dashboard .overview-hint {
+            font-size: 9px;
+            text-align: right;
+        }
+
+        .owner-dashboard .overview-value {
+            font-size: 23px;
+        }
+
+        .owner-dashboard .monitor-card {
+            padding: 17px;
+        }
+
+        .owner-dashboard .monitor-summary {
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .owner-dashboard .quick-links {
+            grid-template-columns: 1fr;
+        }
+    }

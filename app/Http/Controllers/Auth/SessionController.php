@@ -35,16 +35,26 @@ class SessionController extends Controller
     {
         $request->merge([
             'username' => is_string($request->input('username'))
-                ? strtolower(trim($request->input('username')))
+                ? strtolower($request->input('username'))
                 : $request->input('username'),
             'email' => is_string($request->input('email'))
                 ? strtolower(trim($request->input('email')))
                 : $request->input('email'),
         ]);
 
+        $username = $request->input('username');
+
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'username' => ['required', 'string', 'min:3', 'max:50', 'alpha_dash', Rule::unique('users', 'username')],
+            'username' => [
+                'required',
+                'string',
+                'min:3',
+                'max:30',
+                'regex:/\A(?!\.)(?!.*\.$)[a-z0-9._]{3,30}\z/',
+                'not_in:admin,official,support',
+                Rule::unique('users', 'username'),
+            ],
             'email' => [
                 'required',
                 'string',
@@ -53,11 +63,45 @@ class SessionController extends Controller
                 'regex:/^[^@\s]+@gmail\.com$/i',
                 Rule::unique('users', 'email'),
             ],
-            'password' => ['required', 'string', 'min:6', 'confirmed'],
+            'password' => [
+                'required',
+                'string',
+                'min:8',
+                'max:32',
+                'ascii',
+                'regex:/\A(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9])[!-~]{8,32}\z/',
+                static function ($attribute, $value, $fail) use ($username) {
+                    if (! is_string($value)) {
+                        return;
+                    }
+
+                    if (preg_match('/[^\x00-\x7F]/', $value) === 1) {
+                        $fail('Password tidak boleh memakai emoji atau karakter non-standar.');
+
+                        return;
+                    }
+
+                    $password = strtolower($value);
+                    $predictableSequences = ['0123456789', '12345678', '23456789', '34567890', '98765432', '87654321', '76543210'];
+
+                    if (
+                        (is_string($username) && strlen($username) >= 4 && str_contains($password, $username))
+                        || str_contains($password, 'password')
+                        || collect($predictableSequences)->contains(fn ($sequence) => str_contains($password, $sequence))
+                    ) {
+                        $fail('Password tidak boleh memuat nama akun, kata "password", atau urutan angka yang mudah ditebak.');
+                    }
+                },
+                'confirmed',
+            ],
         ], [
-            'username.alpha_dash' => 'Nama akun hanya boleh berisi huruf, angka, tanda hubung, dan garis bawah.',
+            'username.regex' => 'Nama akun harus 3–30 karakter, hanya berisi huruf, angka, titik, atau garis bawah, dan tidak boleh diawali/diakhiri titik.',
+            'username.not_in' => 'Nama akun tersebut tidak dapat digunakan.',
             'email.regex' => 'Pendaftaran penghuni hanya menerima alamat email @gmail.com.',
-            'password.min' => 'Password minimal 6 karakter.',
+            'password.min' => 'Password minimal 8 karakter.',
+            'password.max' => 'Password maksimal 32 karakter.',
+            'password.ascii' => 'Password tidak boleh memakai emoji atau karakter non-standar.',
+            'password.regex' => 'Password harus 8–32 karakter tanpa spasi atau emoji, serta mengandung huruf besar, huruf kecil, angka, dan simbol.',
             'password.confirmed' => 'Konfirmasi password tidak cocok.',
         ]);
 

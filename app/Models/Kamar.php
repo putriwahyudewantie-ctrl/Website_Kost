@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Kamar extends Model
 {
@@ -58,8 +59,26 @@ class Kamar extends Model
         return $this->hasMany(Penghuni::class, 'id_kamar');
     }
 
+    public function permintaanPerubahan(): HasMany
+    {
+        return $this->hasMany(PermintaanPerubahanKamar::class, 'kamar_id');
+    }
+
     public function fotoKamar()
     {
         return $this->hasMany(FotoKamar::class, 'id_kamar');
+    }
+
+    public static function nextNumberForType(string $roomType): string
+    {
+        $prefix = self::TYPES[$roomType]['prefix'];
+
+        for ($sequence = 1; ; $sequence++) {
+            $roomNumber = sprintf('%s-%02d', $prefix, $sequence);
+
+            if (!self::where('nomor_kamar', $roomNumber)->exists()) {
+                return $roomNumber;
+            }
+        }
     }
 }

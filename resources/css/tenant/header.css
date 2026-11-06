@@ -1,0 +1,106 @@
+.kostgo-header {
+    width: 100%;
+    min-height: 66px;
+    background: #fffef9;
+    border-bottom: 1px solid #dce4d5;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 10px 16px;
+    box-sizing: border-box;
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+.kostgo-header-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.kostgo-theme-btn {
+    width: 48px;
+    height: 48px;
+    border: 1px solid #dce4d5;
+    background: #f3f6ed;
+    border-radius: 15px;
+    color: #315c2b;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.kostgo-user {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+    gap: 4px;
+}
+
+.kostgo-username {
+    font-size: 16px;
+    font-weight: 600;
+    color: #243126;
+}
+
+.kostgo-role {
+    font-size: 13px;
+    color: #536353;
+}
+
+.kostgo-logout {
+    padding: 11px 15px;
+    border: 1px solid #dce4d5;
+    border-radius: 11px;
+    background: #fffef9;
+    color: #243126;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.kostgo-logout:hover {
+    background: #e8efdf;
+}
+
+/* DARK MODE HEADER */
+body.kostgo-dark .kostgo-header {
+    background: #101911;
+    border-color: #3c4b3d;
+}
+
+body.kostgo-dark .kostgo-username {
+    color: #ffffff;
+}
+
+body.kostgo-dark .kostgo-role {
+    color: #c5d3c0;
+}
+
+body.kostgo-dark .kostgo-theme-btn,
+body.kostgo-dark .kostgo-logout {
+    background: #202a21;
+    color: #ffffff;
+    border-color: #3c4b3d;
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+    .kostgo-header-right {
+        gap: 9px;
+    }
+
+    .kostgo-theme-btn {
+        width: 40px;
+        height: 40px;
+    }
+
+    .kostgo-username {
+        font-size: 13px;
+    }
+
+    .kostgo-logout {
+        padding: 9px;
+        font-size: 11px;
+    }
+}

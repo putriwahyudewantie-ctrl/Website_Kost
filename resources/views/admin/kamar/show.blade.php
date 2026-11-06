@@ -5,126 +5,131 @@
 
 @section('content')
 
+@php
+    $tipeKamar = strtolower((string) $kamar->tipe_kamar);
+    $fotoTipeKamar = str_contains($tipeKamar, 'premium')
+        ? asset('assets/Kamar_Premium.png')
+        : (str_contains($tipeKamar, 'eksklusif')
+            ? asset('assets/Kamar_Eksklusif.png')
+            : asset('assets/Kamar_Standar.png'));
+    $fotoGaleri = collect([$fotoTipeKamar])
+        ->concat($kamar->fotoKamar->map(fn ($foto) => asset('storage/' . $foto->foto)))
+        ->unique()
+        ->values();
+@endphp
+
 <div class="max-w-6xl">
 
     <!-- HEADER -->
-    <div class="mb-6">
-        <h1 class="text-2xl font-bold">
+    <div class="mb-4">
+        <h1 class="fs-3 fw-bold">
             Detail Kamar {{ $kamar->nomor_kamar }}
         </h1>
 
-        <p class="text-slate-400 mt-1">
+        <p class="text-body-secondary mt-1">
             Informasi lengkap mengenai kamar.
         </p>
     </div>
 
 
     <!-- FOTO + DATA KAMAR -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+    <div class="d-grid grid-template-1 grid-template-lg-2 gap-4 align-items-start">
 
         <!-- GALERI FOTO -->
-        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+        <div class="bg-surface border border-theme rounded-4 p-3">
 
-            @if($kamar->fotoKamar->count() > 0)
+            <!-- FOTO UTAMA -->
+            <div class="position-relative w-100">
 
-                <!-- FOTO UTAMA -->
-                <div class="relative w-full">
+                <img id="fotoUtama"
+                    src="{{ $fotoGaleri[0] }}"
+                    data-foto="{{ $fotoGaleri->join('|') }}"
+                    alt="Foto kamar {{ $kamar->nomor_kamar }} tipe {{ $kamar->tipe_kamar }}"
+                    draggable="false"
+                    class="w-100 height-80 object-fit-cover rounded-3 select-none"
+                    style="touch-action: pan-y;">
 
-                    <img id="fotoUtama"
-                        src="{{ asset('storage/' . $kamar->fotoKamar[0]->foto) }}"
-                        data-foto="{{ $kamar->fotoKamar->pluck('foto')->join('|') }}"
-                        draggable="false"
-                        class="w-full h-80 object-cover rounded-lg select-none"
-                        style="touch-action: pan-y;">
+                @if ($fotoGaleri->count() > 1)
+                    <button type="button"
+                        onclick="fotoSebelumnya()"
+                        aria-label="Tampilkan foto sebelumnya"
+                        title="Foto sebelumnya"
+                        style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); z-index: 20;"
+                        class="bg-black-80 hover-bg-dark text-white size-12 rounded-pill d-flex align-items-center justify-content-center fs-2 fw-bold shadow">
+                        ‹
+                    </button>
 
-                    <!-- TOMBOL KIRI -->
-<button type="button"
-        onclick="fotoSebelumnya()"
-        style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); z-index: 20;"
-        class="bg-black/80 hover:bg-black text-white
-               w-12 h-12 rounded-full
-               flex items-center justify-center
-               text-3xl font-bold shadow-lg">
-    ‹
-</button>
+                    <button type="button"
+                        onclick="fotoBerikutnya()"
+                        aria-label="Tampilkan foto berikutnya"
+                        title="Foto berikutnya"
+                        style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); z-index: 20;"
+                        class="bg-black-80 hover-bg-dark text-white size-12 rounded-pill d-flex align-items-center justify-content-center fs-2 fw-bold shadow">
+                        ›
+                    </button>
+                @endif
 
-<!-- TOMBOL KANAN -->
-<button type="button"
-        onclick="fotoBerikutnya()"
-        style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); z-index: 20;"
-        class="bg-black/80 hover:bg-black text-white
-               w-12 h-12 rounded-full
-               flex items-center justify-center
-               text-3xl font-bold shadow-lg">
-    ›
-</button>
+            </div>
 
-                </div>
-
-
-                <!-- INDICATOR -->
-                <div id="indikatorFoto"
-                     class="flex justify-center gap-2 mt-4">
-                </div>
-
-            @else
-
-                <div class="w-full h-80 bg-slate-800 rounded-lg flex items-center justify-center text-slate-400">
-                    Belum ada foto kamar
-                </div>
-
+            @if ($fotoGaleri->count() > 1)
+                <div id="indikatorFoto" class="d-flex justify-content-center gap-2 mt-2"></div>
             @endif
 
         </div>
 
 
         <!-- DATA KAMAR -->
-        <div class="bg-slate-900 border border-slate-800 rounded-xl p-6">
+        <div class="bg-surface border border-theme rounded-4 p-4">
 
-            <h2 class="text-xl font-semibold mb-5">
+            <h2 class="fs-4 fw-semibold mb-4">
                 Data Kamar
             </h2>
 
-            <div class="space-y-4">
+            <div class="stack-gap-3">
 
                 <div>
-                    <p class="text-sm text-slate-400">
+                    <p class="small text-body-secondary">
                         Nomor Kamar
                     </p>
-                    <p class="text-lg font-medium">
+                    <p class="fs-5 fw-medium">
                         {{ $kamar->nomor_kamar }}
                     </p>
                 </div>
 
                 <div>
-                    <p class="text-sm text-slate-400">
+                    <p class="small text-body-secondary">
                         Tipe Kamar
                     </p>
-                    <p class="text-lg font-medium">
+                    <p class="fs-5 fw-medium">
                         {{ $kamar->tipe_kamar }}
                     </p>
                 </div>
 
                 <div>
-                    <p class="text-sm text-slate-400">
+                    <p class="small text-body-secondary">
                         Harga
                     </p>
-                    <p class="text-lg font-medium text-emerald-400">
+                    <p class="fs-5 fw-medium text-success-emphasis">
                         Rp {{ number_format($kamar->harga, 0, ',', '.') }}
                     </p>
                 </div>
 
                 <div>
-                    <p class="text-sm text-slate-400">
+                    <p class="small text-body-secondary">
                         Status
                     </p>
 
                     @if($kamar->status == 'terisi')
-                        <span class="inline-block px-3 py-1 rounded-full bg-red-500/20 text-red-400 text-sm">
+                        <span class="d-inline-block px-2 py-1 rounded-pill bg-danger-subtle text-danger-emphasis small">
                             Terisi
                         </span>
+                    @elseif($kamar->status == 'perbaikan')
+                        <span class="d-inline-block px-2 py-1 rounded-pill small"
+                              style="background: var(--warning-bg); color: var(--warning-text);">
+                            Perbaikan
+                        </span>
                     @else
-                        <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-sm">
+                        <span class="d-inline-block px-2 py-1 rounded-pill bg-success-subtle text-success-emphasis small">
                             Tersedia
                         </span>
                     @endif
@@ -139,13 +144,13 @@
 
 
     <!-- KETERANGAN -->
-    <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 mt-6">
+    <div class="bg-surface border border-theme rounded-4 p-4 mt-4">
 
-        <h2 class="text-xl font-semibold mb-3">
+        <h2 class="fs-4 fw-semibold mb-2">
             Keterangan
         </h2>
 
-        <p class="text-slate-300 leading-relaxed">
+        <p class="text-body-secondary lh-relaxed">
             {{ $kamar->keterangan ?: 'Tidak ada keterangan untuk kamar ini.' }}
         </p>
 
@@ -153,16 +158,16 @@
 
 
     <!-- TOMBOL -->
-    <div class="flex gap-3 mt-6">
+    <div class="d-flex gap-3 mt-4">
 
         <a href="{{ route('admin.kamar') }}"
-           class="px-5 py-3 rounded-lg bg-slate-700 hover:bg-slate-600">
+           class="px-4 py-2 rounded-3 bg-page hover-bg-line">
             Kembali
         </a>
 
         @if (auth()->user()->role === 'admin')
             <a href="{{ route('admin.kamar.edit', $kamar->id) }}"
-               class="px-5 py-3 rounded-lg bg-blue-500 hover:bg-blue-600 text-white">
+               class="px-4 py-2 rounded-3 bg-primary hover-bg-primary text-white">
                 Edit Kamar
             </a>
         @endif
@@ -172,16 +177,12 @@
 </div>
 
 
-@if($kamar->fotoKamar->count() > 0)
+@if($fotoGaleri->count() > 1)
 
 <script>
     const fotoUtama = document.getElementById('fotoUtama');
 
-    const foto = fotoUtama.dataset.foto
-        .split('|')
-        .map(function(path) {
-            return '/storage/' + path;
-        });
+    const foto = fotoUtama.dataset.foto.split('|');
 
     let indexFoto = 0;
 
@@ -201,10 +202,12 @@
             titik.type = 'button';
 
             titik.className =
-                'w-2.5 h-2.5 rounded-full ' +
+                'size-2_5 rounded-pill ' +
                 (index === indexFoto
-                    ? 'bg-emerald-400'
-                    : 'bg-slate-600');
+                    ? 'bg-primary'
+                    : 'bg-line');
+            titik.setAttribute('aria-label', 'Tampilkan foto kamar ' + (index + 1));
+            titik.setAttribute('aria-current', index === indexFoto ? 'true' : 'false');
 
             titik.onclick = function () {
                 indexFoto = index;

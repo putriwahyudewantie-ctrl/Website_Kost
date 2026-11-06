@@ -1,0 +1,509 @@
+/* AREA UTAMA */
+    .penghuni-page {
+        max-width: 1200px;
+        margin: 0 auto;
+        color: #4F5F4B;
+    }
+
+    .penghuni-card {
+        background: var(--surface, #FFFFFF);
+        border: 1px solid #DCE6D9;
+        border-radius: 16px;
+    }
+
+    /* TOMBOL */
+    .btn-penghuni {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 8px 10px;
+        border: 1px solid transparent;
+        border-radius: 9px;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.4;
+        text-decoration: none;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color .2s ease,
+                    border-color .2s ease,
+                    transform .2s ease,
+                    box-shadow .2s ease;
+    }
+
+    .btn-penghuni:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 3px 8px rgba(65, 85, 60, .08);
+    }
+
+    .btn-penghuni:focus-visible {
+        outline: 3px solid #B9CCB2;
+        outline-offset: 2px;
+    }
+
+    /* TAMBAH */
+    .btn-tambah {
+        background: #E1EBDD;
+        color: #496448;
+        border-color: #C9DCC4;
+    }
+
+    .btn-tambah:hover {
+        background: #D2E3CD;
+    }
+
+    /* CARI DAN DETAIL */
+    .btn-cari,
+    .btn-detail {
+        background: #E8EFE4;
+        color: #526D4E;
+        border-color: #D2E0CC;
+    }
+
+    .btn-cari:hover,
+    .btn-detail:hover {
+        background: #DCE8D6;
+    }
+
+    /* EDIT */
+    .btn-edit {
+        background: #F4F0DF;
+        color: #807044;
+        border-color: #E7E0C5;
+    }
+
+    .btn-edit:hover {
+        background: #ECE6CE;
+    }
+
+    /* ARSIP */
+    .btn-arsip {
+        background: #F5E8E5;
+        color: #9B625B;
+        border-color: #EBD3CE;
+    }
+
+    .btn-arsip:hover {
+        background: #EEDBD6;
+    }
+
+    /* RESET */
+    .btn-reset {
+        background: #F2F3ED;
+        color: #687264;
+        border-color: #DFE3D8;
+    }
+
+    .btn-reset:hover {
+        background: #E7EAE0;
+    }
+
+    /* INPUT PENCARIAN */
+    .input-penghuni {
+        width: 100%;
+        min-width: 0;
+        padding: 11px 14px;
+        border: 1px solid #DCE6D9;
+        border-radius: 9px;
+        background: #FCFDFB;
+        color: #4F5F4B;
+        outline: none;
+        transition: border-color .2s ease, box-shadow .2s ease;
+    }
+
+    .input-penghuni::placeholder {
+        color: #929D8C;
+        opacity: 1;
+    }
+
+    .input-penghuni:focus {
+        border-color: #8FA889;
+        box-shadow: 0 0 0 3px rgba(143, 168, 137, .20);
+    }
+
+    /* SELECT JUMLAH DATA */
+    .select-penghuni {
+        min-width: 76px;
+        padding: 9px 30px 9px 12px;
+        border: 1px solid #DCE6D9;
+        border-radius: 9px;
+        background: #FCFDFB;
+        color: #52644E;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        outline: none;
+    }
+
+    .select-penghuni:focus {
+        border-color: #8FA889;
+        box-shadow: 0 0 0 3px rgba(143, 168, 137, .20);
+    }
+
+    /* NOTIFIKASI */
+    .alert-penghuni {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 13px 16px;
+        border: 1px solid #D4E5CE;
+        border-radius: 11px;
+        background: #F0F7ED;
+        color: #52734F;
+    }
+
+    /* TABEL */
+    .tabel-penghuni {
+        background: #FFFFFF;
+        border: 1px solid #DCE6D9;
+        border-radius: 16px;
+        overflow: hidden;
+    }
+
+    .tabel-penghuni table {
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    /* HEADER TABEL: SAGE GREEN */
+    .tabel-penghuni thead tr {
+        background: #E5EDE1;
+        color: #50664F;
+    }
+
+    .tabel-penghuni thead th {
+        padding: 16px 18px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: .035em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        border-bottom: 1px solid #D4E0D0;
+    }
+
+    /* BARIS TABEL */
+    .tabel-penghuni tbody tr {
+        background: #FFFFFF;
+        transition: background-color .2s ease;
+    }
+
+    .tabel-penghuni tbody tr:not(:last-child) td {
+        border-bottom: 1px solid #EDF1EA;
+    }
+
+    .tabel-penghuni tbody tr:hover {
+        background: #F5F8F2;
+    }
+
+    .tabel-penghuni tbody td {
+        padding: 16px 18px;
+        vertical-align: middle;
+    }
+
+    /* NOMOR URUT */
+    .nomor-penghuni {
+        display: inline-flex;
+        width: 30px;
+        height: 30px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 9px;
+        background: #EDF2E9;
+        color: #60765B;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    /* NAMA */
+    .nama-penghuni {
+        color: #455642;
+        font-size: 13px;
+        font-weight: 650;
+    }
+
+    /* KAMAR */
+    .kamar-penghuni {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 6px 10px;
+        border: 1px solid #E0D8EB;
+        border-radius: 8px;
+        background: #F0EDF5;
+        color: #78668E;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    /* NOMOR HP DAN TANGGAL */
+    .hp-penghuni,
+    .tanggal-penghuni {
+        color: #777F70;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+    /* STATUS */
+    .badge-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 11px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .badge-aktif {
+        background: #E5F0E0;
+        color: #4F754B;
+        border: 1px solid #CFE2C8;
+    }
+
+    .badge-nonaktif {
+        background: #F0F0EC;
+        color: #777A70;
+        border: 1px solid #E0E1D9;
+    }
+
+    /* AKSI */
+    .aksi-penghuni {
+        min-width: 126px;
+        flex-wrap: nowrap;
+        gap: 5px;
+    }
+
+    /* DATA KOSONG */
+    .kosong-penghuni {
+        padding: 48px 20px;
+        text-align: center;
+        color: #879181;
+    }
+
+    .kosong-penghuni .ikon-kosong {
+        display: inline-flex;
+        width: 58px;
+        height: 58px;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 12px;
+        border-radius: 16px;
+        background: #EAF1E5;
+        color: #789272;
+        font-size: 27px;
+    }
+
+    /* PAGINATION */
+    .pagination-penghuni {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 17px 18px;
+        border-top: 1px solid #DCE6D9;
+        background: #FCFDFB;
+    }
+
+    .pagination-info {
+        color: #7B8575;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .pagination-info strong {
+        color: #52644E;
+    }
+
+    .pagination-links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .page-link-penghuni {
+        display: inline-flex;
+        min-width: 36px;
+        min-height: 36px;
+        align-items: center;
+        justify-content: center;
+        padding: 0 10px;
+        border: 1px solid #DCE6D9;
+        border-radius: 9px;
+        background: #FFFFFF;
+        color: #60705B;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background-color .2s ease,
+                    border-color .2s ease;
+    }
+
+    .page-link-penghuni:hover {
+        background: #EDF3E9;
+        border-color: #C9DCC4;
+        color: #496448;
+    }
+
+    .page-link-penghuni.aktif {
+        background: #8FA889;
+        border-color: #8FA889;
+        color: #FFFFFF;
+    }
+
+    .page-link-penghuni.disabled {
+        background: #F5F6F2;
+        color: #B9BFB3;
+        border-color: #E6E9E1;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+
+    /* RESPONSIF */
+    @media (max-width: 640px) {
+        .btn-penghuni {
+            padding: 9px 11px;
+        }
+
+        .tabel-penghuni thead th,
+        .tabel-penghuni tbody td {
+            padding: 13px 14px;
+        }
+
+        .aksi-penghuni {
+            min-width: 126px;
+        }
+
+        .pagination-penghuni {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .pagination-links {
+            width: 100%;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .btn-penghuni,
+        .tabel-penghuni tbody tr,
+        .input-penghuni,
+        .page-link-penghuni {
+            transition: none;
+        }
+
+        .btn-penghuni:hover {
+            transform: none;
+        }
+    }
+
+    .penghuni-page {
+        color: var(--text);
+    }
+
+    .penghuni-card,
+    .tabel-penghuni {
+        background: var(--surface);
+        border-color: var(--line);
+        box-shadow: var(--shadow);
+    }
+
+    .tabel-penghuni thead tr {
+        background: color-mix(in srgb, var(--primary) 10%, var(--surface));
+        color: var(--text);
+    }
+
+    .tabel-penghuni thead th,
+    .tabel-penghuni tbody tr:not(:last-child) td {
+        border-color: var(--line);
+    }
+
+    .tabel-penghuni tbody tr {
+        background: var(--surface);
+    }
+
+    .tabel-penghuni tbody tr:hover {
+        background: color-mix(in srgb, var(--primary) 6%, var(--surface));
+    }
+
+    .nama-penghuni,
+    .pagination-info strong {
+        color: var(--text);
+    }
+
+    .hp-penghuni,
+    .tanggal-penghuni,
+    .pagination-info {
+        color: var(--muted);
+    }
+
+    .input-penghuni,
+    .select-penghuni,
+    .page-link-penghuni {
+        background: var(--input);
+        border-color: var(--line);
+        color: var(--text);
+    }
+
+    .pagination-penghuni {
+        background: var(--surface);
+        border-color: var(--line);
+    }
+
+    .page-link-penghuni.aktif {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: var(--on-primary);
+    }
+
+    .page-link-penghuni.disabled {
+        background: var(--page);
+        border-color: var(--line);
+        color: var(--muted);
+    }
+
+    html[data-theme="dark"] .btn-penghuni {
+        border-color: var(--line);
+    }
+
+    html[data-theme="dark"] .btn-tambah,
+    html[data-theme="dark"] .btn-cari,
+    html[data-theme="dark"] .btn-detail,
+    html[data-theme="dark"] .btn-reset {
+        background: var(--soft);
+        color: var(--text);
+    }
+
+    html[data-theme="dark"] .btn-edit {
+        background: #473b20;
+        color: #f4d58b;
+        border-color: #67552f;
+    }
+
+    html[data-theme="dark"] .btn-arsip {
+        background: #492622;
+        color: #f4b9b1;
+        border-color: #69423e;
+    }
+
+    html[data-theme="dark"] .badge-aktif {
+        background: var(--success-bg);
+        color: var(--success-text);
+        border-color: var(--line);
+    }
+
+    html[data-theme="dark"] .badge-nonaktif {
+        background: var(--page);
+        color: var(--muted);
+        border-color: var(--line);
+    }
+
+    html[data-theme="dark"] .alert-penghuni {
+        background: var(--success-bg);
+        color: var(--success-text);
+        border-color: var(--line);
+    }
