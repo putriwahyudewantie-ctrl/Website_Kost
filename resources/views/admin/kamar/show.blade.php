@@ -14,6 +14,19 @@
             : asset('assets/Kamar_Standar.png'));
     $fotoGaleri = collect([$fotoTipeKamar])
         ->concat($kamar->fotoKamar->map(fn ($foto) => asset('storage/' . $foto->foto)))
+        ->concat([
+            str_contains($tipeKamar, 'premium')
+                ? asset('assets/KM_Premium.png')
+                : (str_contains($tipeKamar, 'eksklusif')
+                    ? asset('assets/KM_Eksklusif.png')
+                    : asset('assets/KM_Standar.png')),
+
+            str_contains($tipeKamar, 'premium')
+                ? asset('assets/Dapur_Kost_Premium.png')
+                : (str_contains($tipeKamar, 'eksklusif')
+                    ? asset('assets/Dapur_Kost_Eksklusif.png')
+                    : asset('assets/Dapur_Kost_Standar.png')),
+        ])
         ->unique()
         ->values();
 @endphp
@@ -46,8 +59,8 @@
                     data-foto="{{ $fotoGaleri->join('|') }}"
                     alt="Foto kamar {{ $kamar->nomor_kamar }} tipe {{ $kamar->tipe_kamar }}"
                     draggable="false"
-                    class="w-100 height-80 object-fit-cover rounded-3 select-none"
-                    style="touch-action: pan-y;">
+                    class="w-100 rounded-3 select-none"
+                    style="display: block; height: auto; max-height: 500px; object-fit: contain; touch-action: pan-y;">
 
                 @if ($fotoGaleri->count() > 1)
                     <button type="button"

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f3f6ed">
     <meta name="description" content="Kelola bisnis kost lebih rapi dengan KostGo. Pantau kamar, tagihan, pembayaran, dan laporan dalam satu tempat.">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('assets/favicon.svg') }}">
     <title>KostGo | Sistem Kasir &amp; Kost Modern</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -870,16 +871,15 @@
         }
 
         .detail-foto-kamar {
-            height: 350px;
             overflow: hidden;
             border-radius: 16px;
             background: var(--surface-hover);
         }
 
         .detail-foto-kamar img {
+            display: block;
             width: 100%;
-            height: 100%;
-            object-fit: cover;
+            height: auto;
         }
 
         .detail-info-kamar h3 {
@@ -934,21 +934,20 @@
         }
 
         .kost-fasilitas-card {
-            overflow: hidden;
-            border: 1px solid var(--line);
-            border-radius: 16px;
-            background: var(--surface);
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--surface);
         }
 
         .kost-fasilitas-card img {
             display: block;
             width: 100%;
-            height: 230px;
-            object-fit: cover;
+            height: auto;
         }
 
         .kost-fasilitas-card .kost-fasilitas-caption {
-            padding: 18px;
+        padding: 18px;
         }
 
         .kost-fasilitas-caption h3 {
@@ -984,7 +983,8 @@
             }
 
             .detail-foto-kamar {
-                height: 280px;
+                min-height: 280px;
+                height: auto;
             }
 
             .fasilitas-tambahan-kost {
@@ -999,11 +999,16 @@
 </head>
 <body>
     <header class="site-header">
+        
         <div class="header-inner">
             <a class="brand" href="#home" aria-label="KostGo, ke halaman utama">
                 <span class="brand-mark">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-8h6v8"/>
+                    <svg viewBox="0 0 24 24" fill="none" 
+                    stroke="currentColor" stroke-width="1.8" 
+                    stroke-linecap="round" stroke-linejoin="round" 
+                    aria-hidden="true">
+                        <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>
+                        <path d="M9 21v-8h6v8"/>
                     </svg>
                 </span>
                 <span>KostGo<span class="brand-caption">Sistem Kasir &amp; Kost Modern</span></span>
@@ -1080,17 +1085,13 @@
                     <button type="button"
                         class="foto-kost-card"
                         onclick="pilihKost('standar')">
-
                         <div class="foto-preview">
                             <img src="{{ asset('assets/Kamar_Standar.png') }}"
                                 alt="Kamar Kost Standar">
                         </div>
-
                         <h3>Kost Standar</h3>
-
                         <p>Kamar nyaman dengan fasilitas dasar
                             untuk kebutuhan sehari-hari.</p>
-
                         <span class="kost-card-link">Lihat Fasilitas →</span>
                     </button>
 
@@ -1098,14 +1099,11 @@
                     <button type="button"
                         class="foto-kost-card"
                         onclick="pilihKost('premium')">
-
                         <div class="foto-preview">
                             <img src="{{ asset('assets/Kamar_Premium.png') }}"
                                 alt="Kamar Kost Premium">
                         </div>
-
                         <h3>Kost Premium</h3>
-
                         <p>Kamar dengan fasilitas lebih lengkap
                             untuk kenyamanan ekstra.</p>
 
@@ -1121,15 +1119,12 @@
                             <img src="{{ asset('assets/Kamar_Eksklusif.png') }}"
                                 alt="Kamar Kost Eksklusif">
                         </div>
-
                         <h3>Kost Eksklusif</h3>
-
                         <p>Hunian dengan fasilitas pribadi
                             dan kenyamanan lebih.</p>
 
                         <span class="kost-card-link">Lihat Fasilitas →</span>
                     </button>
-
                 </div>
 
                 <!-- DETAIL FASILITAS -->
@@ -1359,9 +1354,24 @@
                         deskripsi: 'Area untuk belajar atau mengerjakan tugas.'
                     },
                     {
+                        ikon: '👕',
+                        nama: 'Lemari Pakaian',
+                        deskripsi: 'Tempat menyimpan pakaian dan barang pribadi.'
+                    },
+                    {
                         ikon: '💡',
                         nama: 'Listrik',
                         deskripsi: 'Lampu kamar untuk aktivitas sehari-hari.'
+                    },
+                    {
+                        ikon: '🌀',
+                        nama: 'Kipas Angin',
+                        deskripsi: 'Kipas angin untuk membantu menjaga sirkulasi udara di dalam kamar.'
+                    },
+                    {
+                        ikon: '📶',
+                        nama: 'WiFi',
+                        deskripsi: 'Akses WiFi untuk mendukung aktivitas sehari-hari.'
                     }
                 ],
 
@@ -1371,6 +1381,12 @@
                         nama: 'Dapur Bersama',
                         deskripsi:
                             'Fasilitas dapur bersama yang dapat digunakan penghuni Kost Standar.'
+                    },
+                    {
+                        gambar: "{{ asset('assets/KM_Standar.png') }}",
+                        nama: 'Kamar Mandi Bersama',
+                        deskripsi:
+                            'Fasilitas Kamar Mandi bersama yang dapat digunakan penghuni Kost Standar.'
                     }
                 ]
             },
@@ -1401,6 +1417,16 @@
                         ikon: '💡',
                         nama: 'listrik',
                         deskripsi: 'Penerangan kamar untuk menunjang aktivitas.'
+                    },
+                    {
+                        ikon: '❄️',
+                        nama: 'AC',
+                        deskripsi: 'AC untuk menjaga suhu kamar tetap nyaman.'
+                    },
+                    {
+                        ikon: '📶',
+                        nama: 'WiFi',
+                        deskripsi: 'Akses WiFi untuk mendukung aktivitas sehari-hari.'
                     }
                 ],
 
@@ -1410,7 +1436,13 @@
                         nama: 'Dapur Bersama',
                         deskripsi:
                             'Fasilitas dapur bersama yang dapat digunakan penghuni Kost Premium.'
-                    }
+                    },
+                    {
+                        gambar: "{{ asset('assets/KM_Premium.png') }}",
+                        nama: 'Kamar Mandi',
+                        deskripsi:
+                            'Fasilitas Kamar Mandi yang dapat digunakan penghuni Kost Premium.'
+                    },
                 ]
             },
 
@@ -1437,13 +1469,36 @@
                         deskripsi: 'Tempat menyimpan pakaian dan barang pribadi.'
                     },
                     {
-                        ikon: '✨',
-                        nama: 'Kamar Eksklusif',
-                        deskripsi: 'Kamar dengan fasilitas yang disesuaikan dengan kategori eksklusif.'
+                        ikon: '💡',
+                        nama: 'Listrik',
+                        deskripsi: 'Penerangan kamar untuk menunjang aktivitas sehari-hari.'
+                    },
+                    {
+                        ikon: '❄️',
+                        nama: 'AC',
+                        deskripsi: 'AC untuk menjaga suhu kamar tetap nyaman.'
+                    },
+                    {
+                        ikon: '📶',
+                        nama: 'WiFi',
+                        deskripsi: 'Akses WiFi untuk mendukung aktivitas sehari-hari.'
                     }
                 ],
 
-                tambahan: []
+                tambahan: [
+                    {
+                        gambar: "{{ asset('assets/Dapur_Eksklusif.png') }}",
+                        nama: 'Dapur',
+                        deskripsi:
+                            'Fasilitas dapur yang dapat digunakan penghuni Kost Eksklusif.'
+                    },
+                    {
+                        gambar: "{{ asset('assets/KM_Eksklusif.png') }}",
+                        nama: 'Kamar Mandi',
+                        deskripsi:
+                            'Fasilitas Kamar Mandi yang dapat digunakan penghuni Kost Eksklusif.'
+                    }
+                ]
             }
         };
 
