@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -18,7 +17,7 @@
         } catch (e) {
             document.documentElement.dataset.theme = 'light';
         }
-    </script>
+    </script> 
 
     @vite(['resources/css/bootstrap.css', 'resources/css/tenant/header.css', 'resources/js/app.js', 'resources/css/tenant/mobile-menu.css', 'resources/css/tenant/complaints/create.css'])
 </head>

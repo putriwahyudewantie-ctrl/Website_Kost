@@ -140,6 +140,7 @@
 
     </nav>
 
+    <!-- SIDEBAR BAWAH TANPA LOGOUT -->
     <div class="sidebar-bottom">
 
         <div class="help">
@@ -150,16 +151,6 @@
                 pusat bantuan KostGo.
             </p>
         </div>
-
-        @auth
-        <form method="POST" action="{{ route('logout') }}">
-            @csrf
-            <button type="submit" class="logout">
-                <svg class="icon"><use href="#i-logout"/></svg>
-                Keluar Akun
-            </button>
-        </form>
-        @endauth
 
     </div>
 
@@ -172,6 +163,7 @@
     <header class="topbar">
 
         <div class="top-actions">
+
             @include('tenant.mobile-menu')
 
             <button
@@ -190,6 +182,7 @@
                 <small>Penghuni</small>
             </div>
 
+            <!-- LOGOUT HEADER TETAP ADA -->
             @auth
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
@@ -208,7 +201,9 @@
         <!-- INTRO -->
         <section class="intro">
             <div class="eyebrow">RESIDENT SUPPORT CENTER</div>
+
             <h1>Layanan Admin.</h1>
+
             <p>
                 Sampaikan kendala dan pantau
                 penanganan laporan hunianmu.
@@ -226,7 +221,10 @@
         <section class="hero">
 
             <div class="hero-copy">
-                <div class="eyebrow">WE'RE HERE TO HELP</div>
+
+                <div class="eyebrow">
+                    WE'RE HERE TO HELP
+                </div>
 
                 <h2>
                     Ada kendala?<br>
@@ -242,6 +240,7 @@
                 <span class="hero-chip">
                     {{ $namaCabang }} · Kamar {{ $nomorKamar }}
                 </span>
+
             </div>
 
             <div class="hero-art">
@@ -255,11 +254,16 @@
         <!-- STATISTIK PENGADUAN -->
         <section class="stats">
 
+            <!-- MENUNGGU -->
             <article class="stat">
+
                 <div class="stat-head">
                     Menunggu
+
                     <span class="stat-icon">
-                        <svg class="icon"><use href="#i-clock"/></svg>
+                        <svg class="icon">
+                            <use href="#i-clock"/>
+                        </svg>
                     </span>
                 </div>
 
@@ -268,13 +272,19 @@
                 </div>
 
                 <p>Belum ditangani admin</p>
+
             </article>
 
+            <!-- DIPROSES -->
             <article class="stat">
+
                 <div class="stat-head">
                     Diproses
+
                     <span class="stat-icon">
-                        <svg class="icon"><use href="#i-help"/></svg>
+                        <svg class="icon">
+                            <use href="#i-help"/>
+                        </svg>
                     </span>
                 </div>
 
@@ -283,13 +293,19 @@
                 </div>
 
                 <p>Sedang dalam penanganan</p>
+
             </article>
 
+            <!-- SELESAI -->
             <article class="stat">
+
                 <div class="stat-head">
                     Selesai
+
                     <span class="stat-icon">
-                        <svg class="icon"><use href="#i-check"/></svg>
+                        <svg class="icon">
+                            <use href="#i-check"/>
+                        </svg>
                     </span>
                 </div>
 
@@ -298,6 +314,7 @@
                 </div>
 
                 <p>Pengaduan selesai ditangani</p>
+
             </article>
 
         </section>
@@ -306,11 +323,14 @@
         <section class="action-card">
 
             <div>
+
                 <h2>Punya kendala baru?</h2>
+
                 <p>
                     Buat laporan dengan judul, penjelasan,
                     dan foto bukti jika diperlukan.
                 </p>
+
             </div>
 
             <a
@@ -326,12 +346,14 @@
 
         </section>
 
-        <!-- RIWAYAT -->
+        <!-- RIWAYAT PENGADUAN -->
         <section class="section">
 
             <div class="section-title">
+
                 <div>
                     <h2>Riwayat Pengaduan</h2>
+
                     <p>
                         Lihat kembali laporan dan
                         status penanganannya.
@@ -341,6 +363,7 @@
                 <span class="count">
                     {{ $pengaduan->count() }} laporan
                 </span>
+
             </div>
 
             @if($pengaduan->count() > 0)
@@ -348,11 +371,13 @@
                 <div class="history-list">
 
                     @foreach($pengaduan as $item)
+
                         @php
                             $status = $item->status ?? '';
+
                             $classStatus = in_array(
                                 $status,
-                                ['menunggu','diproses','selesai']
+                                ['menunggu', 'diproses', 'selesai']
                             ) ? $status : 'other';
                         @endphp
 
@@ -361,25 +386,32 @@
                             <div class="history-head">
 
                                 <div>
-                                    <h3>{{ $item->judul }}</h3>
+
+                                    <h3>
+                                        {{ $item->judul }}
+                                    </h3>
 
                                     <p class="date">
                                         Dikirim:
+
                                         {{ $item->created_at
                                             ? \Carbon\Carbon::parse($item->created_at)
                                                 ->locale('id')
                                                 ->translatedFormat('d F Y, H:i')
                                             : '-' }}
                                     </p>
+
                                 </div>
 
                                 <span class="status status-{{ $classStatus }}">
+
                                     {{ match($status) {
                                         'menunggu' => 'Menunggu',
                                         'diproses' => 'Diproses',
                                         'selesai' => 'Selesai',
                                         default => ucfirst($status ?: 'Tidak diketahui')
                                     } }}
+
                                 </span>
 
                             </div>
@@ -388,6 +420,7 @@
                                 {{ $item->isi_pengaduan }}
                             </p>
 
+                            <!-- FOTO BUKTI -->
                             @if(!empty($item->foto_bukti))
 
                                 <a
@@ -396,6 +429,7 @@
                                     target="_blank"
                                     rel="noopener noreferrer"
                                 >
+
                                     <img
                                         src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($item->foto_bukti) }}"
                                         alt="Foto bukti {{ $item->judul }}"
@@ -403,6 +437,7 @@
                                     >
 
                                     Lihat foto bukti
+
                                 </a>
 
                             @endif
@@ -415,18 +450,26 @@
 
             @else
 
+                <!-- BELUM ADA PENGADUAN -->
                 <div class="empty">
+
                     <span class="empty-icon">
-                        <svg class="icon"><use href="#i-list"/></svg>
+                        <svg class="icon">
+                            <use href="#i-list"/>
+                        </svg>
                     </span>
 
                     <div>
+
                         <h3>Belum ada pengaduan</h3>
+
                         <p>
                             Setelah kamu mengirim laporan,
                             statusnya akan ditampilkan di sini.
                         </p>
+
                     </div>
+
                 </div>
 
             @endif
@@ -435,6 +478,7 @@
 
     </main>
 
+    <!-- FOOTER -->
     <footer class="footer">
         &copy; {{ date('Y') }} KostGo
     </footer>

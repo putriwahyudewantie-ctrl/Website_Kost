@@ -67,72 +67,66 @@
     };
 
     $statusKamar = $kamar->status ?? '';
+
     $kelasStatus = in_array(
         $statusKamar,
-        ['tersedia','terisi','perbaikan']
+        ['tersedia', 'terisi', 'perbaikan']
     ) ? $statusKamar : 'unknown';
 @endphp
 
-<!-- =====================================
-     SVG ICONS
-===================================== -->
-
+<!-- SVG ICONS -->
 <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
 
-<symbol id="i-home" viewBox="0 0 24 24">
-    <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>
-    <path d="M9 21v-8h6v8"/>
-</symbol>
+    <symbol id="i-home" viewBox="0 0 24 24">
+        <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>
+        <path d="M9 21v-8h6v8"/>
+    </symbol>
 
-<symbol id="i-grid" viewBox="0 0 24 24">
-    <rect x="3" y="3" width="7" height="7" rx="1"/>
-    <rect x="14" y="3" width="7" height="7" rx="1"/>
-    <rect x="3" y="14" width="7" height="7" rx="1"/>
-    <rect x="14" y="14" width="7" height="7" rx="1"/>
-</symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="7" rx="1"/>
+        <rect x="14" y="3" width="7" height="7" rx="1"/>
+        <rect x="3" y="14" width="7" height="7" rx="1"/>
+        <rect x="14" y="14" width="7" height="7" rx="1"/>
+    </symbol>
 
-<symbol id="i-bed" viewBox="0 0 24 24">
-    <path d="M3 18v-7m18 7v-7M3 14h18v4H3zM5 14V7h14v7M7 10h4m2 0h4"/>
-</symbol>
+    <symbol id="i-bed" viewBox="0 0 24 24">
+        <path d="M3 18v-7m18 7v-7M3 14h18v4H3zM5 14V7h14v7M7 10h4m2 0h4"/>
+    </symbol>
 
-<symbol id="i-user" viewBox="0 0 24 24">
-    <circle cx="12" cy="8" r="4"/>
-    <path d="M4 21a8 8 0 0 1 16 0"/>
-</symbol>
+    <symbol id="i-user" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="4"/>
+        <path d="M4 21a8 8 0 0 1 16 0"/>
+    </symbol>
 
-<symbol id="i-headset" viewBox="0 0 24 24">
-    <path d="M3 14v-3a9 9 0 0 1 18 0v3"/>
-    <rect x="2" y="13" width="4" height="7" rx="2"/>
-    <rect x="18" y="13" width="4" height="7" rx="2"/>
-</symbol>
+    <symbol id="i-headset" viewBox="0 0 24 24">
+        <path d="M3 14v-3a9 9 0 0 1 18 0v3"/>
+        <rect x="2" y="13" width="4" height="7" rx="2"/>
+        <rect x="18" y="13" width="4" height="7" rx="2"/>
+    </symbol>
 
-<symbol id="i-door" viewBox="0 0 24 24">
-    <path d="M5 21V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v17M3 21h18M15 12h.01"/>
-</symbol>
+    <symbol id="i-door" viewBox="0 0 24 24">
+        <path d="M5 21V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v17M3 21h18M15 12h.01"/>
+    </symbol>
 
-<symbol id="i-tool" viewBox="0 0 24 24">
-    <path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 17.7 6.3 21l5.4-5.3a5 5 0 0 0 6.4-6.4L15 12l-3-3z"/>
-</symbol>
+    <symbol id="i-tool" viewBox="0 0 24 24">
+        <path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 17.7 6.3 21l5.4-5.3a5 5 0 0 0 6.4-6.4L15 12l-3-3z"/>
+    </symbol>
 
-<symbol id="i-moon" viewBox="0 0 24 24">
-    <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/>
-</symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/>
+    </symbol>
 
-<symbol id="i-sun" viewBox="0 0 24 24">
-    <circle cx="12" cy="12" r="4"/>
-    <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
-</symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
+    </symbol>
 
-<symbol id="i-logout" viewBox="0 0 24 24">
-    <path d="M10 17l5-5-5-5m5 5H3"/>
-    <path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/>
-</symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24">
+        <path d="M10 17l5-5-5-5m5 5H3"/>
+        <path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/>
+    </symbol>
 
 </svg>
-
-<!-- =====================================
-     APP
-===================================== -->
 
 <div class="app">
 
@@ -182,6 +176,7 @@
         </div>
     </nav>
 
+    <!-- SIDEBAR BAWAH TANPA LOGOUT -->
     <div class="sidebar-bottom">
 
         <div class="help-box">
@@ -195,17 +190,6 @@
             </p>
         </div>
 
-        @auth
-        <form method="POST" action="{{ route('logout') }}">
-            @csrf
-
-            <button type="submit" class="logout">
-                <svg class="icon"><use href="#i-logout"/></svg>
-                Keluar Akun
-            </button>
-        </form>
-        @endauth
-
     </div>
 
 </aside>
@@ -217,6 +201,7 @@
     <header class="topbar">
 
         <div class="top-actions">
+
             @include('tenant.mobile-menu')
 
             <!-- DARK LIGHT MODE -->
@@ -237,7 +222,7 @@
                 <small>Penghuni</small>
             </div>
 
-            <!-- LOGOUT -->
+            <!-- LOGOUT HEADER TETAP ADA -->
             @auth
             <form
                 method="POST"
@@ -315,7 +300,7 @@
 
                     <div class="room-price-main">
 
-                        Rp {{ number_format((float)($kamar->harga ?? 0),0,',','.') }}
+                        Rp {{ number_format((float)($kamar->harga ?? 0), 0, ',', '.') }}
 
                         <span class="price-caption">
                             Harga kamar sesuai data KostGo
@@ -389,13 +374,15 @@
                 </div>
 
                 @if(!empty($kamar->keterangan))
-                <div class="room-note">
 
-                    <strong>Catatan kamar:</strong>
+                    <div class="room-note">
 
-                    {{ $kamar->keterangan }}
+                        <strong>Catatan kamar:</strong>
 
-                </div>
+                        {{ $kamar->keterangan }}
+
+                    </div>
+
                 @endif
 
             </article>
@@ -408,11 +395,13 @@
             <div class="section-heading">
 
                 <div>
+
                     <h2>Kondisi cabangmu</h2>
 
                     <p>
                         Ringkasan jumlah kamar di {{ $namaCabang }}.
                     </p>
+
                 </div>
 
             </div>
@@ -566,77 +555,77 @@
 
                 @forelse($daftarKamar as $item)
 
-                @php
-                    $statusItem = $item->status ?? '';
+                    @php
+                        $statusItem = $item->status ?? '';
 
-                    $kelasItem = in_array(
-                        $statusItem,
-                        ['tersedia','terisi','perbaikan']
-                    ) ? $statusItem : 'unknown';
-                @endphp
+                        $kelasItem = in_array(
+                            $statusItem,
+                            ['tersedia', 'terisi', 'perbaikan']
+                        ) ? $statusItem : 'unknown';
+                    @endphp
 
-                <article
-                    class="listing-card"
-                    data-status="{{ $statusItem }}"
-                >
+                    <article
+                        class="listing-card"
+                        data-status="{{ $statusItem }}"
+                    >
 
-                    <div class="listing-image">
+                        <div class="listing-image">
 
-                        <img
-                            src="{{ $fotoKamar($item->tipe_kamar ?? '') }}"
-                            alt="Ilustrasi kamar {{ $item->nomor_kamar }}"
-                            loading="lazy"
-                        >
+                            <img
+                                src="{{ $fotoKamar($item->tipe_kamar ?? '') }}"
+                                alt="Ilustrasi kamar {{ $item->nomor_kamar }}"
+                                loading="lazy"
+                            >
 
-                        <span class="status status-{{ $kelasItem }}">
-                            {{ $statusLabels[$statusItem] ?? 'Tidak diketahui' }}
-                        </span>
-
-                    </div>
-
-                    <div class="listing-body">
-
-                        <div class="listing-title">
-
-                            <h3>
-                                Kamar {{ $item->nomor_kamar }}
-                            </h3>
-
-                            @if($item->id == $kamar->id)
-
-                            <span class="own-room">
-                                Kamarmu
+                            <span class="status status-{{ $kelasItem }}">
+                                {{ $statusLabels[$statusItem] ?? 'Tidak diketahui' }}
                             </span>
 
-                            @endif
+                        </div>
+
+                        <div class="listing-body">
+
+                            <div class="listing-title">
+
+                                <h3>
+                                    Kamar {{ $item->nomor_kamar }}
+                                </h3>
+
+                                @if($item->id == $kamar->id)
+
+                                    <span class="own-room">
+                                        Kamarmu
+                                    </span>
+
+                                @endif
+
+                            </div>
+
+                            <p class="listing-type">
+                                {{ $item->tipe_kamar ?? 'Tipe belum tersedia' }}
+                            </p>
+
+                            <div class="listing-footer">
+
+                                <div class="listing-price">
+                                    Rp {{ number_format((float)($item->harga ?? 0), 0, ',', '.') }}
+                                </div>
+
+                                <div class="listing-caption">
+                                    Harga kamar
+                                </div>
+
+                            </div>
 
                         </div>
 
-                        <p class="listing-type">
-                            {{ $item->tipe_kamar ?? 'Tipe belum tersedia' }}
-                        </p>
-
-                        <div class="listing-footer">
-
-                            <div class="listing-price">
-                                Rp {{ number_format((float)($item->harga ?? 0),0,',','.') }}
-                            </div>
-
-                            <div class="listing-caption">
-                                Harga kamar
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </article>
+                    </article>
 
                 @empty
 
-                <p>
-                    Belum ada kamar terdaftar di cabang ini.
-                </p>
+                    <p>
+                        Belum ada kamar terdaftar di cabang ini.
+                    </p>
 
                 @endforelse
 
@@ -659,10 +648,7 @@
 </div>
 </div>
 
-<!-- =====================================
-     NAVIGASI HP
-===================================== -->
-
+<!-- NAVIGASI HP -->
 <nav class="mobile-nav">
 
     <a href="{{ $dashboardUrl }}">
@@ -707,10 +693,7 @@
 
 </nav>
 
-<!-- =====================================
-     JAVASCRIPT
-===================================== -->
-
+<!-- JAVASCRIPT -->
 <script>
 (function () {
 
