@@ -24,7 +24,7 @@
             str_contains($tipeKamar, 'premium')
                 ? asset('assets/Dapur_Kost_Premium.png')
                 : (str_contains($tipeKamar, 'eksklusif')
-                    ? asset('assets/Dapur_Kost_Eksklusif.png')
+                    ? asset('assets/Dapur_Eksklusif.png')
                     : asset('assets/Dapur_Kost_Standar.png')),
         ])
         ->unique()

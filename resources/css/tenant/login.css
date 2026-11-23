@@ -448,3 +448,9 @@
                 transition-duration: .01ms !important;
             }
         }
+
+        body {
+            background:
+            linear-gradient(rgba(20, 20, 12, .12), rgba(20, 20, 12, .2)),
+            url('/assets/kost-background.png') center center / cover no-repeat fixed !important;
+        }
